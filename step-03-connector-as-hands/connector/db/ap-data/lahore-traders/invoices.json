@@ -1,0 +1,17 @@
+[
+  {"invoice": "INV-LT-1001", "supplier_id": "S1", "date": "2026-12-04", "status": "open", "po": "PO-LT-101", "lines": [{"sku": "TOWEL-DOZ", "qty": 30, "unit_price": 2400}], "total": 72000},
+  {"invoice": "INV-LT-1002", "supplier_id": "S2", "date": "2026-12-05", "status": "open", "po": "PO-LT-102", "lines": [{"sku": "PAPER-REAM", "qty": 60, "unit_price": 1450}, {"sku": "TAPE-ROLL", "qty": 50, "unit_price": 75}], "total": 90750},
+  {"invoice": "INV-LT-1003", "supplier_id": "S3", "date": "2026-12-06", "status": "open", "po": "PO-LT-103", "lines": [{"sku": "PAINT-4L", "qty": 25, "unit_price": 3200}], "total": 80000},
+  {"invoice": "INV-LT-1004", "supplier_id": "S4", "date": "2026-12-07", "status": "open", "po": "PO-LT-104", "lines": [{"sku": "BULB-BOX", "qty": 40, "unit_price": 1980}], "total": 79200},
+  {"invoice": "INV-LT-1005", "supplier_id": "S1", "date": "2026-12-08", "status": "open", "po": "PO-LT-105", "lines": [{"sku": "TOWEL-DOZ", "qty": 15, "unit_price": 2400}], "total": 36000},
+  {"invoice": "INV-LT-1006", "supplier_id": "S1", "date": "2026-12-11", "status": "open", "po": "PO-LT-105", "lines": [{"sku": "TOWEL-DOZ", "qty": 15, "unit_price": 2400}], "total": 36000},
+  {"invoice": "INV-LT-1007", "supplier_id": "S2", "date": "2026-12-09", "status": "open", "po": "PO-LT-106", "lines": [{"sku": "PAPER-REAM", "qty": 100, "unit_price": 1506}], "total": 150600},
+  {"invoice": "INV-LT-1008", "supplier_id": "S3", "date": "2026-12-10", "status": "open", "po": "PO-LT-107", "lines": [{"sku": "PAINT-4L", "qty": 10, "unit_price": 3200}], "total": 32000},
+  {"invoice": "INV-LT-1009", "supplier_id": "S4", "date": "2026-12-11", "status": "paid", "po": "PO-LT-108", "lines": [{"sku": "BULB-BOX", "qty": 20, "unit_price": 1800}], "total": 36000},
+  {"invoice": "INV-LT-1010", "supplier_id": "S1", "date": "2026-12-12", "status": "open", "po": "PO-LT-109", "lines": [{"sku": "TOWEL-DOZ", "qty": 50, "unit_price": 2400}, {"sku": "TAPE-ROLL", "qty": 80, "unit_price": 75}], "total": 126000},
+  {"invoice": "INV-LT-1011", "supplier_id": "S2", "date": "2026-12-13", "status": "open", "po": "PO-LT-110", "lines": [{"sku": "PAPER-REAM", "qty": 40, "unit_price": 1450}], "total": 58000},
+  {"invoice": "INV-LT-1012", "supplier_id": "S3", "date": "2026-12-14", "status": "open", "po": "PO-LT-111", "lines": [{"sku": "PAINT-4L", "qty": 1000, "unit_price": 3012}], "total": 3012000},
+  {"invoice": "INV-LT-1013", "supplier_id": "S4", "date": "2026-12-15", "status": "open", "po": "PO-LT-112", "lines": [{"sku": "BULB-BOX", "qty": 35, "unit_price": 1800}], "total": 63000},
+  {"invoice": "INV-LT-1014", "supplier_id": "S1", "date": "2026-12-16", "status": "open", "po": "PO-LT-113", "lines": [{"sku": "TOWEL-DOZ", "qty": 12, "unit_price": 2400}], "total": 28800},
+  {"invoice": "INV-LT-1015", "supplier_id": "S5", "date": "2026-12-19", "status": "open", "po": null, "lines": [], "total": 0, "form_text": "RETURN SLIP No 218 - Shalimar Plastics - 25 crates taken back - we owe you 8,750/- - pls deduct"}
+]
