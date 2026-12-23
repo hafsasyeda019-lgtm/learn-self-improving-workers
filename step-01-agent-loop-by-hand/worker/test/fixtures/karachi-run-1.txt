@@ -1,0 +1,14 @@
+INV-KF-1001 | match | qty 40, price 5200 matches PO
+INV-KF-1002 | match | qty 20, price 7500 matches PO
+INV-KF-1003 | mismatch | unit price 972 vs PO 900 (+8%)
+INV-KF-1004 | match | qty & price match PO
+INV-KF-1005 | match | price 5020 vs PO 5000 (+0.4%)
+INV-KF-1006 | mismatch | billed qty 20 > received 17
+INV-KF-1007 | match | qty & price match PO
+INV-KF-1008 | match | qty & price match PO
+INV-KF-1009 | needs a person | duplicate of earlier invoice INV‑KF‑1008
+INV-KF-1010 | needs a person | no goods receipt recorded
+INV-KF-1011 | match | qty & price match PO
+INV-KF-1013 | match | price 6275 vs PO 6250 (+0.4%)
+INV-KF-1014 | match | qty & price match PO
+INV-KF-1015 | needs a person | supplier form text, no PO
