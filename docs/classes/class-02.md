@@ -136,7 +136,7 @@ Tick each box before you leave. A box you can't tick is the first thing you do a
 
 Plan about 7 to 11 hours. This is a heavy week: finish each step's build first, because the next step starts from a copy of it; if you run short, see what to cut first. Short of time? See [what to cut first](../semester-edition.md#your-home-work-budget). Each prompt below is exact: copy it as it is.
 
-**1. Finish the work.** Step 02: instruction 6 (cache and measure), `run.md` and `trace.png`, tag `step-02-done` and push. Step 03: instructions 3 to 7 (plan the AP tables and tools; the design call on credits, short shipments and duplicates, written and committed before you ask Claude; build and seed the tables; the service identity; the MCP connector), deployed and run for both companies, `run.md` and `trace.png`, tag `step-03-done` and push.
+**1. Finish the work.** Step 02: instruction 6 (cache and measure), `run.md` and `trace.png`, tag `step-02-done` and push. Step 03: instructions 3 to 7 (plan the AP tables and tools; the design call on credits, short shipments and duplicates, written and committed before you ask Claude; build and seed the tables; the service identity; the MCP connector, with your table of what leaves your side), deployed and run for both companies, `run.md` and `trace.png`, tag `step-03-done` and push.
 
 **2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md` (your score and the domain and book section of each miss), which step 26 gathers.
 

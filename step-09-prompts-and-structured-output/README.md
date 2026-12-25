@@ -101,6 +101,8 @@ Read the structured outputs docs. Plan a TriageResult schema in Zod for one comp
 Add the schema in shared/, derive the JSON Schema from it, and give the hosted worker a strict submit_triage tool that takes it. In the outer loop, parse the result with the same Zod schema, then check every cited purchase order and receipt line against the connector, and send specific feedback for any that don't match. Store accepted results in the runs table as JSON.
 ```
 
+> 🛑 **One more stop reason to handle.** If your own code calls the API, read the stop reason before you parse. Models released after Claude 5.5, such as Claude Sonnet 5.6 and Opus 5.6, can stop with `schema_enforcement_failed`: the answer didn't match your schema. Throw that answer away, run none of its tool calls and ask once more. If it fails again, send the invoice to a person. It arrives as a normal response (status 200), so an error count won't show it ([25.10](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/defensive-parsing/)).
+
 **5. Instructions as code.**
 
 ```text

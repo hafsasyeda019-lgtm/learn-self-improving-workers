@@ -96,6 +96,8 @@ Generate a month-end set of 600 invoices for Karachi Foods on the step-10 branch
 Plan three changes: smaller tool results (summaries in pages, detail on demand), context editing to clear old tool results, and a progress file the worker writes in its sandbox and reads first on any restart. Say what each one costs in accuracy or risk, and how compaction differs from context editing. Wait for my approval.
 ```
 
+> 📏 **Leave room for a summary.** Your hosted worker's platform writes its summaries for you. If your own code calls the API and turns compaction on, set the limit yourself. On Claude Opus 5.6, set `max_tokens` to at least 16,000, or at least 64,000 at `xhigh` or `max` effort. A summary that reaches the limit can come back cut off or missing. By threshold, the API gives no error, so check that the summary arrived and read it to the end ([26.4](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/compaction/#how-much-room-does-a-summary-need)).
+
 **4. Build them.**
 
 ```text
