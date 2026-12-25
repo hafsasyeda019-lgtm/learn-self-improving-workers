@@ -10,7 +10,7 @@ So far the worker reads local JSON files. A real worker reads the client's syste
 
 - [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/). Strict tool use, and what it can never guarantee.
 - [21.14 How today's tools realize it](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/how-todays-tools-realize-it/). How the Messages API reaches a remote MCP server.
-- [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/). The four kinds of tool, and why a worker gets only the tools its job needs.
+- [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/). The four kinds of tool, why a worker gets only the tools its job needs, and what leaves your side with each call.
 - [23.6 Which parts of my plugin can a hosted worker use?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/what-travels/). Why the connector travels with the worker from here to the hosted runtime.
 
 **Official docs:**
@@ -36,7 +36,7 @@ A worker that reads a copy of the data drifts from the truth, and a worker that 
 - Copy your Part I server into this step and give it read-only AP tools on Neon
 - Give the worker the server through the MCP connector, with a service token scoped to one company
 - Keep the worker's tool list to what its job needs
-- Explain where each tool call now runs, and what that changes about your trace
+- Explain where each tool call now runs, what leaves your side with it, and what that changes about your trace
 - Make your own design call (how the tables record credits, short shipments and duplicates), defend it against Claude's challenge, and record who decided what
 
 ## What you will build
@@ -113,6 +113,12 @@ Explain how my Part I auth can issue a token for a service identity, the AP work
 
 ```text
 Change the worker to reach the connector through the Claude Messages API's MCP connector, with only the four tools allowed. Keep the step 2 budget, retries and trace, and add a span for each server-side tool call from the response. Run the triage for both companies, compare it with step 2's, and write run.md for the Karachi Foods run.
+```
+
+Then add a table to `ARCHITECTURE.md` yourself, before you ask Claude: one row for each of the four tools, with who makes the call, whose account it uses and what leaves your side. Lesson [22.4](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/#what-leaves-your-side-with-each-call) has one row filled in, but its worker calls the connector from its own process and yours no longer does, so don't copy it. In the book the token stays on your side. Does it here?
+
+```text
+Read the table of tool calls I added to ARCHITECTURE.md. Don't rewrite it. Check each row against the worker's code and this run's trace, and tell me which cells are wrong or missing, including where the connector's token goes. Then ask me what a triage sends to the model that it doesn't need.
 ```
 
 ## Testing targets
@@ -260,6 +266,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The worker can see only the four read-only tools
 - [ ] `run.md` and `trace.png` show a real run through the MCP connector
 - [ ] `ARCHITECTURE.md` is yours: a diagram and boundary rules you wrote before Claude built this step, and the code keeps to them
+- [ ] `ARCHITECTURE.md` has your table of the four tools: who makes each call, whose account it uses and what leaves your side
 - [ ] **Practice questions:** you answered this step's practice questions on your own, without AI, and `NOTES.md` records your score and, for each miss, its domain and the book section you re-read
 - [ ] **[Decisions](../docs/design-calls.md):** the Decisions table in `NOTES.md` has this step's design call, marked Me, with the options you weighed and why, committed before the code that builds it, and every other choice that matters, with who decided it
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
