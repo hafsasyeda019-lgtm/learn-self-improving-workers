@@ -1,0 +1,20 @@
+{
+  "host": "https://lsiw-step-05-host.syedahafsaa019.workers.dev",
+  "resources": {
+    "environment": {
+      "id": "env_935640ccfe0946bfb1ee367a05cca20a",
+      "version": 1,
+      "sha256": "06f3a6337c49ff4f22f1bbd538dd304d844aa068f5910cdaf40b21cff12690c8"
+    },
+    "agent": {
+      "id": "agent_4ab6a98bfd1f43a7ba40367439ac6acc",
+      "version": 1,
+      "sha256": "7e8abf24950041706f21ed99f8d1ead802760469d8e8538ce3866cf447a5ed10"
+    },
+    "open_door_test": {
+      "id": "agent_5c9556edf94b46d497aeb0c68bba344d",
+      "version": 1,
+      "sha256": "10da4e454ee63be0f9b3c99a27daff3b479cdc371cf87bc99cbfccd530f7cdf5"
+    }
+  }
+}

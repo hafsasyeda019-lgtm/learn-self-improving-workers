@@ -1,0 +1,3 @@
+# Copy to .dev.vars (git-ignored). Never put a real key in this example file.
+HOST_API_KEY=replace-with-a-long-random-key
+GROQ_API_KEY=replace-with-your-groq-key

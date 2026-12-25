@@ -1,0 +1,32 @@
+{
+  "name": "lsiw-step-05-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "apply": "node --env-file-if-exists=.env src/apply.ts",
+    "apply:laptop": "node --env-file=.env.laptop src/apply.ts --laptop",
+    "session": "node --env-file-if-exists=.env src/start-session.ts",
+    "session:laptop": "node --env-file=.env.laptop src/start-session.ts --laptop",
+    "approvals": "node --env-file-if-exists=.env src/approvals.ts",
+    "approvals:laptop": "node --env-file=.env.laptop src/approvals.ts --laptop",
+    "trace": "node src/view-trace.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/otlp-transformer": "0.303.0",
+    "@opentelemetry/resources": "3.2.0",
+    "@opentelemetry/sdk-trace": "3.2.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

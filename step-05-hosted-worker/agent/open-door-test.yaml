@@ -1,0 +1,5 @@
+# Only for the network test. It has one tool the real worker never gets, web_fetch, and nothing else,
+# so the test shows what the sandbox's own door does when a tool asks for another host.
+name: lsiw-step-05-open-door-test
+model: openai/gpt-oss-120b
+system: You fetch the page you are asked for with web_fetch, once, and say in one sentence what happened.
