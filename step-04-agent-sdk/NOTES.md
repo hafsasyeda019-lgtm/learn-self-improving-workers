@@ -4,7 +4,7 @@ Resources: Neon branch step-04. The connector (lsiw-step-04-connector) runs on t
 Model: claude-haiku-5-5, through the Claude Agent SDK, signed in with my own Claude Pro plan
 Route: On my own
 Hours: total 1
-Defence video:
+Defence video: https://www.loom.com/share/a57599ffa2eb47a4a66fbc85f0a220ad
 
 ## What I built and how to run it
 

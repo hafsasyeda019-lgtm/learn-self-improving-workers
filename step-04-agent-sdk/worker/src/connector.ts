@@ -2,8 +2,8 @@ import { z } from "zod";
 import type { Company } from "./config.ts";
 
 // The worker's own sign-in. One client id and one secret per company, so a token can only ever
-// speak for the company it was asked for. The worker's code never calls a tool: it hands the
-// token to the AI service, which calls the connector (ARCHITECTURE.md).
+// speak for the company it was asked for. The Agent SDK sends the token with each tool call, and
+// the model never sees it (ARCHITECTURE.md).
 const TokenReply = z.object({ access_token: z.string(), token_type: z.string(), expires_in: z.number(), scope: z.string() });
 
 export function connectorFor(company: Company, env: Record<string, string | undefined>): { base: string; clientId: string; secret: string } {
