@@ -1,0 +1,30 @@
+{
+  "name": "lsiw-step-06-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run start:local",
+    "start:local": "vite build --mode laptop && vite preview --mode laptop --port 8809 --strictPort",
+    "build": "cf build --mode production",
+    "deploy": "cf deploy --mode production",
+    "test": "vitest run",
+    "setup:env": "node scripts/setup-env.ts",
+    "typecheck": "cf workers types && tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "better-auth": "1.7.30",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.2",
+    "@cloudflare/vitest-plugin": "1.10.4",
+    "@types/node": "26.6.11",
+    "cf": "1.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}
