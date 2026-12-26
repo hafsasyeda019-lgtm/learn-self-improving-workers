@@ -17,6 +17,27 @@ This bootcamp is the hands-on companion to the book [The AI Agent Factory, Secon
 
 > **🎓 Taking this bootcamp in a class?** Two pages, two jobs. At the start of the semester, set up with the **[Student Guide](docs/student-guide.md#start-here-at-the-start-of-the-semester)**: what you need, Step 00 and the two bootcamp skills, how classes work, the free route, the fast track, grading and the rules. Every week after that, work from **[Your class, week by week](docs/classes/README.md)** and the class's workspace: the reading before class, a 3-hour plan, today's prompts copied from the steps, and the home work. The [semester edition](docs/semester-edition.md) has the timetable of the 20 classes. In a class you submit after each milestone; on your own, you submit once at the end.
 
+## Career Guide 2027: where this bootcamp can take you
+
+<a href="https://agentfactory.panaversity.org/career-guide/"><img src="assets/career-guide-2027.jpg" alt="Cover of the Career Guide 2027, Powerful Combinations for the AI Era: AI plus your field plus experience. An experienced professional, a young person with a laptop, and a parent with a child stand on a road that leads to a city at sunrise" width="720"></a>
+
+> **Make AI your foundation.**<br>
+> **Make domain expertise your specialization.**<br>
+> **Make experience your advantage.**<br>
+> **Make solving real problems your career.**
+
+Panaversity's free guide is for seasoned professionals, those starting their careers, and parents. Here it is in one minute:
+
+1. **What is changing.** AI now does the routine part of many jobs, and beginners feel it first. A degree alone is no longer enough, and neither is experience alone.
+2. **What to do about it.** Combine AI with a field you know well, then add experience.
+3. **How far to go.** Level 1 is using and managing AI in your own field, with no coding. It is for everyone. Level 2 is building AI that other people use.
+4. **Where it leads.** You can be excellent in your own profession, work with clients as an engineer, or start a company.
+5. **How to begin.** In 90 days, finish one small piece of work that another person uses. You can start free.
+
+**Where this bootcamp fits.** This bootcamp is **Level 2**, and follows [MCP Apps](https://github.com/panaversity/learn-mcp). You build an AI Worker that does a job and gets better at it. It completes the general route, which starts with [AI at Work](https://github.com/panaversity/learn-ai-at-work).
+
+**[Read the Career Guide](https://agentfactory.panaversity.org/career-guide/)** or **[download the PDF](https://agentfactory.panaversity.org/downloads/career-guide.pdf)** to share with family and friends.
+
 ## Three layers of AI, and the next one: where this bootcamp fits
 
 As of December 2026, OpenAI and Anthropic ship the same three layers of AI product: **chat** (ChatGPT, Claude), **proactive** (OpenAI Dots, Claude Duet) and **hands-on** (OpenAI Skydive, Claude in Chrome). The fourth, **physical**, is our forecast for 2027 and beyond. These layers are the map that ties all the Panaversity bootcamps together, from using AI at work to building workers that run machines.
@@ -314,7 +335,7 @@ Most AI courses teach you to build agents. *The AI Agent Factory* teaches you to
 
 **Going further on track 3, and joining tracks 2 and 3:** bootcamp 5 makes the Academy's worker ambient and free of any one model, bootcamp 6 shows that a worker on Claude runtimes and one on an open stack are mostly the same bricks, and bootcamp 7 takes it into the physical world. You are on track 2.
 
-**Where you came from and where you go next.** You arrive from bootcamp 2, [Build and Sell MCP Apps](https://github.com/panaversity/learn-mcp), and your MCP server carries over. After CCDV-F you have two ways on: bootcamp 4, [The AI-Native Founders Academy](https://github.com/panaversity/learn-ai-native-startup), to found a company that sells the work AI Workers do, or, after the book's Labs 33 and 34, bootcamp 5, [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), where your AI Worker learns to act on its own and stops depending on one model.
+**Where you came from and where you go next.** You arrive from bootcamp 2, [Build and Sell MCP Apps](https://github.com/panaversity/learn-mcp), and your MCP server carries over. After CCDV-F you have two ways on: bootcamp 4, [The AI-Native Founders Academy](https://github.com/panaversity/learn-ai-native-startup), to found a company that sells the work AI Workers do, or, after the book's Labs 33 and 34, bootcamp 5, [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), where your AI Worker learns to act on its own and stops depending on one model. This bootcamp is stage 3 of 4, AI Worker Engineer, and its last steps begin stage 4, FDE or Founder. See the whole climb in the book's [AI-Native Engineer Roadmap](https://agentfactory.panaversity.org/fde-2027-master-plan/#the-ai-native-engineer-roadmap).
 
 ## License
 
