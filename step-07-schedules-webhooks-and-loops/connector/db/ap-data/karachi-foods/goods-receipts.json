@@ -1,0 +1,14 @@
+[
+  {"po": "PO-KF-101", "received_on": "2026-12-03", "lines": [{"sku": "RICE-25KG", "qty_received": 40}]},
+  {"po": "PO-KF-102", "received_on": "2026-12-04", "lines": [{"sku": "OIL-16L", "qty_received": 20}]},
+  {"po": "PO-KF-103", "received_on": "2026-12-05", "lines": [{"sku": "CHILLI-1KG", "qty_received": 100}]},
+  {"po": "PO-KF-104", "received_on": "2026-12-06", "lines": [{"sku": "SUGAR-50KG", "qty_received": 30}, {"sku": "SALT-1KG", "qty_received": 200}]},
+  {"po": "PO-KF-105", "received_on": "2026-12-07", "lines": [{"sku": "RICE-25KG", "qty_received": 20}]},
+  {"po": "PO-KF-106", "received_on": "2026-12-08", "lines": [{"sku": "OIL-16L", "qty_received": 17}]},
+  {"po": "PO-KF-107", "received_on": "2026-12-09", "lines": [{"sku": "CHILLI-1KG", "qty_received": 60}, {"sku": "SALT-1KG", "qty_received": 100}]},
+  {"po": "PO-KF-108", "received_on": "2026-12-10", "lines": [{"sku": "SUGAR-50KG", "qty_received": 50}]},
+  {"po": "PO-KF-110", "received_on": "2026-12-12", "lines": [{"sku": "OIL-16L", "qty_received": 12}]},
+  {"po": "PO-KF-111", "received_on": "2026-12-13", "lines": [{"sku": "CHILLI-1KG", "qty_received": 80}]},
+  {"po": "PO-KF-112", "received_on": "2026-12-14", "lines": [{"sku": "SUGAR-50KG", "qty_received": 800}]},
+  {"po": "PO-KF-113", "received_on": "2026-12-15", "lines": [{"sku": "RICE-25KG", "qty_received": 10}]}
+]

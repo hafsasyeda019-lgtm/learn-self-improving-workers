@@ -1,0 +1,15 @@
+{
+  "host": "https://lsiw-step-07-host.syedahafsaa019.workers.dev",
+  "resources": {
+    "environment": {
+      "id": "env_9d64bb37f24c41268801ac93e24531fa",
+      "version": 1,
+      "sha256": "bf8743c7458a450cbbb21e0f1c71a7b28e85e5fa13c9c62367fb118227d6368a"
+    },
+    "agent": {
+      "id": "agent_e03c4cf4ad2a4494b6ebef6f8caa8a85",
+      "version": 1,
+      "sha256": "28594606e49fefe558e73cddd8b91f14098642923157f392bea8374a341af3f7"
+    }
+  }
+}

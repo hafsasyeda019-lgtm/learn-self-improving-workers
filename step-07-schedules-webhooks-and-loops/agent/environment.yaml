@@ -1,0 +1,5 @@
+# The sandbox every session runs in. It has one door: my connector.
+# Every host on this list is a whole open door, so nothing else belongs here (NOTES.md).
+name: lsiw-step-07-environment
+allowed_hosts:
+  - lsiw-step-07-connector.syedahafsaa019.workers.dev
