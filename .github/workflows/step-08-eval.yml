@@ -27,6 +27,9 @@ jobs:
         working-directory: step-08-golden-sets-and-judges/agent
       - run: npm ci --ignore-scripts
         working-directory: step-08-golden-sets-and-judges/evals
+      # The report's fingerprint covers the connector's tools, and its files import their packages.
+      - run: npm ci --ignore-scripts
+        working-directory: step-08-golden-sets-and-judges/connector
       - name: The eval's own tests, and the wall around the sealed cases
         run: npm test
         working-directory: step-08-golden-sets-and-judges/evals

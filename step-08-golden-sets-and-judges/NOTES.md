@@ -7,6 +7,30 @@ Hours:
 
 ## What I built and how to run it
 
+### 1. Is step mein aap ne worker ka exam kaise banaya?
+
+Maine worker ko test karne ke liye 42 golden cases banaye, jin ke expected answers pehle se set the. Inke ilawa 12 sealed cases alag rakhe, jinhein worker ko improve karne ke liye use nahi kiya. Is tarah total 54 cases hue.
+
+### 2. Judge kya kaam karta hai, aur aap ne usay kaise check kiya?
+
+Judge sirf yeh check karta hai ke clerk ke liye message clear hai ya nahi. Faisla, wajah aur rupees sahi hain ya nahi, yeh hamara code check karta hai.
+
+Maine khud 20 messages ko marks diye. Judge 18 messages par mere marks se agree hua. Phir maine 6 jaan boojh kar kharab messages diye, aur judge ne saare 6 pakad liye.
+
+### 3. Exam ne kaun si ghalti pakdi? (Bill 1019)
+
+Ek hi order par do bills aaye. Pehle 30 aur phir 25 items ke. Total 55 items bill hue, lekin maal sirf 50 aaya tha.
+
+Sahi jawab **mismatch** tha, kyun ke 5 items aur Rs 37,500 zyada bill hue the.
+
+Lekin worker ne `needs a person` kaha aur wajah `duplicate` di.
+
+Yani bill payment ke liye ruk gaya, lekin worker ne usay rokne ki wajah ghalat batayi. Exam ne yahi ghalti pakdi.
+
+### How to run it
+
+From `evals/`: `npm run eval -- --runs 5` asks the worker (in parts, it goes on where it stopped), `npm run judge` marks the messages, `npm run eval:score` only counts the saved answers, as GitHub does. The keys go in `evals/.env` (see `.env.example`).
+
 ## Decisions
 
 | Decision | Options I considered | Who decided | Why | What would change it |
@@ -22,5 +46,8 @@ Hours:
 | 28 December 2026: the names of the failures | A wrong bill approved, a good bill held back, stopped for the wrong reason, wrong rupees, no answer. (Suggested to me.) | A suggestion I accepted | | |
 
 ## Practice
+
+Practice: 7 of 14 (1 B, 2 B, 3 C, 4 B, 5 A, 6 C, 7 A, 8 B, 9 C D, 10 A, 11 C, 12 D, 13 B, 14 C)
+Missed: 1 (Domain 4, re-read 24.1), 2 (Domain 4, re-read 24.4), 3 (Domain 4, re-read 24.2), 4 (Domain 4, re-read 24.3), 11 (Domain 4, re-read 24.9), 12 (Domain 5, re-read 29.1), 13 (Domain 3, re-read 12.3)
 
 ## Reflection

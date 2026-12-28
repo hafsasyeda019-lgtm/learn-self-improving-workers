@@ -67,3 +67,13 @@ A run can now start with nobody there: every morning in the company's own time z
 new invoice. Both go into one inbox (a queue), so a repeated message starts one run. The run uses a permission that a
 clerk of that company turned on. It ends when the clerk turns it off or leaves the company. Our own code checks the
 finished work and sends it back at most 2 times. After that the run fails, and a person looks.
+
+## What changed in step 8
+
+The exam lives in `evals/`.
+
+- `evals/` may call the host and the connector. Nothing in `agent/`, `host/`, `connector/` or `portal/` may use `evals/`.
+- The exam runs on its own Neon branch, made from step-08 and deleted at the end. It never touches real records.
+- Only the holdout runner opens `evals/holdout/`. It gives a total score, never the details of a case.
+- Code decides if an answer is right. The judge only marks if the message is clear.
+- GitHub refuses a release below `evals/target.json`.
