@@ -114,7 +114,7 @@ Plan about 7 to 11 hours. This is a heavy week: finish each step's build first, 
 
 **1. Finish the work.** Step 09: instruction 6 (improve one thing, with proof), `run.md`, `trace.png` and the eval report, tag `step-09-done` and push. Step 10: all of step 10: copy, measure the problem on the long run, plan the strategies, build them, and the design call (choose by the numbers, written and committed before you ask Claude), its run evidence, tag `step-10-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md` (your score and the domain and book section of each miss), which step 26 gathers.
+**2. Practice questions,** on their own pages: [step 9](https://panaversity.github.io/learn-self-improving-workers/practice/step-09.html) and [step 10](https://panaversity.github.io/learn-self-improving-workers/practice/step-10.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md`, which step 26 gathers. Or practise in the **chat tab** of Claude Desktop with the practice-questions skill, which gives you the same lines and also answers your questions:
 
 ```text
 Practice questions for class 8.

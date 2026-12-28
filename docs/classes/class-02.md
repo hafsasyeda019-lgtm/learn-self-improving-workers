@@ -138,7 +138,7 @@ Plan about 7 to 11 hours. This is a heavy week: finish each step's build first, 
 
 **1. Finish the work.** Step 02: instruction 6 (cache and measure), `run.md` and `trace.png`, tag `step-02-done` and push. Step 03: instructions 3 to 7 (plan the AP tables and tools; the design call on credits, short shipments and duplicates, written and committed before you ask Claude; build and seed the tables; the service identity; the MCP connector, with your table of what leaves your side), deployed and run for both companies, `run.md` and `trace.png`, tag `step-03-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md` (your score and the domain and book section of each miss), which step 26 gathers.
+**2. Practice questions,** on their own pages: [step 2](https://panaversity.github.io/learn-self-improving-workers/practice/step-02.html) and [step 3](https://panaversity.github.io/learn-self-improving-workers/practice/step-03.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md`, which step 26 gathers. Or practise in the **chat tab** of Claude Desktop with the practice-questions skill, which gives you the same lines and also answers your questions:
 
 ```text
 Practice questions for class 2.

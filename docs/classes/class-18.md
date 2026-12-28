@@ -126,7 +126,7 @@ Plan about 9 to 13 hours. This is a heavy week: finish each step's build first, 
 
 **1. Finish the work.** Step 23: instruction 4 (meter from the record), instruction 5 (disputes and credits), instruction 6 (report and margin), the business-value sheet, the run evidence, tag `step-23-done` and push. Step 24: instructions 4 to 6 (onboard without code, its own golden set, run the pilot and report), the run evidence, tag `step-24-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md` (your score and the domain and book section of each miss), which step 26 gathers.
+**2. Practice questions,** on their own pages: [step 23](https://panaversity.github.io/learn-self-improving-workers/practice/step-23.html) and [step 24](https://panaversity.github.io/learn-self-improving-workers/practice/step-24.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md`, which step 26 gathers. Or practise in the **chat tab** of Claude Desktop with the practice-questions skill, which gives you the same lines and also answers your questions:
 
 ```text
 Practice questions for class 18.

@@ -108,102 +108,118 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 24` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-24.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A provider starts a pilot of its contracts worker at a new law firm. Two weeks later the firm says the pilot "didn't feel right", and the provider has no numbers to argue with. What was missing? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten questions, written like the exam's: each says how many answers to choose. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 24` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** A discount for the pilot period, so the firm judges the worker more kindly.
-- **B.** A demonstration on the provider's own sample contracts before the pilot, so the firm sees the worker at its very best.
-- **C.** Success criteria agreed with the firm before the pilot started, with the measures that decide it.
-- **D.** A longer pilot of two months, so the firm has more time to get used to the worker.
+#### Case 1: Three weeks in the workshop
 
-**2.** A team needs a golden set for a new client's documents. An engineer offers to label 30 cases quickly from what "seems right". Who should supply the expected answers? *Choose one.*
+> Ceibo Desk, in Heredia, has an AI worker that reads vehicle inspection reports and writes repair orders. Autos Pacuare, a car rental firm, starts a pilot of three weeks. The price is fixed at 900 dollars, and Ceibo pays for the model calls. For a test before the start, the workshop chief will answer 30 old reports. They finish these answers on the last evening. About 120 reports will come in. About one report in eight has a brake or tyre fault. The others have small ones, such as a broken lamp or mirror.
+>
+> The chief reads every report and its order before a mechanic starts. They correct a wrong order on the spot, and keep no record of it. On the present model, a report costs about 0.30 dollars.
+>
+> **Constraints**
+>
+> 1. The owner will sign a contract if the pilot misses no brake or tyre fault, and if the chief needs less than four minutes for an order.
+> 2. A wrong order for a small fault costs an hour of work. A missed brake fault can cost a life.
+> 3. Ceibo publishes a lesson by itself after four independent cases and a clean test run, unless the lesson can change an order for brakes or tyres.
 
-- **A.** The client's own expert, from the client's own past cases, with the engineer checking the format.
-- **B.** The worker itself, run on each case, with its answers kept wherever they look plausible.
-- **C.** The engineer, since they know the worker best and can label cases faster than anyone at the client.
-- **D.** A public benchmark of similar documents, since it has already been labelled by experts.
+**1.** The chief can write the right order for 30 of the 2,000 reports from last year. Which 30 should Ceibo pick for the golden set? *Choose one.*
 
-**3.** Adding each new client to a multi-tenant worker has meant a code change and a deploy. A third client is signing next week. What approach fits better? *Choose one.*
+- **A.** 30 at random, from all the months of the year
+- **B.** 15 with a brake or tyre fault, and 15 others
+- **C.** 30 with the small faults that come most often
+- **D.** 30 that the worker says it is least sure about
+
+**2.** After week one, the chief says that every brake and tyre order was right when a mechanic got it. What must be added, so that the owner can judge the first target? *Choose one.*
+
+- **A.** The worker says for each order how sure it is
+- **B.** The chief reads the reports that led to no such order
+- **C.** The chief notes each order that they change, and the reason
+- **D.** A second model compares each order with its report
+
+**3.** An engineer wants to find out whether a smaller, cheaper model would do. When should Ceibo test that? *Choose one.*
+
+- **A.** In week two, on the reports with small faults only
+- **B.** During the pilot, on every second report that arrives
+- **C.** Before the pilot, on the chief's 30 answered reports
+- **D.** After the pilot, on the reports that it has collected
+
+**4.** From six separate reports about lamps, the worker learns that this workshop wants a broken lamp and its bulb in one order, not in two. The test run is clean. Who must approve the lesson before it is published? *Choose one.*
+
+- **A.** The workshop chief, who knows how the shop works
+- **B.** Ceibo's engineer, who knows the worker best
+- **C.** Nobody, because the evidence is strong enough
+- **D.** The owner, who decides about the contract
+
+**5.** The pilot is over. No brake or tyre fault was missed, and the chief needed three minutes for an order. But one small order in six was wrong. What should Ceibo's report advise? *Choose one.*
+
+- **A.** Wait with the contract, and repeat the pilot on a larger model
+- **B.** Sign now, with the wrong small orders and their cost shown
+- **C.** Go on with the pilot until the small orders are right
+- **D.** Sign now for small faults, and keep brakes and tyres by hand
+
+#### Single questions
+
+**6.** Adding each new client to a multi-tenant worker has meant a code change and a deploy. A third client is signing next week. What approach fits better? *Choose one.*
 
 - **A.** A branch in the repository per client, merged into the main branch whenever the client signs.
 - **B.** Onboarding as data, set by script: an organization, roles, policies, memory, a budget and a price.
 - **C.** A feature flag per client in the code, switched on when the client's contract is signed.
 - **D.** A copy of the codebase per client, so that each client's changes can't affect anyone else's worker or its deploys.
 
-**4.** A third company is added to a worker that already serves two. Which two checks should pass before the new company's first real document is processed? *Choose two.*
+**7.** A third company is added to a worker that already serves two. Which two checks should pass before the new company's first real document is processed? *Choose two.*
 
 - **A.** A review of the model provider's latest release notes.
 - **B.** Its own golden set, run against its own policies and memory.
 - **C.** A load test that doubles every company's daily volume.
 - **D.** The cross-tenant suite, run with all three companies present.
 
-**5.** During a pilot, a new client's supplier sends invoices in two currencies, which the worker has never seen. What should the worker do with these invoices? *Choose one.*
-
-- **A.** Ask the model to guess the client's currency rule from the invoice wording.
-- **B.** Close them in the invoice's own currency, and flag them in the weekly pilot report for the client.
-- **C.** Hold them with a clear reason for a person, until a rule or lesson for them is approved.
-- **D.** Convert them at today's published rate and close them, since a currency conversion is a simple, exact calculation.
-
-**6.** A client's policy requires two approvers on any payment above a threshold. The worker's other clients need only one. Where should this rule live? *Choose one.*
+**8.** A client's policy requires two approvers on any payment above a threshold. The worker's other clients need only one. Where should this rule live? *Choose one.*
 
 - **A.** In a code branch used only for that client's worker, deployed separately.
 - **B.** In the worker's system prompt, with a note saying which client it applies to.
 - **C.** In the worker's shared memory, so it can learn when two approvers are needed.
 - **D.** In that client's policy data, enforced by the action layer for that client only.
 
-**7.** A pilot report says "accuracy 97%". The client's finance lead asks what that means. Which report would answer best? *Choose one.*
+**9.** A pilot report says "accuracy 97%". The client's finance lead must now decide whether the service is worth its price, and wants to know how far to trust the figure. Which report answers both questions best? *Choose one.*
 
-- **A.** First-time-right with its range and sample size, plus held cases, cost and margin.
-- **B.** A selection of the worker's best runs, so the client sees what the worker can do at its best.
-- **C.** The same 97%, repeated with the date range of the pilot, so that the client knows exactly when the figure was measured.
-- **D.** A comparison with the accuracy of a leading public model benchmark on general documents.
+- **A.** First-time-right with its range and sample size, the held cases, and the cost per case.
+- **B.** The 97% with its range and sample size, who marked each case, and a list of those that failed.
+- **C.** Every held case with its reason, the time a person spent on it, and what it cost to finish.
+- **D.** The 97% for each week of the pilot, next to the cost per case and the price per case.
 
-**8.** In a pilot, the worker uses the largest model for every step. Accuracy meets the target but cost per outcome is twice the price. What should the team try first? *Choose one.*
-
-- **A.** Try a smaller tier on the simpler steps, checked against the golden set.
-- **B.** Remove human review from the pilot, since review is the most expensive part of each case.
-- **C.** Ask the client to accept a lower accuracy target, so the pilot can run on the cheapest tier.
-- **D.** Switch every step to the smallest tier at once, and accept whatever accuracy it gives.
-
-**9.** Your repository's `.mcp.json` adds a Neon MCP server, and local sessions use it. A cloud thread in your Claude project can't see the Neon tools. What gives cloud threads MCP tools? *Choose one.*
+**10.** Your repository's `.mcp.json` adds a Neon MCP server, and local sessions use it. A cloud thread in your Claude project can't see the Neon tools. What gives cloud threads MCP tools? *Choose one.*
 
 - **A.** Moving the server from `.mcp.json` into `.claude/settings.json`, which cloud threads load.
 - **B.** A line in CLAUDE.md naming the server, which cloud threads read and then connect to.
 - **C.** The connectors on your claude.ai account, because cloud threads don't load `.mcp.json`.
 - **D.** The server's URL set as a variable in the cloud environment, which threads read as MCP config.
 
-**10.** At the end of a pilot, the provider found two risks the client had not asked about: one supplier's documents fail half the time, and review cost is higher than planned. What should the pilot report do? *Choose one.*
-
-- **A.** Leave both risks out, since the client didn't ask and the pilot met its targets.
-- **B.** Put both risks in an appendix for the engineers, and keep the summary to the targets the client set.
-- **C.** Promise both will be fixed before go-live, without saying how or by when.
-- **D.** State both risks plainly, with their evidence and what the provider will do about each.
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. C.** A pilot is time-boxed and measured: success criteria are agreed first, so the result is a decision, not a feeling. (A) price does not give anyone numbers to decide on; (B) the firm's own work is what it needs evidence on; (D) without agreed measures, a longer pilot ends in the same argument. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**1. B.** The contract depends on brake and tyre faults (constraint 1). A random 30 would hold only about four of them, too few to show whether the worker misses any. (A) looks like the real work, and is right when the owner judges all reports together. (C) tests the part that costs an hour when it goes wrong, and leaves out the part that decides. (D) misses the reports where the worker is sure and wrong, and those are the dangerous ones here. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
 
-**2. A.** Golden sets are written with the expert: real cases from the customer's work, with the customer's answers. (B) grading the worker against its own answers measures nothing; (C) the engineer's guess may not be the client's correct answer; (D) generic cases miss the client's own rules and suppliers. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
+**2. C.** The chief corrects a wrong order on the spot. So a fault that the worker missed looks like a good order in the end, and nobody can count it. The target is about what the worker missed. (A) shows where the worker has doubts, but not what it missed. It can be sure and wrong. (B) finds missed faults when the chief sees only the orders. Here they already read every report. (D) adds a model's opinion to a comparison that the chief makes for every order. What is missing is a record of the result. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
 
-**3. B.** A new company is configuration, never code: one script creates it, and the same tests run with it included. (A) still a code change per client, with merge conflicts to match; (C) flags in code grow with every client and still need a deploy; (D) copies drift apart and every fix must be made many times. *Domain 2, Configuration and SDLC Integration. Read:* [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/)
+**3. D.** All 120 reports cost about 36 dollars of the 900, so cost doesn't bind in this pilot. The two targets do. Afterwards there are 120 more reports to test on, and no contract at risk. (A) changes the worker in the middle of its test, and nobody knows that a report has only a small fault before it has been read. (B) measures two workers at once, and a fault missed by the smaller model ends the contract. (C) is the right order when the present model costs too much for the price. Here the answers come on the last evening, and that evening is needed to test the worker that will do the pilot. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
 
-**4. B, D.** With a new tenant, prove isolation again with everyone present, and prove quality on the new tenant's own work. (A) unrelated to whether this company is set up correctly; (C) useful later, but it does not show the new company is isolated or served well. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [18.13 How do you prove companies stay apart?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/)
+**4. C.** The lesson changes only orders for lamps, and it has six independent cases and a clean run. By the agreed rule, Ceibo publishes it without a person (constraint 3). (A) is right for a lesson that can change an order for brakes or tyres. A person who must approve every small lesson soon approves them all without reading. (B) asks someone who can test the worker, and the clean run has already done that. (D) asks a person who has the authority, and who doesn't write or read these orders. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.7 Who approves: tiers by risk: "What are the three tiers?"](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/who-approves-tiers-by-risk/#what-are-the-three-tiers)
 
-**5. C.** New situations are held for a person with a reason. Held cases are evidence for the dream and for the pilot report. (A) a guess is not the client's rule and may move money wrongly; (B) moves money under a rule nobody approved, and the review comes a week late; (D) the client's rule for currency may not be today's rate. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+**5. B.** Both targets that were agreed before the start are met (constraint 1). The wrong small orders are a known cost of an hour each, so the owner should see them and can decide with them. (A) spends another three weeks on a question that nobody asked before the start. (C) is right when small orders are part of the agreed targets. Here it changes the test after the result is known. (D) turns the result around. The brakes and tyres went well, and the small faults did not. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [Starting an AI-native services firm](https://agentfactory.panaversity.org/from-skills-to-income/starting-an-ai-native-services-firm/)
 
-**6. D.** Policy is per company and enforced in code; memory and prompts never hold a company's limits. (A) per-client code is the drift that onboarding as data avoids; (B) a prompt rule is not enforced and can leak to other clients; (C) shared memory reaches every client, and memory never sets policy. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
+**6. B.** A new company is configuration, never code: one script creates it, and the same tests run with it included. (A) still a code change per client, with merge conflicts to match; (C) flags in code grow with every client and still need a deploy; (D) copies drift apart and every fix must be made many times. *Domain 2, Configuration and SDLC Integration. Read:* [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/)
 
-**7. A.** A pilot report gives the evidence a customer decides on: accuracy with its range, cost, margin, risks and what was learned. (B) cherry-picked runs are not evidence for a decision; (C) one number, still with no range, sample or cost; (D) a benchmark says nothing about the client's own work. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**7. B, D.** With a new tenant, prove isolation again with everyone present, and prove quality on the new tenant's own work. (A) unrelated to whether this company is set up correctly; (C) useful later, but it does not show the new company is isolated or served well. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [18.13 How do you prove companies stay apart?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/)
 
-**8. A.** Model choice is measured: test a cheaper tier per step on the golden set, and keep quality above the agreed bar. (B) review cost was not the problem, and it protects the client; (C) moves the client's bar instead of measuring which steps can use a cheaper tier; (D) accuracy may fall below the target the pilot must meet. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+**8. D.** Policy is per company and enforced in code; memory and prompts never hold a company's limits. (A) per-client code is the drift that onboarding as data avoids; (B) a prompt rule is not enforced and can leak to other clients; (C) shared memory reaches every client, and memory never sets policy. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
 
-**9. C.** Cloud threads skip `.mcp.json`; their MCP tools come from the claude.ai account's connectors. Checked against Anthropic's docs in December 2026. (A) cloud threads don't apply that file either; (B) CLAUDE.md is instructions, not a server list; (D) environment variables are not an MCP server list. *Domain 3, Claude Code Customization and Extension. Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
+**9. A.** The range and the sample size say how far to trust the rate, and the held cases and the cost say what the client pays for. (B) is a rate that can be defended, but it says nothing about cost, so the price can't be judged; (C) shows the work that is left for people, but gives no rate for the cases that the worker closed; (D) has the cost, but no range and no sample size, so nobody knows how far to trust the 97%. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
 
-**10. D.** A pilot report includes risks and what was learned, with evidence, because the customer is deciding on the whole service. (A) hiding known risks breaks the trust the service is sold on; (B) the people deciding read the summary, so the risks are hidden where it matters; (C) a promise with no plan is not evidence. *PCDV-F only (From Skills to Income, not on CCDV-F). Read:* [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
+**10. C.** Cloud threads skip `.mcp.json`; their MCP tools come from the claude.ai account's connectors. Checked against Anthropic's docs in December 2026. (A) cloud threads don't apply that file either; (B) CLAUDE.md is instructions, not a server list; (D) environment variables are not an MCP server list. *Domain 3, Claude Code Customization and Extension. Read:* [12.7 The same agent outside the app](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/)
 
 </details>
 

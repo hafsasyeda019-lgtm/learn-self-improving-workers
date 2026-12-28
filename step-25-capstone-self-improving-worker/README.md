@@ -107,102 +107,120 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 25` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-25.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A developer building a capstone worker asks Claude Code to "build the whole worker". It writes 4,000 lines in one go, and nobody can say which parts were tested. What way of working fits better? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten questions, written like the exam's: each says how many answers to choose. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 25` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+
+#### Case 1: Why is my pay lower?
+
+> Lufubu Pay, in Kitwe, does the payroll for nine farms and workshops. For its capstone, a team builds an AI worker that answers employees' pay questions by phone message, in English or Bemba. One phone often serves a whole team, so each session starts with a staff number and a PIN. The phone company ends a session after 20 seconds without an answer. One model call takes about 12.
+>
+> Every question needs the same four records: the payslip, the hours, the loans and the open complaints. Every answer also needs the pay rules, three pages that change once a year. Nobody at Lufubu reads an answer before it goes out.
+>
+> A model judge agreed with the payroll clerks on 48 of 50 English answers, and on 31 of 50 in Bemba.
+>
+> **Constraints**
+>
+> 1. An auditor must see that every question goes through the same checks, in the same order.
+> 2. Every amount in an answer must come from the four records.
+> 3. For each release, the clerks have two hours. They mark 20 answers an hour.
+
+**1.** Which design should the team choose for answering a question? *Choose one.*
+
+- **A.** An orchestrator gives each of the four records to its own subagent
+- **B.** A model sorts the question first, then code reads what that kind needs
+- **C.** An agent reads the records that it needs, and a trace keeps its steps
+- **D.** Code reads the four records, then one model call writes the answer
+
+**2.** Where should the pay rules live, so that the worker can use them? *Choose one.*
+
+- **A.** Behind a search tool, which returns the best passages
+- **B.** In the system prompt, before a cache breakpoint
+- **C.** In a skill, which the worker loads when it needs them
+- **D.** In a memory store, beside each employer's lessons
+
+**3.** Code finds an amount in an answer that is in none of the records. What should happen to this answer? *Choose one.*
+
+- **A.** Code sends the answer, and says that one amount is unsure
+- **B.** Code sends the error back to the model, twice at most
+- **C.** Code sends the recorded amounts instead, in a fixed text
+- **D.** Code holds the answer until a clerk has checked it
+
+**4.** An employee writes again, a week after an earlier question. What should the new session get from the earlier one? *Choose one.*
+
+- **A.** A short summary of it, stored under the staff number
+- **B.** Nothing, because the records show what is still open
+- **C.** Its last messages, stored under the phone's number
+- **D.** Its full text, stored under the staff number
+
+**5.** The golden set has 60 questions, 30 in each language. Code checks the amounts. Who should mark the explanations before a release? *Choose one.*
+
+- **A.** The clerks mark all 60, because no judge replaces a person's reading
+- **B.** The clerks mark 20 in each language, and the judge marks the others
+- **C.** The judge marks all 60, because its marks were checked in both languages
+- **D.** The judge marks the English ones, and the clerks mark the Bemba ones
+
+#### Single questions
+
+**6.** A developer building a capstone worker asks Claude Code to "build the whole worker". It writes 4,000 lines in one go, and nobody can say which parts were tested. What way of working fits better? *Choose one.*
 
 - **A.** Ask a second model to review all 4,000 lines at once, and accept the code if it finds no bugs.
 - **B.** Ask for a plan first, then build one part at a time, running the tests after each part.
 - **C.** Ask for the whole worker again with a longer, more detailed prompt, so the second try is correct.
 - **D.** Let Claude Code commit after every file, so there is a history of what it wrote and when.
 
-**2.** A team wants Claude Code to follow the same project rules (test commands, folders it must not touch, naming) in every session, for every developer on the repository. Where should the rules go? *Choose one.*
+**7.** Half of a team uses Claude Code, and the other half uses Codex. The repository has no rules file yet. Both tools should follow the same project rules in every session: the test commands, the names, and the folders they must not touch. Where should the rules go? *Choose one.*
 
-- **A.** In each developer's first message of every session, pasted from a shared document.
-- **B.** In a comment at the top of the main source file, where Claude Code will probably see it.
-- **C.** In the project's instructions file checked into the repository, which every session reads.
-- **D.** In each developer's personal settings on their own machine, so everyone can adjust them.
+- **A.** In rule files under `.claude/rules/`, checked into the repository.
+- **B.** In a `CLAUDE.md` at the top of the repository, checked in.
+- **C.** In an `AGENTS.md` at the top of the repository, checked in.
+- **D.** In a skill in `.claude/skills/`, checked into the repository.
 
-**3.** A team wants Claude Code to be blocked, every time, from running a deploy command, even if a prompt asks for it. Which mechanism gives that guarantee? *Choose one.*
+**8.** Only the CI pipeline should deploy a team's worker. The shared settings deny the deploy command, but last week Claude Code wrote a small script that deployed the worker, and ran the script. The deploy key is in every developer's environment. What makes sure that no session can deploy, however it tries? *Choose one.*
 
-- **A.** A permission rule or hook in the settings that denies the command before it runs.
-- **B.** A line in the project instructions saying "never deploy", in capital letters.
-- **C.** A reminder in each prompt that deploying is not allowed in this repository.
-- **D.** A `PostToolUse` hook that flags any deploy command in the session log and alerts the team at once.
+- **A.** Take the deploy key out of the developers' environments, and keep it only in CI.
+- **B.** Add deny rules for scripts and for all the other known ways to run the deploy command.
+- **C.** Add a `PreToolUse` hook that refuses each command with the word "deploy" in its text.
+- **D.** Add "never deploy, not even from a script" to the rules file that each session reads.
 
-**4.** A capstone worker's tools return whole database rows with 60 columns, and the model often picks the wrong field. Which two changes to the tools help most? *Choose two.*
+**9.** A capstone worker's tools return whole database rows with 60 columns, and the model often picks the wrong field. Which two changes to the tools help most? *Choose two.*
 
 - **A.** Return every row of the table, so no record is missing.
 - **B.** Merge all the tools into one tool with a mode argument.
 - **C.** Describe in each tool what it returns and when to use it.
 - **D.** Return only the fields the task needs, named clearly.
 
-**5.** A capstone worker reads a client's records through an MCP server. A reviewer asks how the worker is stopped from reading another company's records. Which answer is right? *Choose one.*
+**10.** A capstone worker reads a client's records through an MCP server. A reviewer asks how the worker is stopped from reading another company's records. Which answer is right? *Choose one.*
 
 - **A.** The server returns all companies' records, and the worker filters out the ones it shouldn't see.
 - **B.** The server sets the company from the verified token, and its tools take no company id as input.
 - **C.** The worker's prompt tells it which company it is serving, and it passes that id to each tool.
 - **D.** Each tool checks that the company id in its arguments looks like a valid id before it runs.
 
-**6.** A worker needs a client's standard procedure for disputed invoices: a few pages of steps used in some runs only. Which capability mechanism fits best? *Choose one.*
-
-- **A.** A skill, loaded only when a run needs the procedure, instead of text in every prompt.
-- **B.** The full procedure pasted into the system prompt, so the worker always has it ready.
-- **C.** A fine-tuned model trained on the procedure, so it knows the steps without reading them.
-- **D.** A tool that returns the whole procedure as its result every time the worker starts.
-
-**7.** A capstone worker's answers cite source documents. A client finds an answer citing a page that does not contain the quoted words. What change makes this failure visible before the client sees it? *Choose one.*
-
-- **A.** Store each source's page count, and reject any citation that points past its last page.
-- **B.** Ask the model in the prompt to be more careful about its quotes and to double-check each citation.
-- **C.** Use a larger model, since larger models quote their sources more accurately than smaller ones.
-- **D.** Check in code that each quote appears in the cited source, and reject answers that fail.
-
-**8.** A team building a capstone worker can't decide between a fixed workflow and an autonomous agent. The job has six known steps, and only one step needs judgement about free text. Which design fits? *Choose one.*
-
-- **A.** A fixed workflow for all six steps, with a rule-based parser for the free text as well.
-- **B.** An autonomous agent for all six steps, so it can change the order whenever it thinks best for a given document.
-- **C.** Two agents in a debate for every step, so each one can check the other's work.
-- **D.** A workflow for the fixed steps, calling an agent only for the judgement step.
-
-**9.** A worker's long runs start following its rules less well after an hour, as the context fills with tool output. Which change targets the cause? *Choose one.*
-
-- **A.** Switch to a model with a larger context window, so the growing tool output fits more comfortably for the whole run.
-- **B.** Prune old tool output and keep a progress file, so the rules stay in view.
-- **C.** Make the run stop after an hour, and start the whole task again from the beginning.
-- **D.** Repeat every rule in each user message, so the model sees them again before every turn.
-
-**10.** A client asks a capstone team to prove the worker improved after its first promoted lesson. Which evidence answers that best? *Choose one.*
-
-- **A.** Screenshots of a few runs after the lesson where the worker handled cases well.
-- **B.** A list of the lessons now in memory, with the date each one was promoted.
-- **C.** The same golden set run before and after the lesson, with the change and its cost.
-- **D.** The dream's report of how many patterns it found in the runs, and how confident it was in each lesson it proposed.
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Plan before you act, and build in small verified steps; each part is tested before the next one starts. (A) one review of a huge change misses what step-by-step tests catch; (C) a bigger single change is still too large to check; (D) a history of untested changes is still untested, and commits are the learner's. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**1. D.** The steps are known before the run and must be the same every time (constraint 1), so code holds them. The model is needed only to explain the result, and one call also fits into 20 seconds. (A) adds model calls to four simple lookups, and the model decides how the work is shared. (B) is a good pattern when each kind of question needs other records. Here all need the same four, and the extra call takes too long. (C) is right when the path changes with what is found and a record of the path is enough. A trace shows what was done, but it can't promise the same checks next time. *Domain 1, Architecture and Runtime Selection. Read:* [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/)
 
-**2. C.** Project rules live in the instructions file in the repository, so every session and every developer shares them. (A) people forget, and the rules drift between sessions; (B) not a file Claude Code reads as instructions in every session; (D) personal settings are not shared, so the rules differ per person. *Domain 3, Claude Code Customization and Extension. Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
+**2. B.** Every answer needs all three pages, and they change once a year. In the prompt they are always there, and the cache makes the repeated text cheap. (A) is right for a long collection, where an answer needs a small part. Three pages are short enough to give in full. (C) saves tokens when only some runs need the text. Here every run would load it, with one more step each time. (D) mixes official rules with things that a worker has learned, and a lesson must never look like a rule. *Domain 8, Capability Mechanism Selection. Read:* [29.7 Caching by how often content changes](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/caching-by-how-often-content-changes/)
 
-**3. A.** Settings and hooks enforce deterministically; instructions and prompts only ask. (B) instructions guide the model; they don't block a command; (C) a prompt can be ignored or overridden by later text; (D) a hook, but it runs after the command, so the deploy has already happened. *Domain 3, Claude Code Customization and Extension. Read:* [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/)
+**3. C.** The first call took about 12 seconds, so a second one would end after the session has closed. A fixed text with recorded amounts is correct (constraint 2) and arrives in time. (A) breaks the rule for amounts, and leaves the employee to guess which figure is right. (B) is the usual next step, because the model can read the records again. Here there are only about eight seconds left. (D) is safe for the content, but the employee gets no answer before the phone session ends. *Domain 6, Grounding and Source Citation. Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
 
-**4. C, D.** Tools are prompts: shape the response to the task and say clearly what the tool does and returns. (A) floods the context and makes the wrong pick likelier; (B) one vague tool is harder for the model to choose and call well. *Domain 8, Tool Design and Response Shaping. Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
+**4. B.** The payslip, hours, loans and complaints are read again for each question, so they are complete and up to date. An old chat adds only text that may be out of date. (A) is good practice when the chat holds something that no system records. Here even the complaints have a record. (C) shows one person's pay to another, since a whole team may use the phone. (D) adds a long text to each new session, and its old amounts may no longer be right. *Domain 6, Context Management for Long-Running Sessions. Read:* [26.6 Memory outside the window, scoped per person and company](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/memory-outside-the-window/)
 
-**5. B.** Tenant comes from the verified token on the server side, never from tool input the model controls. (A) other companies' data has already reached the model; (C) the model could pass any id, and a prompt is not a control; (D) a valid-looking id can still be another company's. *Domain 8, MCP Server Development and Integration. Read:* [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
+**5. D.** In English the judge agrees with the clerks almost every time. In Bemba it is wrong on 19 of 50. The clerks can mark 30 answers in an hour and a half, which fits their time (constraint 3). (A) needs three hours, and the clerks have two. (B) uses the clerks' two hours in full, but leaves ten Bemba answers to a judge that is often wrong there. (C) is right once the judge has shown good agreement in both. It was checked in Bemba, and it did badly. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
 
-**6. A.** A skill carries a reusable procedure that loads on demand; tools act, and prompts carry what every run needs. (B) pays for the tokens in every run that doesn't need it; (C) costly, slow to change, and the procedure will change; (D) loads it into every run, needed or not. *Domain 8, Capability Mechanism Selection. Read:* [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
+**6. B.** Plan before you act, and build in small verified steps; each part is tested before the next one starts. (A) one review of a huge change misses what step-by-step tests catch; (C) a bigger single change is still too large to check; (D) a history of untested changes is still untested, and commits are the learner's. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**7. D.** Grounding is checked in code: a citation must match its source, or the answer is rejected or abstains. (A) catches impossible pages, but not a real page that lacks the quoted words; (B) a request is not a check; the bad quotes still reach the client; (C) better odds, but still no check on each quote. *Domain 6, Grounding and Source Citation. Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
+**7. C.** Both tools read `AGENTS.md`, and Claude Code uses it when the project has no `CLAUDE.md`, so one file gives everyone the same rules. (A) is a good place for rules that Claude Code needs only with some files, but Codex doesn't read that folder; (B) is right when the whole team uses Claude Code, but Codex would start with no rules; (D) suits steps that are needed for some tasks, and these rules must be there in every session. *Domain 3, Claude Code Customization and Extension. Read:* [12.4 Rules the agent reads](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/rules-the-agent-reads/)
 
-**8. D.** Use code where the path is known and an agent only where judgement is needed. (A) rules can't make the judgement the free text needs; (B) fixed steps lose their predictability and their tests; (C) doubles the cost for steps that need no judgement. *Domain 1, Architecture and Runtime Selection. Read:* [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/)
+**8. A.** Without the key, a deploy fails whatever command or script a session runs. (B) blocks more routes, but a deny rule matches only the text of a command, and a script with a new name gets past it; (C) is code that decides before the call, which is right for a command with a fixed form, but the text that runs a script need not hold the word; (D) lowers the odds, and an instruction can't block anything. *Domain 3, Claude Code Customization and Extension. Read:* [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/)
 
-**9. B.** Context engineering keeps the window lean: prune stale output and carry state in a file, not the transcript. (A) a bigger window fills too, and drift still sets in; (C) loses the work done so far instead of keeping the context clean; (D) adds tokens to a context that is already too full. *Domain 6, Context Management for Long-Running Sessions. Read:* [26.3 Tool-output pruning and context editing](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/tool-output-pruning-and-context-editing/)
+**9. C, D.** Tools are prompts: shape the response to the task and say clearly what the tool does and returns. (A) floods the context and makes the wrong pick likelier; (B) one vague tool is harder for the model to choose and call well. *Domain 8, Tool Design and Response Shaping. Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
 
-**10. C.** An improvement is shown by the same measure before and after, on the same golden set, with its cost. (A) hand-picked runs are not a before-and-after measure; (B) shows what changed, not whether the work improved; (D) the proposer's confidence is not a measured result. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+**10. B.** Tenant comes from the verified token on the server side, never from tool input the model controls. (A) other companies' data has already reached the model; (C) the model could pass any id, and a prompt is not a control; (D) a valid-looking id can still be another company's. *Domain 8, MCP Server Development and Integration. Read:* [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
 
 </details>
 

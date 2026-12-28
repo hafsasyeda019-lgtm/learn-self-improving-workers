@@ -114,129 +114,170 @@ Mark the system prompt and tool definitions for prompt caching, run the triage t
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 2` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-02.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A travel agency's rebooking worker sometimes calls `search_flights` forty times in one run, each time with slightly different dates, and never gives an answer. Its loop has no limits. Which change addresses the cause? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen questions, written like the exam's: each says how many answers to choose. The first seven are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 2` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** Add a line to the system prompt telling the model to stop searching after five attempts and answer with the best flight found.
-- **B.** Give the loop a turn limit, a cost cap and a time limit, checked in code before every model call.
-- **C.** Raise `max_tokens`, so the model has room to compare all the results in one answer instead of searching again.
-- **D.** Add a two-second pause between tool calls, so the flight search service has time to return fuller results.
+#### Case 1: Sixty odd readings
 
-**2.** A bank's statement worker retries every failed API call five times with exponential backoff. The logs show one request that failed five times with a 400 `invalid_request_error`, costing six minutes. What should the code do with that error? *Choose one.*
+> Tana Ridge Water sends bills to 9,000 homes near Embu in Kenya. On the last night of each month, its worker looks at about 60 readings that seem odd. It starts at five in the morning, and nobody is in the office before eight. For each reading, it writes "correct" or "read again" in a file.
+>
+> Most model calls end within 20 seconds. When a meter was replaced, the model compares two years of readings, and that call can take four minutes.
+>
+> At six, the billing program takes the file. A home marked "read again" gets no bill yet, and a person visits its meter. All other homes get a bill, also when their reading is not in the file.
+>
+> **Constraints**
+>
+> 1. Two models have passed the company's tests for this job.
+> 2. When a home complains, the company must show which value the worker saw. The office corrects wrong readings in the billing program, and the new value replaces the old one.
+> 3. Traces are kept by an outside firm. Names, addresses and phone numbers must not go there.
 
-- **A.** Keep the retries, but cap total retry time at one minute and alert a person when a request fails five times.
-- **B.** Treat a 400 as the model refusing the task, and show the person the refusal message instead of an answer.
-- **C.** Switch to a different model on a 400, since another model may accept a request that this one rejected.
-- **D.** Fix the request, since a 400 is the caller's fault; retry only service faults, with backoff, and log request ids.
+**1.** At ten to six, the run reaches its time limit. It has judged 45 of the 60 readings. What should it write in the file? *Choose one.*
 
-**3.** A hospital supplies worker logs four kinds of failed call over a week. Which TWO should its code retry after a wait? *Choose two.*
+- **A.** The 45 answers, and "correct" for the other 15
+- **B.** Nothing, and a message that the run was not finished
+- **C.** The 45 answers, and a report that lists the other 15
+- **D.** The 45 answers, and "read again" for the other 15
+
+**2.** At a quarter past five, every call comes back with a 529, also after the SDK's own retries. The service's status page says that only this model is overloaded, probably until about eight. What should the worker do? *Choose one.*
+
+- **A.** Go on with the other model from now on
+- **B.** Send each call again at once, up to 50 times
+- **C.** Wait longer before each new try, until it works
+- **D.** End the run, and report it to the office
+
+**3.** Last month, one call never came back, and the run stood still. Which deadline should the team set for a model call? *Choose one.*
+
+- **A.** One minute for each try, with two retries
+- **B.** One minute for each try, with five retries
+- **C.** Five minutes for each try, with two retries
+- **D.** None, as the time limit of the run is enough
+
+**4.** The tool `get_reading` returns the home, its address and the meter's value. What should its span in the trace hold? *Choose one.*
+
+- **A.** The time that the call took, and whether it worked
+- **B.** The reading's number, and whether the call worked
+- **C.** The reading's number and the value that came back
+- **D.** The full result, as the model received it
+
+#### Case 2: Chairs for forty hotels
+
+> Officina Brenta, near Padua in Italy, repairs furniture for forty hotels. A hotel sends a list of damaged pieces, and a worker prepares the price offer. The worker is a loop with two tools: `get_prices`, and `ask_measure`, which asks the workshop to measure a piece.
+>
+> An offer takes about six model calls. Somebody in the workshop has to find the piece first. So each measure takes 10 to 40 minutes, and then the loop goes on. The instructions, the price rules and the tools are the same in every call, and they make up most of the input. An offer usually costs 45 cents, and no single call has ever cost more than 8 cents.
+>
+> **Constraints**
+>
+> 1. One offer may cost the workshop 60 cents at most. The owner accepts no exception.
+> 2. The pieces of one set are equal, so the workshop measures only one piece of each set.
+> 3. Elio, the head of the workshop, checks the wood and the sums in every offer before it goes to the hotel.
+
+**5.** Before each model call, the loop compares the cost so far with a cap, and it stops when the cap is reached. Which cap should the team set? *Choose one.*
+
+- **A.** 45 cents
+- **B.** 52 cents
+- **C.** 68 cents
+- **D.** 60 cents
+
+**6.** A hotel asks for an offer for 14 chairs, in two sets of seven. Elio opens the trace of the run.
+
+```text
+chat             turn 1   tool_use
+execute_tool     get_prices     ok
+chat             turn 2   tool_use
+execute_tool     ask_measure    set A, chair 1   ok
+execute_tool     ask_measure    set B, chair 1   ok
+chat             turn 3   end_turn
+```
+
+The offer has a price for all 14 chairs. What should Elio do with it? *Choose one.*
+
+- **A.** Run it again, as three turns are too few for 14 chairs
+- **B.** Send it to the hotel, as every step in the trace is ok
+- **C.** Send it back, as twelve chairs were never measured
+- **D.** Check the wood and the sums, as no step is missing
+
+**7.** The team wants to pay less for the part of the input that never changes. A cache write costs a quarter more than normal input for five minutes, and twice as much for an hour. What should they do? *Choose one.*
+
+- **A.** Cache this part for an hour
+- **B.** Cache only the hotel's list, for an hour
+- **C.** Leave the cache off for this worker
+- **D.** Cache this part for five minutes
+
+#### Single questions
+
+**8.** A library's loan worker calls the model through the SDK, which tries a failed call twice more by itself. A developer has wrapped each call in a function of their own, which tries up to three times. In busy hours, the logs show nine requests for one failed call, and the number of 429 errors keeps growing. What should the team change? *Choose one.*
+
+- **A.** Keep both layers, and let the wrapper try again only after a 429 or a 529.
+- **B.** Keep both layers, and let the wrapper wait ten seconds before each new try.
+- **C.** Turn off the retries in both layers, so that each failed call is reported at once.
+- **D.** Take the retries out of the wrapper, and leave them to the SDK alone.
+
+**9.** A hospital supplies worker logs four kinds of failed call over a week. Which TWO should its code retry after a wait? *Choose two.*
 
 - **A.** A 529 `overloaded_error` returned during a busy hour on a model the suite has run.
 - **B.** A 401 `authentication_error`, first seen right after the team rotated its keys.
 - **C.** A 429 `rate_limit_error` that comes back with a `retry-after` header on it.
 - **D.** A 400 that says usage has reached the spend limit the team set.
 
-**4.** An audit firm's sampling worker reports "I checked all 12 invoices in the sample and found no exceptions." The run's trace has one span per tool call, and shows seven calls to `get_invoice`. What should the reviewer conclude? *Choose one.*
+**10.** An audit firm's sampling worker reports "I checked all 12 invoices in the sample and found no exceptions." The run's trace has one span per tool call, and shows seven calls to `get_invoice`. What should the reviewer conclude? *Choose one.*
 
 - **A.** Only seven invoices were read, so the answer overstates the work: treat it as under-acting and find out why.
 - **B.** The worker probably read some invoices from memory, so the answer is likely right and only the trace is incomplete.
 - **C.** The trace system dropped five spans, so the team should switch tracing tools before reviewing further runs.
 - **D.** Five invoices were probably served from the prompt cache, which skips writing a span for a cached tool result.
 
-**5.** A claims worker builds each request with today's date and the claim number at the top of the system prompt, followed by 6,000 tokens of fixed rules and the tool definitions. Prompt caching is on, but usage shows no cache reads. What is the most direct fix? *Choose one.*
+**11.** A claims worker builds each request with today's date and the claim number at the top of the system prompt, followed by 6,000 tokens of fixed rules and the tool definitions. Prompt caching is on, but usage shows no cache reads. What is the most direct fix? *Choose one.*
 
 - **A.** Lengthen the cache lifetime to one hour, so the cached rules survive the gap between one claim and the next claim arriving.
 - **B.** Move the fixed rules into the user turn, where caching applies to every message the request contains.
 - **C.** Shorten the fixed rules to under 1,024 tokens, so the cache has less text to match on each request.
 - **D.** Put the fixed rules and tools first, and the date and claim number after the cached part.
 
-**6.** A recruiter's screening worker reports its own cost per run by multiplying all input tokens by the normal input price. The finance team's bill is about 40 percent lower than the worker's reports. What is the likely reason? *Choose one.*
-
-- **A.** Batch discounts apply to every request automatically, so realtime calls are billed at half the list price.
-- **B.** The finance bill leaves out output tokens, which are priced lower than input tokens, so the two totals can never match.
-- **C.** The worker ignores the usage fields for cached tokens, which are billed at their own lower prices.
-- **D.** The model reports its token counts in characters, so every figure the worker multiplies is about four times too large.
-
-**7.** A pharmacy chain's worker passed every check in March. In April its answers changed shape overnight, though nobody touched the code. The configuration names the model by an alias that always points to the newest version. What should the team change? *Choose one.*
+**12.** A pharmacy chain's worker passed every check in March. In April its answers changed shape overnight, though nobody touched the code. The configuration names an older model by its short alias, which points to that model's most recent dated snapshot. What should the team change? *Choose one.*
 
 - **A.** Keep the alias so the worker gets each improvement, and ask the model in the system prompt to keep the answer format it used in March.
-- **B.** Pin the full model id, and move to a new model only after the suite has run on it.
+- **B.** Pin the exact dated id, and move to a new version only after the suite has run on it.
 - **C.** Switch to the largest model tier, since larger models change less from one release to the next.
-- **D.** Lower the temperature to zero, so the newest model behaves the same way as the old one did.
+- **D.** Add more examples to the prompt, so that the new version keeps the shape that the old one used.
 
-**8.** A start-up's developers share one Anthropic API key, kept in a file at the repository root. Someone notices the file was committed last month. Which response handles the key correctly? *Choose one.*
+**13.** A start-up's developers share one Anthropic API key, kept in a file at the repository root. Someone notices the file was committed last month. Which response handles the key correctly? *Choose one.*
 
 - **A.** Revoke the key now, issue new keys per project in files git ignores, and set a spending limit on the workspace.
 - **B.** Keep the key, but move it to an environment variable that every developer sets the same way on their laptop.
 - **C.** Delete the file in a new commit, so the key no longer appears in the latest version of the repository.
 - **D.** Make the repository private, rewrite its history to remove the file, and ask everyone to clone it again.
 
-**9.** A research worker has a $2 cost cap per run. Its code adds each call's cost after the call returns and stops when the total passes $2. One run ended at $5.40, after a final call with a very long context. What is the better design? *Choose one.*
-
-- **A.** Remove the cap and rely on the workspace's monthly spending limit to stop runaway runs instead.
-- **B.** Lower the cap to $1, so the run stops well before it can reach $2 even if a final call runs over.
-- **C.** Set `max_tokens` on every call, so that no single response can cost more than the $2 cap allows.
-- **D.** Check the cap before every model call, from an estimate of that call's cost, and stop before sending it.
-
-**10.** An energy company's billing worker sometimes hangs for twenty minutes on one model call, holding up the whole overnight batch. The loop has a turn limit but nothing else. What should be added? *Choose one.*
-
-- **A.** A rule in the system prompt asking the model to answer quickly and keep every reply short and simple.
-- **B.** A deadline on every request and a time limit on the whole run, so a hanging call is cut off.
-- **C.** A smaller, faster model for the whole batch, so each call finishes sooner and a stall costs less time.
-- **D.** A retry with exponential backoff whenever a call returns an overloaded error, so the batch keeps moving.
-
-**11.** A payroll bureau tells its API provider that "some calls failed yesterday afternoon" and asks why. The provider can't trace any of them. What should the worker's logs have kept for each failed call? *Choose one.*
-
-- **A.** The full prompt and response of each call, so the provider's engineers can replay the exact request.
-- **B.** A screenshot of the error shown to the user, with the time on the user's own device when it happened.
-- **C.** The request id from each response, with the time, the error type and the status code of that call.
-- **D.** The API key used for the call, so the provider can find every request that the key made that day.
-
-**12.** An insurer's claims worker took four minutes on one run, and the developer wants to know which part was slow. The log has only the run's start and end times. What should the worker record? *Choose one.*
-
-- **A.** A timer around the whole run that warns when a run takes longer than two minutes, with the claim number.
-- **B.** The model's own account, at the end of each run, of which step took the longest and the reason why.
-- **C.** A count of tool calls per run, compared with the average count, so an unusual run stands out at once.
-- **D.** A span for every model call and tool call, each with its duration and tokens, in one trace for the run.
-
-**13.** A finance lead wants to know what last night's run did without reading its 3,000-line trace. What should each run leave behind? *Choose one.*
-
-- **A.** A short run record: the input, each decision and its reason, how it stopped, its cost and its trace id.
-- **B.** The full trace, emailed to the finance lead every morning, so that nothing the run did is ever hidden.
-- **C.** The model's final message only, which already sums up in its own words what the worker did in the run.
-- **D.** A dashboard with the average cost and length of all runs this month, updated after each run finishes.
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. B.** Never rely on the model alone to stop: limits your code checks before every call are what end a runaway loop. (A) leaves the stop to the model, which is what failed; an instruction is not a limit; (C) `max_tokens` caps one response's length; it does nothing about how many turns the loop runs; (D) slows the runaway loop down without ever stopping it. *Domain 1, Agent Pattern Diagnosis. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
+**1. D.** A reading that is not in the file is billed as it stands. Only "read again" keeps the 15 unchecked readings away from the bills. (A) says that somebody checked these readings, and nobody did. (B) loses the 45 answers too, and all 60 odd readings are billed. (C) is the honest way to hand over half a job in most systems. Here the 15 homes get a bill at six, before anyone reads the report. *Domain 1, Agent Pattern Diagnosis. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
 
-**2. D.** Sort every failure by whose fault it is before acting: fix your own, retry the service's. (A) caps the waste but still retries a request that can never succeed; the fix is in the request; (B) confuses a broken request with a refusal, which arrives as a normal 200 response; (C) a malformed request fails on any model; falling back hides a bug in your code. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+**2. A.** The file is due at six, two hours before the overload should end. The second model has passed the same tests (constraint 1). (B) adds more load to a service that has too much, and it can use up the time in the same way. (C) is the right habit for an overload when there is time. Here the bills go out at six, before the service is back. (D) is fine when a person can act on the report. Nobody reads it before eight, and by then the bills are made. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
 
-**3. A, C.** Overload and rate limits are the service's side and clear with time; a bad key or a spend limit doesn't. (B) a wrong or revoked key stays wrong, so it needs a person to fix the key file; (D) never retried: someone must raise the limit or wait for the period it names. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+**3. C.** A good call can take four minutes when a meter was replaced. The deadline must be longer than that, and still end a call that hangs. (A) is a sound choice when every call is short. Here it cuts off each long comparison, three times in a row. (B) cuts off the long comparisons six times, and none of them can ever finish. (D) doesn't help. The time limit is checked between calls, so a call that hangs is never stopped. *Domain 2, Integration Resilience. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
 
-**4. A.** Read the trace to see what ran, and check the answer separately; a confident report is not evidence. (B) the model has no memory of invoices it never fetched; the trace is the record of what ran; (C) assumes a tooling fault with no evidence, when a span is written for every call; (D) caching never skips a tool call: every call still runs, and each one still gets its span. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
+**4. C.** The office may replace the value later, so only the trace can show what the worker saw (constraint 2). The address stays out (constraint 3). (A) helps to find a slow step. It can't say which reading was looked at, or what it showed. (B) keeps the trace small, and it is enough when the old value can be looked up. Here the billing program holds only the new one. (D) would prove the value, but it sends the address to the outside firm. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
 
-**5. D.** The cache matches an exact prefix, so whatever never changes must come first, and whatever changes per request after it. (A) a longer life can't help an entry whose prefix never matches twice; (B) moves text without fixing the order: what changes still sits before what doesn't; (C) too short a prefix can't be cached at all, and the changing date still comes first. *Domain 5, Cost Diagnosis and Optimization. Read:* [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/)
+**5. B.** The call that is under way still finishes and is paid for. It can add up to 8 cents, so 52 is the highest cap that never passes 60 (constraint 1). (A) is safe, but it stops many normal offers just before their end. (C) adds the 8 cents where they should be taken away, so an offer could cost up to 76 cents. (D) is the natural number, and it is fine when a few cents more don't matter. Here a last call could bring the offer to almost 68 cents. *Domain 1, Agent Pattern Diagnosis. Read:* [21.8 What stops a loop that never finishes?: "Can a run go over its cost cap?"](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/#can-a-run-go-over-its-cost-cap)
 
-**6. C.** Read the usage on every response, and count cached tokens at their own price. (A) batch pricing applies only to requests sent as a batch; (B) output tokens are billed, and at a higher rate than input, so this can't explain a lower bill; (D) usage is reported in tokens; the error is in which fields the code reads. *Domain 5, Cost Diagnosis and Optimization. Read:* [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/)
+**6. D.** One measure for each set is all that the work needs (constraint 2). The trace shows which steps ran, but not that the prices are right, so the usual check stays (constraint 3). (A) judges by the number of turns. The model asked for two measures in one turn, and then it was finished. (B) takes the trace as proof of a good answer. It shows only that the steps ran. (C) is the right reading when every piece needs its own measure. Here the chairs of a set are equal. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?: "What does a trace prove, and what does it not?"](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/#what-does-a-trace-prove-and-what-does-it-not)
 
-**7. B.** Pin the model and everything around it, and change one pinned thing at a time behind the suite. (A) the alias still moves underneath the worker, and an instruction can't undo a model change; (C) any unpinned model can change; only a pin and a suite make the change visible; (D) sampling settings don't turn one model version into another. *Domain 2, Configuration and SDLC Integration. Read:* [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/)
+**7. A.** The next call often comes 10 to 40 minutes later. An hour's cache is still there, so one dearer write is followed by several cheap reads. (B) can't work alone. The cache keeps the start of a request, and the instructions and tools come before the list. (C) is right when the same start is hardly ever sent twice in time. Here it is sent about six times for one offer. (D) is the cheaper write, and it is best when calls follow each other quickly. Here the cache is mostly gone before the next call. *Domain 5, Cost Diagnosis and Optimization. Read:* [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/)
 
-**8. A.** A leaked key is revoked, not hidden, and each project gets its own key, kept out of git, with a spending limit. (B) leaves a leaked key valid and still shared by everyone; (C) the key stays in the history and still works until it is revoked; (D) cleans the history, but anyone who already copied the key can use it until it is revoked. *Domain 7, API Key and Credential Handling. Read:* [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/)
+**8. D.** Two layers multiply: three tries of the wrapper with three requests each make nine. The SDK already waits and tries again, so the code around it lets the error through. (A) sounds selective, but these are the very errors of a busy hour, so nine requests stay nine; (B) spreads the requests out, but each failed call still costs nine of them; (C) is honest about each failure, but it gives up on calls that a short wait would have saved. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
 
-**9. D.** A limit checked before every model call can stop the call that would cross it. (A) a monthly limit protects the month, not each run, and stops every worker when it trips; (B) still checks too late, so one large call can still overshoot by any amount; (C) `max_tokens` limits only the output; the long context that cost the money is input, sent in full. *Domain 1, Agent Pattern Diagnosis. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
+**9. A, C.** Overload and rate limits are the service's side and clear with time; a bad key or a spend limit doesn't. (B) a wrong or revoked key stays wrong, so it needs a person to fix the key file; (D) never retried: someone must raise the limit or wait for the period it names. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
 
-**10. B.** Give every request a deadline and every run a time limit, alongside the turn limit and cost cap. (A) the model can't hurry a call that is stuck waiting on the network; (C) a faster model can still hang on a stalled connection; (D) a hanging call returns no error at all, so a retry rule never fires. *Domain 2, Integration Resilience. Read:* [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/)
+**10. A.** Read the trace to see what ran, and check the answer separately; a confident report is not evidence. (B) the model has no memory of invoices it never fetched; the trace is the record of what ran; (C) assumes a tooling fault with no evidence, when a span is written for every call; (D) caching never skips a tool call: every call still runs, and each one still gets its span. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
 
-**11. C.** A request id names one call on the provider's side, so with the time and the error it lets them find exactly what happened. (A) the provider doesn't replay prompts, and logging them in full keeps data the logs shouldn't hold; (B) a user's screen and clock don't identify a call on the provider's side; (D) an API key must never be written to a log, and the provider doesn't need it to trace a request. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+**11. D.** The cache matches an exact prefix, so whatever never changes must come first, and whatever changes per request after it. (A) a longer life can't help an entry whose prefix never matches twice; (B) moves text without fixing the order: what changes still sits before what doesn't; (C) too short a prefix can't be cached at all, and the changing date still comes first. *Domain 5, Cost Diagnosis and Optimization. Read:* [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/)
 
-**12. D.** A span times each piece of work and the trace ties the spans into one tree, so the slow call shows itself. (A) says that a run was slow, not where; (B) the model doesn't measure time, so its account is a guess; (C) a count shows how many calls ran, not which one was slow. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
+**12. B.** Pin the model and everything around it, and change one pinned thing at a time behind the suite. (A) the alias still moves underneath the worker, and an instruction can't undo a model change; (C) any unpinned model can change; only a pin and a suite make the change visible; (D) may help today, but the alias can move again on any night, and no test runs before it does. *Domain 2, Configuration and SDLC Integration. Read:* [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/)
 
-**13. A.** A run record is a short summary of one run that a person can read, pointing to the trace for detail. (B) 3,000 lines is exactly what the finance lead can't read; (C) the final message is the model's own account, and it can claim work that never ran; (D) averages hide what this one run did. *Domain 4, Failure-Mode Diagnosis. Read:* [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/)
+**13. A.** A leaked key is revoked, not hidden, and each project gets its own key, kept out of git, with a spending limit. (B) leaves a leaked key valid and still shared by everyone; (C) the key stays in the history and still works until it is revoked; (D) cleans the history, but anyone who already copied the key can use it until it is revoked. *Domain 7, API Key and Credential Handling. Read:* [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/)
 
 </details>
 

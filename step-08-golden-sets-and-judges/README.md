@@ -127,138 +127,181 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Fourteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 8` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-08.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A tax firm builds a golden set for its return-review worker. To save the senior reviewer's time, the developer runs the current worker on 50 returns and saves its answers as the expected answers. What is wrong with this set? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Fourteen questions, written like the exam's: each says how many answers to choose. The first seven are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 8` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** The expected answers come from the model under test, not from the expert.
-- **B.** The answers should be saved in a spreadsheet outside the repository, so that developers can't edit them to make a release pass.
-- **C.** Fifty cases is too few; a golden set needs at least a thousand returns to be worth running in CI.
-- **D.** The returns should be synthetic, since real returns make the expected answers far too hard to write well.
+#### Case 1: Letters to the heart clinic
 
-**2.** An LLM judge agrees with a claims expert on 94 percent of 200 held-out answers. Split by the expert's marks, it agrees on 98 percent of her passes but only 40 percent of her fails. What does this mean, and what should the team do? *Choose one.*
+> Fundy Heart Clinic in Halifax, Canada, gets about 70 referral letters a day from family doctors. An AI worker marks each letter as urgent or normal. It also names the department, which it chooses from a list of departments. The clinic's code puts this list into every request, from the file `departments.json`.
+>
+> For about eight letters a day, the worker drafts a note to the patient. A nurse reads and corrects each note before it is sent.
+>
+> The team is building a golden set of 40 letters. Two heart doctors, Dr. Roy and Dr. Singh, wrote the labels before any run. They don't always agree on what is urgent. In September the clinic made Dr. Roy's list of urgent signs its written rule.
+>
+> **Constraints**
+>
+> 1. A nurse reads every letter that is marked normal within an hour, and can change the mark and the department.
+> 2. A letter that is marked urgent isn't read again. The clinic's code gives this patient the next free place, and another patient loses it.
+
+**1.** The team sets a separate target for each kind of mistake. Which kind should have the strictest one? *Choose one.*
+
+- **A.** A note to a patient that isn't clear
+- **B.** An urgent letter that is marked normal
+- **C.** A normal letter with a wrong department
+- **D.** A normal letter that is marked urgent
+
+**2.** The team also wants to know how clear the notes to patients are. What is the best way to measure it? *Choose one.*
+
+- **A.** Let a doctor mark ten of the notes every month
+- **B.** Let a second model mark each note with a rubric
+- **C.** Let the nurse give each note a mark while reading it
+- **D.** Let code check each note's length and its words
+
+**3.** For six letters about dizziness, the two doctors gave different labels. Which label should the golden set hold? *Choose one.*
+
+- **A.** The label that Dr. Roy gave to each letter
+- **B.** Both labels, with either counted as right
+- **C.** The label of a third doctor, who reads all six
+- **D.** No label, until the two doctors agree
+
+**4.** A pull request adds one entry to `departments.json`. It changes no code, no prompt file and no model. What should CI run? *Choose one.*
+
+- **A.** The letters for the new department, with live calls
+- **B.** A test that the file is valid and has no double entries
+- **C.** The whole golden set, on the answers recorded last time
+- **D.** The whole golden set, with live calls to the model
+
+#### Case 2: Returned parts in Surabaya
+
+> Roda Timur sells motorcycle parts in Surabaya, Indonesia. About 300 parts come back each month. Its AI worker does two jobs for the returns desk.
+>
+> The first job is to name the part from the customer's words. The worker runs three times on each return, and the desk sees all three answers. A member of staff, with the part in their hand, picks the right one. They can see at once which answer is right.
+>
+> The second job is to decide on the money: refund or refuse. The code writes the customer type into the request, and the worker applies the time limit. Until now, two members of staff have decided every return together, and each decision is stored with its reason. It is now the end of November.
+>
+> **Constraints**
+>
+> 1. Since 1 August, a workshop may return a part within 90 days, and a private customer within 30 days. Before that, the limit was 30 days for everyone.
+> 2. Customer numbers from 7000 up belong to workshops. All lower numbers belong to private customers.
+
+**5.** Each golden case for the first job also runs three times. When should a case count as passed? *Choose one.*
+
+- **A.** When at least one of the three answers is right
+- **B.** When all three of the answers are right
+- **C.** When the first of the three answers is right
+- **D.** When two or more of the answers are right
+
+**6.** The team needs 60 more cases for the second job by tomorrow. Wulan, who knows the rules best, has one hour. Where should the cases come from? *Choose one.*
+
+- **A.** Real returns since August, with the worker's decisions
+- **B.** Real returns since January, with the staff's decisions
+- **C.** Real returns since August, with the staff's decisions
+- **D.** New cases written by a model, with Wulan's labels
+
+**7.** A golden case for the second job fails.
+
+```text
+return date    2026-10-20
+label          refund
+
+request        customer_number: 7208
+               customer_type: private
+               limits: workshop 90 days, private 30 days
+tool result    get_order -> 200, bought: 2026-09-02
+answer         refuse, reason: TOO_LATE
+```
+
+Where should the team make the correction? *Choose one.*
+
+- **A.** In the code that sets the customer type
+- **B.** In the prompt line about the time limits
+- **C.** In the tool that returns the date of the order
+- **D.** In the label of this case in the golden set
+
+#### Single questions
+
+**8.** An LLM judge agrees with a claims expert on 94 percent of 200 held-out answers. Split by the expert's marks, it agrees on 98 percent of her passes but only 40 percent of her fails. What does this mean, and what should the team do? *Choose one.*
 
 - **A.** The expert is too strict on fails; ask her to re-mark the failed answers so they agree with the judge.
 - **B.** The judge misses most real failures: fix the rubric from her reasons, and report passes and fails apart.
 - **C.** The judge is good enough, since 94 percent agreement is well above the usual target for a production judge.
 - **D.** The held-out set is too small; add 1,000 more answers so the overall figure becomes more precise.
 
-**3.** A team grades its support worker's answers with an LLM judge. The judge is the same model and prompt that wrote the answers, asked "Is this answer correct? Yes or no." Which change makes the judge more trustworthy? *Choose one.*
-
-- **A.** A larger model from the same family, asked the same yes-or-no question without any rubric at all.
-- **B.** The same model with a three-point rubric, run three times on each answer, keeping the majority verdict.
-- **C.** The same model, but with a higher temperature, so that it judges each answer with a fresh point of view.
-- **D.** A separate model, a rubric from the expert's reasons, and a verdict that may be "unknown", sent to her.
-
-**4.** A procurement worker returns a JSON decision and a short note to the clerk for each invoice. Which TWO properties should be checked by code rather than by an LLM judge? *Choose two.*
+**9.** A procurement worker returns a JSON decision and a short note to the clerk for each invoice. Which TWO properties should be checked by code rather than by an LLM judge? *Choose two.*
 
 - **A.** Whether the note's explanation would convince a sceptical supplier.
 - **B.** Whether the note to the clerk is clear and polite enough to send as written.
 - **C.** The output parses against the schema, and its decision is one of the allowed values.
 - **D.** The purchase order number it cites appears in that run's tool results.
 
-**5.** A clinic's extraction worker returns appointment dates. The values are right, but about one run in ten writes `03/04/2026` instead of the required `2026-04-03`, and the code check rejects it. Which failure is this? *Choose one.*
+**10.** A clinic's worker reads appointment letters and returns JSON under an output schema, where the date is a plain string. The prompt asks for dates such as `2026-04-03`. The dates are right, but about one run in ten writes `03/04/2026`, and the code's check rejects it. What should the team change? *Choose one.*
 
-- **A.** Format drift.
-- **B.** Under-acting.
-- **C.** Hallucination.
-- **D.** Context loss.
+- **A.** Give the date field the ISO date format in the output schema.
+- **B.** Let the check accept both forms, since the dates themselves are right.
+- **C.** Say the date format again at the end of the prompt, with two examples.
+- **D.** Raise the effort, so that the model follows the format rule more often.
 
-**6.** A distributor's worker answers "No open orders for this customer", but the customer has twelve. The trace shows the lookup tool returned status 200 with an empty list, and the request it sent named the wrong company. Where is the fault, and what is the fix? *Choose one.*
+**11.** A quoting worker's answer mentions a 15 percent discount that isn't in the price list. The developer adds "Never invent discounts" to the prompt. The trace shows the price list was cut off mid-table, so the real discount row never reached the model. What should the developer do? *Choose one.*
 
-- **A.** In the data: the orders are missing, so ask the customer to place them again.
-- **B.** In the model: switch to a larger tier, which is better at noticing missing orders.
-- **C.** In the integration layer: the request was wrong, so fix how the company is set on the request.
-- **D.** In the model: it should have doubted an empty list, so add a rule to retry empty results.
-
-**7.** A quoting worker's answer mentions a 15 percent discount that isn't in the price list. The developer adds "Never invent discounts" to the prompt. The trace shows the price list was cut off mid-table, so the real discount row never reached the model. What should the developer do? *Choose one.*
-
-- **A.** Lower the temperature, so the model invents less, and re-run only the case that failed to check it.
+- **A.** Raise the effort, so the model checks the price list with more care, and re-run the case that failed.
 - **B.** Fix the truncated tool result alone, run the whole suite, and add the case to the golden set.
 - **C.** Keep the new prompt line and add two more like it, so the model is warned more firmly and in more ways against inventing.
 - **D.** Switch to a larger model, which is less likely to invent a discount it cannot see in its context.
 
-**8.** A team's release note says: "The claims worker scored 92 percent." A client asks whether to trust the number. What should the report have given alongside it? *Choose one.*
-
-- **A.** The set, who marked each case, the judge's agreement with the expert, the trial count, and the failures.
-- **B.** The score's change since the last release, with the number of cases added to and removed from the set.
-- **C.** A comparison with a published benchmark score, so that the client can see how the worker ranks overall.
-- **D.** The model's name and exact version, since a known model is what makes a score of 92 percent meaningful.
-
-**9.** A golden-set case passes on Monday and fails on Tuesday, with no change to the code, prompt or model. What explains this, and how should the suite handle it? *Choose one.*
+**12.** A golden-set case passes on Monday and fails on Tuesday, with no change to the code, prompt or model. What explains this, and how should the suite handle it? *Choose one.*
 
 - **A.** Something must have changed unnoticed, so the team should search the commit history until it is found.
 - **B.** Output varies from run to run, so run each case several times and judge by the share of trials that pass.
 - **C.** The model is down-rated at busy times, so run the suite only at night when load is lower.
 - **D.** The case is broken, so remove it from the golden set until it starts passing reliably again.
 
-**10.** The shared `.claude/settings.json` denies `Bash(npm run eval:live *)`, because live evals spend real API credit. To try one cheap run, you add `Bash(npm run eval:live -- --cases 3)` to `allow` in your `.claude/settings.local.json`. What happens when Claude runs that exact command? *Choose one.*
+**13.** The shared `.claude/settings.json` denies `Bash(npm run eval:live *)`, because live evals spend real API credit. To try one cheap run, you add `Bash(npm run eval:live -- --cases 3)` to `allow` in your `.claude/settings.local.json`. What happens when Claude runs that exact command? *Choose one.*
 
 - **A.** It runs, because the narrower allow rule is more specific than the deny rule and specific rules win.
 - **B.** Claude asks you each time, because a deny and an allow on one command cancel out into an ask.
 - **C.** It runs, because `.claude/settings.local.json` sits higher than the shared file and so its allow rule wins.
 - **D.** It is still blocked: deny rules are checked first, and an allow can't make an exception to a deny.
 
-**11.** A team has tuned its claims worker's prompt against the same golden set for three months. The score rose from 71 to 93 percent, but clients see no fewer errors. What would have shown this sooner? *Choose one.*
+**14.** A team has tuned its claims worker's prompt against the same golden set for three months. The score rose from 71 to 93 percent, but clients see no fewer errors. What would have shown this sooner? *Choose one.*
 
 - **A.** A larger golden set, built by adding each new case after the prompt that handles it has been tuned.
 - **B.** A second model judge grading the same golden set, so the two judges' scores can be compared each month.
 - **C.** A sealed holdout set of checked cases that no change is ever tuned on, run only to report the score.
 - **D.** Running the golden set every day instead of weekly, so that each drop in the score is seen sooner.
 
-**12.** A team's eval runs each night and posts the score to a chat channel. A prompt change that dropped the score six points was merged and released the same day. What should change? *Choose one.*
-
-- **A.** Post the score to a channel the whole company reads, so a drop gets more attention the next morning.
-- **B.** Ask each developer to run the eval on their laptop before merging, and note the score in the pull request.
-- **C.** Run the eval weekly on production traffic instead, so the score reflects the live work of the worker.
-- **D.** Run the eval in CI on every change, and fail the build whenever the score falls below its set target.
-
-**13.** A client tells a provider: "The worker must be accurate." The developer starts building an eval. What should come first? *Choose one.*
-
-- **A.** Turn the goal into a measure with the client: which decisions, what counts as right, and the target.
-- **B.** Pick the industry's usual accuracy target, such as 95 percent, and measure every answer against it.
-- **C.** Have a model judge rate each answer from one to ten for accuracy, and report the average to the client.
-- **D.** Collect a month of live answers first, and let the client say afterwards which ones look accurate.
-
-**14.** A golden-set case in which the worker once approved a duplicate payment passes after a prompt fix. The developer marks it fixed after one passing run. What should the team require? *Choose one.*
-
-- **A.** A second person to read the passing answer and agree that the fix is right, before it is marked fixed.
-- **B.** Several runs of the case, judged by its pass rate against the target set for high-risk cases like it.
-- **C.** A lower temperature on the worker for every case, so the one passing answer repeats every time.
-- **D.** One more passing run on the next day, to show that the fix holds over time as well as on the first try.
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. A.** The expert writes each expected answer before any model runs; a set copied from the model can only confirm the model. (B) a set belongs in the repository, versioned with the code it tests; (C) size isn't the flaw; a large set copied from the model is just as circular; (D) real cases, usual and hard, are what a golden set needs. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
+**1. D.** Nobody looks again at a letter that is marked urgent, and another patient loses a place (constraint 2). A mistake in the other direction is found within an hour (constraint 1). (A) is corrected before it leaves, because a nurse reads every note. (B) is the worst mistake in most clinics. Here a nurse reads each of these letters within the hour. (C) matters, but a nurse reads each of these letters within the hour and can correct the department. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
 
-**2. B.** Report agreement on the expert's passes and fails apart, on held-out answers, and change the rubric, never her marks. (A) change the rubric, never her marks; she is the standard the judge is measured against; (C) an overall figure hides that it misses most of the failures the expert found; (D) a larger set measures the same blind spot more precisely without fixing it. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
+**2. C.** There are about eight notes a day, and a nurse already reads each one. The nurse's mark costs seconds, and it is the judgment that a model judge would have to copy. (A) sees ten notes of about 240, while the nurse sees them all. (B) is the right tool for many texts that nobody reads. Here it adds calls and calibration, and gives a weaker mark than the nurse's. (D) is cheap and exact, but a short note with simple words can still be unclear. *Domain 4, Evaluation Design. Read:* [24.4 LLM-as-judge: a rubric and a separate model](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/llm-as-judge/)
 
-**3. D.** A judge reads only what code can't check, with a rubric from the expert's reasons, a model that didn't write the answer, and room to say "unknown". (A) a stronger judge with no rubric still guesses what "correct" means; (B) a rubric helps, but the model still grades its own work, and repeating it repeats its bias; (C) still grades its own work with the same blind spots. *Domain 4, Evaluation Design. Read:* [24.4 LLM-as-judge: a rubric and a separate model](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/llm-as-judge/)
+**3. A.** The question is already settled: since September, Dr. Roy's list is the clinic's written rule. The labels must follow the rule that the worker has to follow. (B) lets the worker pass with either answer, so these letters test nothing. (C) adds one more opinion to a question that a written rule already answers. (D) is right while the rule is open, because the doctors must settle it first. Here the clinic has settled it. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
 
-**4. C, D.** Check with code everything that has one right form or a structure; a judge reads only what code can't check. (A) persuasiveness has no single right form, so a rubric and a judge suit it better; (B) a matter of judgment with no single right form, so it suits a judge. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+**4. D.** The list is part of every request, so this change gives the model a new text for each letter. Only a live run on the whole set shows what that does. (A) shows whether the new entry works, but not whether it draws letters away from the others. (B) finds a broken file, but not a letter that now goes to the wrong department. (C) is right for changes that don't touch what the model reads. Old answers can't show how the model uses a longer list. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
 
-**5. A.** Format drift: the content is right, but its shape moves away from what was asked, and a check by code refuses it. (B) the worker did the whole task; only the shape of one field moved; (C) nothing is invented; the date is right, only its form is wrong; (D) nothing given earlier was dropped; the format rule is in every request. *Domain 4, Failure-Mode Diagnosis. Read:* [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/)
+**5. A.** The staff see all three answers and recognize the right one, so one right answer is enough for the desk. The score should measure what the work needs. (B) is the rule for work where each single run counts, such as an answer that goes straight to a payment. (C) measures one run, but the desk never depends on one run. (D) fits a system that lets the majority decide. Here a person decides, with the part in their hand. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
 
-**6. C.** Read the status, then the request as sent, then the output; blame the model only for a wrong answer to a right request. (A) the orders exist; the request asked for the wrong company's; (B) no model can see orders the request never asked for; (D) the model answered the request it was given correctly. *Domain 4, Failure-Mode Diagnosis. Read:* [24.8 Integration layer or model output](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/integration-layer-or-model-output/)
+**6. C.** Two people have already checked each of these decisions, and since August there are more than 1,000 of them under the present rule (constraint 1). (A) makes the worker its own judge. The set would confirm its mistakes. (B) gives more variety, and it would be better if the rule had stayed the same. The decisions before August follow the old limit. (D) is a sound way when there are no checked cases. Sixty new labels in an hour leave Wulan one minute for each. *Domain 4, Evaluation Design. Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
 
-**7. B.** Fix the cause the trace shows, change one thing, run the whole suite, and add every live failure to the golden set. (A) hides the cause, and one re-run proves nothing about the rest of the suite; (C) treats the symptom; the model still never sees the real discount row; (D) still answers from a price list missing the row it needs. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
+**7. A.** Number 7208 is a workshop (constraint 2), but the request calls it private. The part came back after 48 days, so the model gave the right answer to a wrong request. (B) is the place when the request is right and the answer is still wrong. Here the model applied 30 days to a "private" customer, as it was told. (C) would matter if the date were wrong, but nothing here speaks against it. (D) is right when the label breaks the present rule. A workshop has 90 days, so "refund" is correct. *Domain 4, Failure-Mode Diagnosis. Read:* [24.8 Integration layer or model output](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/integration-layer-or-model-output/)
 
-**8. A.** Never report a number alone: give the set, who marked each case, judge agreement and trials, then list what failed. (B) a trend still can't be checked without knowing who marked the cases and how well the judge agrees; (C) a public benchmark doesn't measure this worker's job; (D) one detail among several, and it says nothing about how the cases were marked. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**8. B.** Report agreement on the expert's passes and fails apart, on held-out answers, and change the rubric, never her marks. (A) change the rubric, never her marks; she is the standard the judge is measured against; (C) an overall figure hides that it misses most of the failures the expert found; (D) a larger set measures the same blind spot more precisely without fixing it. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
 
-**9. B.** Judge any change by the share of runs accepted over many runs, never by one run. (A) assumes a change when sampling alone gives different outputs; (C) load doesn't change a model's answers; sampling does; (D) drops evidence of an inconsistent output the worker really has. *Domain 5, Generation Mechanics and Model Options. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
+**9. C, D.** Check with code everything that has one right form or a structure; a judge reads only what code can't check. (A) persuasiveness has no single right form, so a rubric and a judge suit it better; (B) a matter of judgment with no single right form, so it suits a judge. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
 
-**10. D.** Rules are evaluated deny, then ask, then allow, and the first match wins whatever its specificity, so an allow can't carve an exception out of a deny. Checked against Anthropic's docs in December 2026. (A) specificity doesn't change the deny, ask, allow order; (B) rules don't cancel; the deny matches first; (C) file precedence doesn't let an allow beat a deny. *Domain 3, Claude Code Customization and Extension. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**10. A.** The content is right and only its shape moves, which is format drift. The API holds the answer to the schema while it is written, so the other form can't appear. (B) stops the errors, but `03/04/2026` can mean 3 April or 4 March, and the code can't know which; (C) lowers the rate, but nothing enforces the rule; (D) costs more on every letter, and the format is still only a request. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
 
-**11. C.** Tuning on one set teaches the worker that set; only cases kept apart from all development show whether it does better on new work. (A) cases added after tuning are tuned on too; (B) a second judge grades the same over-tuned set; (D) running more often measures the same over-tuned set more often. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [Chapter 31 reference: How do you know it works?](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-do-you-know-it-works)
+**11. B.** Fix the cause the trace shows, change one thing, run the whole suite, and add every live failure to the golden set. (A) more care can't find a row that never reached the model, and one re-run proves nothing about the rest of the suite; (C) treats the symptom; the model still never sees the real discount row; (D) still answers from a price list missing the row it needs. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
 
-**12. D.** A regression check belongs in CI, where a drop blocks the merge instead of being reported after the release. (A) a louder report still arrives after the change has shipped; (B) a check people may skip or misreport is not a gate; (C) weekly is later still, and production traffic isn't a fixed set to compare against. *Domain 4, Evaluation Design. Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+**12. B.** Judge any change by the share of runs accepted over many runs, never by one run. (A) assumes a change when sampling alone gives different outputs; (C) load doesn't change a model's answers; sampling does; (D) drops evidence of an inconsistent output the worker really has. *Domain 5, Generation Mechanics and Model Options. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
 
-**13. A.** A quality goal becomes a measure only once it says which outputs count, what right means and the target, agreed with the person who owns the work. (B) a borrowed target says nothing about which decisions matter to this client; (C) a score from one to ten with no definition of right is not a measure anyone can defend; (D) judging after the fact lets the definition drift to fit the answers. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**13. D.** Rules are evaluated deny, then ask, then allow, and the first match wins whatever its specificity, so an allow can't carve an exception out of a deny. Checked against Anthropic's docs in December 2026. (A) specificity doesn't change the deny, ask, allow order; (B) rules don't cancel; the deny matches first; (C) file precedence doesn't let an allow beat a deny. *Domain 3, Claude Code Customization and Extension. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**14. B.** The same case can pass once and fail the next time, so a high-risk case is judged by its pass rate over repeated runs. (A) a person agreeing with one answer doesn't show the next answer will be the same; (C) a lower temperature reduces the variation but doesn't remove it, and it changes the worker for every case; (D) two runs are still too few to judge a rate. *Domain 4, Evaluation Design. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
+**14. C.** Tuning on one set teaches the worker that set; only cases kept apart from all development show whether it does better on new work. (A) cases added after tuning are tuned on too; (B) a second judge grades the same over-tuned set; (D) running more often measures the same over-tuned set more often. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [Chapter 31 reference: How do you know it works?](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-do-you-know-it-works)
 
 </details>
 

@@ -262,7 +262,7 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 - **Peer check: try to break a classmate's worker.** You swap seats: read your classmate's trace and `run.md`, try a run for another company, try an action that should need approval, and read their diff. Tell them what you found before they commit.
 - **Practice questions are home work.** No class time goes to them. At home you answer each one on your own first; then the practice-questions skill marks it from the key, explains it and answers your questions.
 - **Every class ends with a check and a commit.** Before the class ends, ask the work-checker skill, in the step's thread, to check the step, then commit and push the work done in class in GitHub Desktop. If you need more time, agree a completion plan with your instructor. Each finished step is tagged `step-NN-done`.
-- **The rest is done at home,** as the workspace's **Home work after class N** lists it: what the class didn't finish, the run evidence, the step's practice questions (on your own first, then the skill), the reflection in `NOTES.md`, a check with the work-checker skill before you tag, and the reading for the next class. Plan about 5 to 8 hours a week on average ([your home work budget](semester-edition.md#your-home-work-budget)).
+- **The rest is done at home,** as the workspace's **Home work after class N** lists it: what the class didn't finish, the run evidence, the step's practice questions (on your own first, on the step's practice page or with the skill), the reflection in `NOTES.md`, a check with the work-checker skill before you tag, and the reading for the next class. Plan about 5 to 8 hours a week on average ([your home work budget](semester-edition.md#your-home-work-budget)).
 - **Help fades as your skill grows.** In classes 1 to 3 the instructor runs the first prompt of each step and reviews the plan with you on the projector. In classes 4 to 9 you run the prompts and the instructor reviews your plans. In classes 10 to 18 you challenge and adapt the prompts, and in classes 19 and 20 you work on your own, from a brief.
 
 <picture>
@@ -329,7 +329,7 @@ Most classes take the **normal track**: the 20 classes in this guide. If you alr
 **The rules that keep it honest:**
 
 - **Same gates.** A fast-track step is graded exactly like a normal one, with the three gates, the defences and the automatic-fail list.
-- **The 80 percent rule.** After each step, answer its practice questions on your own, before the skill or the answers show you anything. Each step needs 80 percent or better; if you score lower, read the lessons your misses point to before the next fast class.
+- **The 80 percent rule.** After each step, answer its practice questions on your own, before the page, the skill or the answers show you anything. Each step needs 80 percent or better; if you score lower, read the lessons your misses point to before the next fast class.
 - **Nothing moves on unpushed.** A fast class starts only from your last step tagged and pushed, with its tests passing.
 - **Moving back is normal.** If a step is returned incomplete, or two steps score below 80 percent on their practice questions, you move to the normal track at the next milestone. Nothing is lost: your steps and grades stay, and you join the class that comes next.
 
@@ -416,19 +416,21 @@ If you can't pay for Claude Pro or API credit, you can still do every class for 
 
 CCDV-F is 70 multiple-choice questions in 120 minutes: about 1 minute 43 seconds a question. Almost every question is a **scenario**: a short situation from building or running an AI system, a question about it, and four choices with one right answer (a few ask you to choose two). Every wrong choice sounds reasonable, so the skill being tested is judgment: picking the best answer for that situation, not recalling a definition.
 
-An example, from Step 02's practice questions:
+The Claude exams can also ask several questions on one longer case. So about half of this bootcamp's practice questions, and about half of each mock, share a case: a fact in the case decides which answer is best. [How to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/) is in the book.
 
-> A bank's statement worker retries every failed API call five times with exponential backoff. The logs show one request that failed five times with a 400 `invalid_request_error`, costing six minutes. What should the code do with that error? *Choose one.*
+An example of a question that stands alone, from Step 02's practice questions:
+
+> A library's loan worker calls the model through the SDK, which tries a failed call twice more by itself. A developer has wrapped each call in a function of their own, which tries up to three times. In busy hours, the logs show nine requests for one failed call, and the number of 429 errors keeps growing. What should the team change? *Choose one.*
 >
-> - **A.** Keep the retries, but cap total retry time at one minute and alert a person when a request fails five times.
-> - **B.** Treat a 400 as the model refusing the task, and show the person the refusal message instead of an answer.
-> - **C.** Switch to a different model on a 400, since another model may accept a request that this one rejected.
-> - **D.** Fix the request, since a 400 is the caller's fault; retry only service faults, with backoff, and log request ids.
+> - **A.** Keep both layers, and let the wrapper try again only after a 429 or a 529.
+> - **B.** Keep both layers, and let the wrapper wait ten seconds before each new try.
+> - **C.** Turn off the retries in both layers, so that each failed call is reported at once.
+> - **D.** Take the retries out of the wrapper, and leave them to the SDK alone.
 
 <details>
 <summary>Answer</summary>
 
-**D**. Sort every failure by whose fault it is before acting: fix your own, retry the service's. (A) caps the waste but still retries a request that can never succeed; the fix is in the request; (B) confuses a broken request with a refusal, which arrives as a normal 200 response; (C) a malformed request fails on any model; falling back hides a bug in your code. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
+**D**. Two layers multiply: three tries of the wrapper with three requests each make nine. The SDK already waits and tries again, so the code around it lets the error through. (A) sounds selective, but these are the very errors of a busy hour, so nine requests stay nine; (B) spreads the requests out, but each failed call still costs nine of them; (C) is honest about each failure, but it gives up on calls that a short wait would have saved. *Domain 2, Integration Resilience. Read:* [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/)
 
 </details>
 
@@ -445,9 +447,9 @@ The bootcamp's two mocks spread their 70 questions over the CCDV-F 1.1 guide's e
 | 7. Security and Safety | 6 |
 | 8. Tools and MCP | 7 |
 
-**Every step has practice questions: do them at home.** Steps 1 to 25 each end with 10 to 14 scenario questions in this style, 306 in all. After finishing a step's build, answer them all on your own, in about two minutes each, before you see any answer. Then open the answers at the end of the section, or let the [practice-questions skill](practice-questions.md) ask them one at a time (`Practice questions for class 4.`): it marks each answer from the key only after you give it, explains it, answers your questions, and gives you the `Practice:` lines for `NOTES.md`. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. Record your score, and the domain and book section of each miss, in `NOTES.md`: the grader checks that record, never the score itself, and class 20 gathers them by domain.
+**Every step has practice questions: do them at home.** Steps 1 to 25 each end with 10 to 14 scenario questions in this style, 306 in all. After finishing a step's build, answer them all on your own, in about two minutes each, before you see any answer. Answer them on [the step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/), where a case stays on the screen beside its questions and which gives you the `Practice:` lines at the end, or let the [practice-questions skill](practice-questions.md) ask them one at a time (`Practice questions for class 4.`): it marks each answer from the key only after you give it, explains it, answers your questions, and gives you the `Practice:` lines for `NOTES.md`. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. Record your score, and the domain and book section of each miss, in `NOTES.md`: the grader checks that record, never the score itself, and class 20 gathers them by domain.
 
-**No class time goes to practice questions:** they are home work. The timed sittings come in class 20: the book's Connector sample exam (unless you met its gate in Part I), then the bootcamp's two 70-question mocks, Mock A and Mock B, each sat on paper with every AI app closed or in the practice-questions skill's timed mode (no help of any kind until the end), and a readiness gate before you book.
+**No class time goes to practice questions:** they are home work. The timed sittings come in class 20: the book's Connector sample exam (unless you met its gate in Part I), then the bootcamp's two 70-question mocks, Mock A and Mock B, each sat with every AI app closed, on [its own page](https://panaversity.github.io/learn-self-improving-workers/practice/) or on paper, or in the practice-questions skill's timed mode (no help of any kind until the end), and a readiness gate before you book.
 
 **One rule:** never paste a sample exam or mock question into an AI chat, and never copy one into a file. The skill's timed mode is the one way a mock is sat with Claude: it shows each question only during the sitting. The point is to find out what you know.
 
@@ -803,7 +805,7 @@ Each class below is a short entry: its steps, its job, what you do in class and 
 
 **In class:** Two meetings. Meeting 1: step 26 instructions 1 to 5 and 7. Meeting 2, after your sitting 1: step 27 instructions 1 and 2, step 28 instructions 1 and 2.
 
-**At home:** Step 26: instruction 6 (the Connector sitting, unless Part I's gate was met) and 8. Step 27: instructions 3 to 8. Step 28: instructions 3 to 9: Mock A and Mock B (in the skill's timed mode or on paper), the booking decision. Plan about 17 to 25 hours, over at least two weeks at home ([budget](semester-edition.md#your-home-work-budget)).
+**At home:** Step 26: instruction 6 (the Connector sitting, unless Part I's gate was met) and 8. Step 27: instructions 3 to 8. Step 28: instructions 3 to 9: Mock A and Mock B (in the skill's timed mode, on their own pages or on paper), the booking decision. Plan about 17 to 25 hours, over at least two weeks at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Submit after this class:** Milestone 7 (exam ready), through the submission form (in a class only; on your own you submit once, at the end).
 

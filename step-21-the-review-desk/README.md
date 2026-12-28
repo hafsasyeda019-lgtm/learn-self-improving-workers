@@ -114,63 +114,79 @@ Seed a month of closed invoices on the step-21 branch with known errors I choose
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 21` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-21.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** An insurer's claims worker closes 4,000 claims a month. A team lead suggests a person checks every tenth claim, picked by claim number. Which sampling rule finds more errors for the same effort? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten questions, written like the exam's: each says how many answers to choose. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 21` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** Only the largest claims each month, since those carry the most money if they are wrong.
-- **B.** A random share of all claims, plus every large, new-party or new-lesson claim.
-- **C.** Only the claims the worker marked as low confidence, since those are the ones most likely to be wrong and worth a look.
-- **D.** Every tenth claim by number, as suggested, since a fixed rule is fair and easy to explain.
+#### Case 1: Codes for eight hospitals
 
-**2.** A reviewer checked 50 of a company's closed invoices this week and found 2 wrong. The account manager wants to tell the client "our error rate is 4%". What should the weekly report say instead? *Choose one.*
+> Veldcode, a firm in Ghent, runs an AI worker that gives billing codes to the visits of eight hospitals. The largest closes 2,500 visits a month, and the smallest closes 300. The traces show that the worker receives every page of the doctor's letter. Its instructions ask for the main illness and for each treatment. It looks up codes in Veldcode's copy of the national code book, which is renewed every night. In five hospitals, its memory explains the doctors' short words and gives the code for each. Each closed visit goes to the insurer the same night.
+>
+> Two coders review 200 closed visits a week. Half are a random sample. The others come from a list of the week's 300 highest bills. A model judge reads every closed visit too. Of the last 1,200 visits that the reviewers marked, 60 were wrong. The judge had marked 360 of the 1,200 as wrong, and all 60 were among them.
+>
+> **Constraints**
+>
+> 1. The insurer accepts a corrected code for 30 days after a visit is sent.
+> 2. Each contract promises the hospital an error rate of its own, every quarter.
+> 3. A code counts as wrong only if the insurer would pay a different amount for the right one.
+
+**1.** How should the random sample be shared among the hospitals? *Choose one.*
+
+- **A.** Most of it from the hospitals with the most errors last quarter
+- **B.** All of it from one hospital, and from the next one a week later
+- **C.** A number that follows each hospital's volume, each week
+- **D.** The same number of visits from every hospital, each week
+
+**2.** The random sample stays as it is. How should the team use the judge's marks for the reviewers' other list? *Choose one.*
+
+- **A.** Add the visits that it marks wrong to the list
+- **B.** Count its marks as reviews in the quarterly rate
+- **C.** Take the visits that it marks right off the list
+- **D.** Leave its marks out until it agrees more with the reviewers
+
+**3.** For one visit, a reviewer would have chosen another code than the worker did. The insurer pays 84 euros for either code. How should the reviewer record it? *Choose one.*
+
+- **A.** As correct, with the other code in a note
+- **B.** As wrong, with a correction to the insurer
+- **C.** As unclear, and outside the error rate
+- **D.** As a minor error, with the other code in a note
+
+**4.** In one week the reviewers find four visits where the worker left out a second illness, for which the insurer would pay more. Each time, it stands on the last page of a six-page letter. What should the team change first? *Choose one.*
+
+- **A.** The import step, so that the worker gets the whole letter
+- **B.** The instructions, so that the worker codes every illness
+- **C.** The model, so that a stronger one reads the long letters
+- **D.** The sampling rule, so that long letters are read more often
+
+**5.** In February, the reviewers find the same mistake at five hospitals. The worker used a code that was taken out of the national book in January. Where does the fix belong? *Choose one.*
+
+- **A.** In the worker's prompt, as a line that names the old code
+- **B.** In Veldcode's copy of the code book, once for all hospitals
+- **C.** In the action layer, as a check that refuses this one code
+- **D.** In the memories of the five hospitals, through their gate
+
+#### Single questions
+
+**6.** A reviewer checked 50 of a company's closed invoices this week and found 2 wrong. The account manager wants to tell the client "our error rate is 4%". What should the weekly report say instead? *Choose one.*
 
 - **A.** The 4% with its range and the sample size, since 2 in 50 is consistent with a wide range of true rates.
 - **B.** Nothing until the sample reaches 1,000 invoices, so that the rate is precise enough before the client or anyone sees it.
 - **C.** 0%, since both errors were corrected before the client noticed them, so no wrong invoice reached the client.
 - **D.** Exactly 4%, since the sample was random and so it gives the true error rate for the week.
 
-**3.** A team uses a model as a judge to grade the worker's output, and people review a sample of the same items. Which number tells the team whether it can trust the judge on the rest? *Choose one.*
-
-- **A.** How often the judge gives the same verdict when it grades an item twice.
-- **B.** How often the judge gave a passing grade across every item it graded.
-- **C.** How often the judge's verdict matched the reviewer's on the same items.
-- **D.** How long the judge took to grade each item compared with the reviewer.
-
-**4.** Reviewers at a service firm sort what they find as "bad" or "fine". The dream can't learn much from it and the managers can't see trends. What should the review contract add? *Choose one.*
-
-- **A.** A free-text comment box for each item, so reviewers can explain every finding fully.
-- **B.** More reviewers per item, so that every item is judged by at least three people and the majority verdict is kept.
-- **C.** A score from 1 to 10 for each item, so reviewers can say how bad each problem was.
-- **D.** Named error types, each with a definition, so findings can be counted and traced to a cause.
-
-**5.** A reviewer at the service provider needs to see one client company's closed case. The provider's staff have no role in that company's account. What access design fits best? *Choose one.*
+**7.** A reviewer at the service provider needs to see one client company's closed case. The provider's staff have no role in that company's account. What access design fits best? *Choose one.*
 
 - **A.** A reviewer role whose access to a case is granted per review item and written to the case record.
 - **B.** A permanent admin role in every client company, so reviewers never have to wait for access.
 - **C.** A copy of each sampled case sent to the reviewer by email, so no access to the system is needed.
 - **D.** A shared login for the review team, kept in a password manager and rotated every month.
 
-**6.** A reviewer finds that a closed invoice was paid to the wrong supplier account. Which two things should happen next? *Choose two.*
+**8.** A reviewer finds that a closed invoice was paid to the wrong supplier account. Which two things should happen next? *Choose two.*
 
 - **A.** A new rule in the system prompt naming the wrong account.
 - **B.** A direct edit to the payment row, so the books show the right supplier.
 - **C.** An observation for the dream, so the cause can become a lesson.
 - **D.** A correction through the action layer, with the reason recorded.
-
-**7.** A worker's error rate on reviewed items has risen for three weeks. The review queue shows most errors are on invoices touched by one lesson promoted a month ago. What is the best response? *Choose one.*
-
-- **A.** Retrain the judge on this month's errors, so it catches them before they reach the client.
-- **B.** Roll back that lesson and open a candidate to fix its cause through the promotion protocol again.
-- **C.** Switch the worker to a larger model, since a stronger model may avoid the lesson's mistakes.
-- **D.** Raise the share of invoices a person reviews, so errors are caught before the client sees them, until the rate falls back.
-
-**8.** A team asks whether it can stop the human review desk now that its model judge agrees with reviewers 92% of the time. What is the soundest answer? *Choose one.*
-
-- **A.** Keep reviewing every item by hand, since a judge can never be trusted on any item at all.
-- **B.** Keep a smaller sampled review, so the judge stays calibrated and new errors show.
-- **C.** Stop it only for the largest clients, since their invoices are the most likely to be checked by their own finance teams.
-- **D.** Stop it, since 92% agreement means the judge is as good as the reviewers on every item.
 
 **9.** Your project has a `release` skill that tags a version and publishes the worker. You want it to run only when you type `/release`, never because Claude decided a release seemed useful. What do you change? *Choose one.*
 
@@ -191,21 +207,21 @@ Seed a month of closed invoices on the step-21 branch with known errors I choose
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. B.** Risk-based sampling: a random share keeps the error rate honest, and extra checks go where errors are most likely or most costly. (A) with no random share, errors in ordinary claims are never measured; (C) the worker's own confidence misses the errors it is sure about; (D) a fixed pattern misses the riskiest work and can be predicted. *Domain 4, Evaluation Design. Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
+**1. D.** Every hospital is promised a rate of its own (constraint 2), and how sure a rate is depends mostly on how many visits were read. Equal numbers make the eight rates equally sound. (A) is a good way to spend extra reads on risk. As the random sample, it leaves the other hospitals with too few reads for their own rates. (B) leaves each hospital out of the sample for seven weeks at a time, so many of its wrong codes would be found after the 30 days for a correction. (C) is the usual choice when one rate describes all the visits together. Here the smallest hospital would get about one read for every eight at the largest, and its own rate would say very little. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
 
-**2. A.** Metrics you can defend give a rate with its range and sample size, so nobody reads a small sample as more certain than it is. (B) the client needs a measure now, stated honestly with its range; (C) a corrected error was still an error in the work; (D) a small random sample still gives an estimate, not the exact rate. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**2. C.** The judge missed none of the 60 wrong visits, so its 'right' marks can be used. It marks about 70 percent of visits right, so about 90 of the 300 stay on the list, and the reviewers have time for 100. The random sample still shows if the judge begins to miss errors. (A) is right for a judge that marks few visits, and is usually right about them. Here only one in six of its 'wrong' marks is an error, and the list is already too long. (B) would raise the rate from 5 percent to 30, because most of its 'wrong' marks are false alarms. (D) looks at the 300 visits where they disagree. All of those are false alarms, which cost some reading time. None is a missed error. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
 
-**3. C.** A judge is calibrated against human labels; agreement on the sampled items says how far its other verdicts can be trusted. (A) a judge can be consistently wrong; consistency is not agreement with people; (B) a high pass rate may mean a lenient judge, not a good one; (D) speed says nothing about whether its verdicts are right. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
+**3. A.** The payment is the same, so by the agreed definition this is not an error (constraint 3). The note keeps the reviewer's view without changing the rate. (B) asks the insurer to change something that changes nothing, and it raises the hospital's error rate. (C) takes a visit with a clear result out of the sample, so the rate is no longer about a random choice of visits. (D) is right where the contract also counts choices that a trained coder would not make. This contract counts only the payment. *Domain 4, Evaluation Design. Read:* [Agree the checks](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/agree-the-checks/)
 
-**4. D.** A review contract names what is checked and the error types, so each finding points at a cause the team can fix. (A) free text is hard to count or group into trends; (B) more people saying "bad" still doesn't name what went wrong; (C) a number without a named type still can't be traced to a cause. *Domain 4, Failure-Mode Diagnosis. Read:* [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/)
+**4. B.** The worker received the last page, and it did what it was told: it coded the main illness and the treatments. The cause is the instruction, which never asks for a second illness. (A) is the first suspect when something is missing from the end of a long text. But the traces show that every page arrives. (C) costs more for every long letter, and the stronger model would still be asked for one illness only. (D) finds more of these visits, and leaves their cause in place. *Domain 4, Failure-Mode Diagnosis. Read:* [24.8 Integration layer or model output](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/integration-layer-or-model-output/)
 
-**5. A.** Least privilege: access to one case, for one review, recorded where the company can see it. (B) standing access to every company is far wider than one review needs; (C) it copies client data out of the governed system; (D) a shared login hides who saw what. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
+**5. D.** The copy of the book is renewed every night, so it already has the change. The old code still stands in the notes of exactly five hospitals. New notes should explain the short words and leave the codes to the book, where they can be looked up. (A) repairs one code, and the notes still hold it. The next code that changes fails in the same way. (B) is right when the copy is out of date. Here the worker took the code from a note, and a new copy would change nothing. (C) stops the wrong code, but the worker still finds it in its notes, so these visits can't be closed. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.6 From proposal to trusted lesson: "What other rules does the protocol need?"](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/#what-other-rules-does-the-protocol-need)
 
-**6. C, D.** A wrong finding is fixed through the same gated layer as any action, and it feeds the learning loop. (A) the prompt is not where a fix to one case or a lesson belongs; (B) it bypasses the gates and leaves no reason. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
+**6. A.** Metrics you can defend give a rate with its range and sample size, so nobody reads a small sample as more certain than it is. (B) the client needs a measure now, stated honestly with its range; (C) a corrected error was still an error in the work; (D) a small random sample still gives an estimate, not the exact rate. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
 
-**7. B.** Review findings can point at a cause; a rollback removes a bad lesson in one step, and the protocol tests its replacement. (A) the cause is the lesson, not the judge; (C) the lesson still steers every run, whichever model reads it; (D) more review measures the harm but leaves its cause in place. *Domain 4, Failure-Mode Diagnosis. Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+**7. A.** Least privilege: access to one case, for one review, recorded where the company can see it. (B) standing access to every company is far wider than one review needs; (C) it copies client data out of the governed system; (D) a shared login hides who saw what. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
 
-**8. B.** A judge stays trusted only while it is checked against people; a sampled review keeps that check and finds new failures. (A) a calibrated judge can take most of the load, with sampling kept; (C) large clients carry the most risk, so they need review most; (D) agreement on old items says nothing about new error types. *Domain 4, Evaluation Design. Read:* [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
+**8. C, D.** A wrong finding is fixed through the same gated layer as any action, and it feeds the learning loop. (A) the prompt is not where a fix to one case or a lesson belongs; (B) it bypasses the gates and leaves no reason. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
 
 **9. A.** `disable-model-invocation: true` keeps a skill as a command you start with `/name` while Claude can't invoke it on its own; a line in a description only lowers the odds. Checked against Anthropic's docs in December 2026. (B) a description guides the model; it doesn't stop it invoking the skill; (C) a personal skill is just as invocable by Claude; (D) blocks you as well as Claude, and needs a settings change for every release. *Domain 3, Claude Code Customization and Extension. Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
 

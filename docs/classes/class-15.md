@@ -106,7 +106,7 @@ Plan about 5 to 7 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 19: instruction 6 (tiers, approval and publishing), instruction 7 (one lesson end to end, with a rollback), the run evidence and the eval report, tag `step-19-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md` (your score and the domain and book section of each miss), which step 26 gathers.
+**2. Practice questions,** on their own page: [step 19](https://panaversity.github.io/learn-self-improving-workers/practice/step-19.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md`, which step 26 gathers. Or practise in the **chat tab** of Claude Desktop with the practice-questions skill, which gives you the same lines and also answers your questions:
 
 ```text
 Practice questions for class 15.

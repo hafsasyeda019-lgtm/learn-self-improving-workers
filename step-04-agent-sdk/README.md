@@ -119,129 +119,158 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-04.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A bookkeeping firm's worker runs on the Claude Agent SDK. Policy says every call to `post_journal_entry` must first write an audit line. The rule is in the system prompt, and a review found eleven postings with no audit line. What is the most reliable fix? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen questions, written like the exam's: each says how many answers to choose. The first seven are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** A check at the end of each month that lists every posting with no audit line, so a person can add the missing lines by hand.
-- **B.** A firmer system prompt, with the rule in capitals and an example of a posting that has its audit line.
-- **C.** A second agent that reads each finished run and writes any audit lines the first agent missed.
-- **D.** A `PreToolUse` hook that writes the audit line, and denies the posting if that write fails.
+#### Case 1: Roses on the evening plane
 
-**2.** A developer moves a claims worker to the Agent SDK. Permission prompts keep interrupting test runs, so they set the permission mode to `bypassPermissions` and plan to ship it that way. What should they do instead? *Choose one.*
+> Flores Quitasol grows roses near Rionegro in Colombia and sells them to shops in Madrid and Miami. Every day a worker on the Claude Agent SDK finds a flight for each of about 22 orders. It books the space with `reserve_space`, a tool in the team's own program. An airline's offer is gone after about ten minutes.
+>
+> Planes leave until ten in the evening, and the price often falls in the afternoon. Roses that miss their day are thrown away.
+>
+> When a run ends, code reads the bookings from the airline. It checks that every order has one flight, that the boxes fit, and that each price is within the limit. This check has found every mistake so far.
+>
+> **Constraints**
+>
+> 1. A flight may cost 3 dollars a kilo at most, and nobody may approve an exception. Below that, Inés from sales decides on each booking, because some shops can take a later plane and others can't. She answers within two minutes, until the last plane.
+> 2. A hook writes each booking into a sheet. The sales office uses the sheet once a month to count flights. The airline's own list has the same bookings.
 
-- **A.** Keep `bypassPermissions` in production, and have someone review the full run log each morning for anything harmful or unexpected.
-- **B.** Keep `bypassPermissions`, but add a system prompt telling the worker to ask before any tool that has an effect.
-- **C.** Name the `default` mode, let only read-only tools run unasked, and send each tool with an effect through one tested rule.
-- **D.** Switch to the plan mode in production, so the worker only ever plans and never runs a tool at all.
+**1.** The model calls `reserve_space` for a flight at 2.60 dollars a kilo. What should decide if this call may run? *Choose one.*
 
-**3.** An Agent SDK worker has `approve_payment` on its list of allowed tools. The team also wrote a permission callback that refuses payments over $1,000, but a $4,000 payment went through and the callback never ran. Why? *Choose one.*
+- **A.** The allow list, as code checks every booking after the run
+- **B.** An approval, which pauses the run until Inés has answered
+- **C.** A permission callback, which checks the price in code
+- **D.** The system prompt, which tells the model to choose well
 
-- **A.** The callback ran but returned too late, because callbacks run after a tool has finished.
-- **B.** A tool on the allow list runs without asking, so the call was decided before it could reach the callback.
-- **C.** Callbacks apply only to built-in tools, so custom tools need their limits in their descriptions.
-- **D.** The model ignored the callback's answer because the payment request in the prompt was urgent.
+**2.** One afternoon, the hook can't open the sheet and throws an error. What should happen to the booking that was about to run? *Choose one.*
 
-**4.** An Agent SDK run for a logistics firm returns a polite final message, and the developer marks the job done. The result message also reports that the run ended on its turn limit after 25 turns. What should the code do? *Choose one.*
+- **A.** It is blocked, and so is every booking until the sheet is back
+- **B.** It runs, and the missing line is added to the sheet later
+- **C.** It runs, and the model is asked to remember the line for the sheet
+- **D.** It runs, and the run then stops, so that no other line is missing
 
-- **A.** Read how each run ended from the result's fields, and treat a run stopped by a limit as unfinished.
-- **B.** Trust the final text, since the SDK produced it after the run, so it reflects whatever work was completed.
-- **C.** Re-run the job with the same prompt and compare the two final messages, treating matching text as done.
-- **D.** Raise the turn limit to 100, so runs like this one always reach a natural end before they stop.
+**3.** At noon, a call to `reserve_space` is refused because the offer costs 3.40 dollars a kilo. What should the message to the model say? *Choose one.*
 
-**5.** Before Claude touches the SDK worker, you want it to read the code, list which files the new approval hook would change, and wait for your agreement. Which Code tab permission mode fits this first pass? *Choose one.*
+- **A.** Above 3 dollars a kilo. Look for a later flight today, and check its price.
+- **B.** Above 3 dollars a kilo. Ask Inés in sales to approve this price.
+- **C.** Above 3 dollars a kilo. Leave this order out, and go on with the next.
+- **D.** This booking is not allowed. Go on with your work.
+
+**4.** The SDK reports that today's run was stopped by its turn limit. The check after the run found no mistake. What should the team do with today's bookings? *Choose one.*
+
+- **A.** Use them as they stand, and look into the turn limit later
+- **B.** Let a person go through all the orders before the planes leave
+- **C.** Run the worker again for all the orders, with more turns
+- **D.** Resume the run with more turns, until it ends by itself
+
+#### Case 2: Letters from the tax office
+
+> Contas do Sado is a firm of accountants in Setúbal, Portugal. The tax office sends its clients letters on paper. An assistant scans them each morning into a new folder on the firm's server. A worker on the Claude Agent SDK runs on this server. For each scan, code starts a run and gives it the path of the file. The run writes a draft answer. The client's figures come from the firm's MCP server.
+>
+> The drafts are not kept, because the partners change them a lot. Code checks each draft for the tax number, the sums and the deadline. In the last quarter, a draft failed this check 40 times. In 38 of these cases, the scan was too pale to read, and a second try only gave another wrong number.
+>
+> **Constraints**
+>
+> 1. The tax office may ask, for ten years, what the worker read and what it wrote. The firm must be able to show it.
+> 2. Client data may go to the model, but to no other outside service. On the firm's server, only the partners may open it.
+> 3. The worker sends nothing. A partner sends each answer.
+
+**5.** The team sets up tracing before the first real letter. Where should the traces go, and what should they hold? *Choose one.*
+
+- **A.** To a store on the firm's server, with steps and times only
+- **B.** To the tracing service of an outside firm, with steps and times only
+- **C.** To the tracing service of an outside firm, with steps, data and answers
+- **D.** To a store on the firm's server, with steps, data and answers
+
+**6.** What should happen to a draft that fails the code's check? *Choose one.*
+
+- **A.** A person gets the paper letter, together with the message of the check
+- **B.** The run starts again for this letter, with a higher effort
+- **C.** The model gets the check's message, and corrects its draft
+- **D.** A partner gets the draft, in the same list as the others
+
+**7.** Which of the SDK's built-in tools should this worker have? *Choose one.*
+
+- **A.** The tools that read files and run commands
+- **B.** All, with a callback that checks each call
+- **C.** The tool that reads files, and no other
+- **D.** None, as it has the MCP server
+
+#### Single questions
+
+**8.** Before Claude touches the SDK worker, you want it to read the code, list which files the new approval hook would change, and wait for your agreement. Which Code tab permission mode fits this first pass? *Choose one.*
 
 - **A.** Auto mode, which has a background classifier check every action before it is allowed to run.
 - **B.** Manual mode, which asks before each edit, so you can refuse any change you do not want.
 - **C.** Plan mode, which explores the code and proposes a plan without editing any source files.
 - **D.** Accept edits mode, which makes the file changes and shows you each diff once it is done.
 
-**6.** A purchasing worker must not release a payment until a manager approves it, and managers sometimes answer the next day. Which design fits? *Choose one.*
+**9.** A notary's worker on the Claude Agent SDK answers one question per run, and no run is ever continued. A review finds a file for each run in the server's home folder, with the whole conversation and the clients' data in plain text. The firm keeps its records in another system. What should the team do? *Choose one.*
 
-- **A.** Keep the process running inside the permission callback, checking the approvals table every minute for up to a day.
-- **B.** Ask the model to wait in its reasoning until a manager types "approved" in the conversation.
-- **C.** Let the payment run, and send the manager a note so they can reverse it the next day if they disagree.
-- **D.** Record the pending call, end the run as "needs approval", and resume it with the manager's decision when it arrives.
+- **A.** Let a nightly job delete each of these files when it is 30 days old.
+- **B.** Encrypt the folder, so that only the worker's own account can read it.
+- **C.** Move the files to the firm's trace store, where fewer people have access.
+- **D.** Turn the session files off, and keep no conversation after a run.
 
-**7.** An Agent SDK worker behaves differently in CI than on the developer's laptop. On the laptop it picks up a personal settings file and a CLAUDE.md from the home folder; in CI there are none. What should the team do? *Choose one.*
+**10.** An Agent SDK worker behaves differently in CI than on the developer's laptop. On the laptop it picks up a personal settings file and a CLAUDE.md from the home folder; in CI there are none. What should the team do? *Choose one.*
 
 - **A.** Set every option that loads files from the machine to empty, and give each environment its own configuration.
 - **B.** Copy the developer's personal files into the CI image, so both environments load the same set of files.
 - **C.** Run the worker in CI with a stronger model, so it no longer depends on the extra guidance the personal files were giving it.
 - **D.** Commit the home-folder files to the repository, so every developer loads the same personal settings too.
 
-**8.** An AP worker on the Agent SDK needs only four read-only lookups from its connector. A review finds it can also run shell commands, write files and fetch web pages through the SDK's built-in tools. Which change follows least privilege? *Choose one.*
+**11.** A hotel group's worker has a permission callback that refuses any refund above 100 euros. Its tests pass. Last week a refund of 400 euros went out, and the log shows that the callback was never asked. In the settings, the refund tool stands on the SDK's allow list, next to four read-only tools. What should the team change? *Choose one.*
 
-- **A.** Keep the built-in tools, and add a hook that logs every shell command so the team can review them later.
-- **B.** Give the worker only the four connector tools, and turn off every built-in tool it doesn't need.
-- **C.** Keep the built-in tools, but tell the worker in its instructions to use only the four connector tools.
-- **D.** Move the worker into a container, so that a shell command can't reach anything important on the host.
+- **A.** Make the callback refuse every tool that it doesn't know, as well as large refunds.
+- **B.** Take the refund tool off the allow list, so that each call to it reaches the callback.
+- **C.** Write the limit of 100 euros into the tool's description, where the model reads it.
+- **D.** Add a hook that writes each refund to a log, so that a person sees it on the same day.
 
-**9.** A team moved its worker from a hand-written loop to an agent SDK. Which TWO jobs does the SDK still leave to the team? *Choose two.*
+**12.** A team moved its worker from a hand-written loop to an agent SDK. Which TWO jobs does the SDK still leave to the team? *Choose two.*
 
 - **A.** Calling the model again after each tool result, until the stop reason says it is done.
 - **B.** Sending each tool's result back to the model, matched to the id of its call.
 - **C.** Deciding where the run's traces go, and what may leave the company in them.
 - **D.** Deciding what the worker's process inherits, such as environment variables and files.
 
-**10.** A clinic's worker runs on an agent SDK whose tracing is on by default. A privacy review finds full prompts, patient names included, in the vendor's tracing dashboard. What should the team have done before the first run? *Choose one.*
-
-- **A.** Masked patient names in the prompts with a regular expression, and kept the vendor's dashboard as it was.
-- **B.** Decided where traces go, kept tracing off until then, and used a store they control.
-- **C.** Asked the model not to include patient names in its answers, so the traces would hold none of them.
-- **D.** Moved to a model that doesn't log prompts, since the model itself decides what each trace records and sends to the vendor.
-
-**11.** A team moved its AP worker from a hand-written loop to an agent SDK. A month later nobody can say whether the old loop's $2 cost cap still applies. What should they have made during the move? *Choose one.*
+**13.** A team moved its AP worker from a hand-written loop to an agent SDK. A month later nobody can say whether the old loop's $2 cost cap still applies. What should they have made during the move? *Choose one.*
 
 - **A.** A table that maps each line of the old loop to its new home, and flags any line left with no home.
 - **B.** A copy of the old loop kept running beside the SDK version, so the two can be compared at any time.
 - **C.** A note in the README saying the SDK handles limits, so readers know where to look for each setting.
 - **D.** A test that the SDK version gives the same answers as the old loop on the last week of invoices.
 
-**12.** A developer wants each SDK run's cost, number of turns and the way it ended, for the run record. Which source should they use? *Choose one.*
-
-- **A.** The model's last message, after asking it in the prompt to report its own cost and turns at the end.
-- **B.** The provider's monthly invoice, divided by the number of runs that the worker made in that month.
-- **C.** A count of the lines in the run's log, which grows by about the same amount with each turn of the run.
-- **D.** The SDK's final result message, adding yourself any fact that your SDK leaves out, such as the cost.
-
-**13.** An SDK worker for a travel agency once ran 180 turns on one booking. The developer had assumed the SDK sets a sensible turn limit by default. What should they do? *Choose one.*
-
-- **A.** Tell the model in the system prompt to finish every booking within twenty turns at the most.
-- **B.** Set the SDK's turn and budget limits explicitly, and test that each one really does stop a run.
-- **C.** Keep the defaults and alert the team whenever a run passes one hundred turns, to stop it by hand.
-- **D.** Switch to a faster model, so that a long run of many turns finishes before anyone notices the cost.
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. D.** A hook runs at a fixed moment in code, so a required action happens every time, not when the model remembers. (A) finds the failures weeks later and enforces nothing at the moment of the call; (B) still leaves a required action to the model's discretion, which is what failed eleven times; (C) records the gap after the posting, instead of making the audit happen first. *Domain 1, Agent SDK Construction and Hooks. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
+**1. B.** Below the limit, Inés weighs which shop can take a later plane, and code doesn't know that (constraint 1). She answers in two minutes, so the offer is still there. (A) lets a booking through first. The check after the run looks at flights, boxes and prices, and not at what Inés would have decided. (C) is right when a fixed rule settles the call. The price is within the limit here, but the limit is only the first half of the rule. (D) helps the model to choose well, but a sentence in a prompt can't stop a call. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?: "When should the run hand the call back?"](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/#when-should-the-run-hand-the-call-back)
 
-**2. C.** Never use a setting that skips every check; name the mode yourself and route every effect through a rule you wrote and tested. (A) finds harm after it has happened, with nothing to stop it first; (B) turns every check off and leaves only an instruction the model may not follow; (D) stops the worker doing its job instead of deciding which calls may run. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
+**2. B.** The sheet only counts flights, and the airline has the same data (constraint 2). A blocked booking can cost a load of roses. (A) is right for a hook that guards a rule or keeps a record that must exist. This hook does neither. (C) gives the job to the model, which may forget it. Code can copy the line from the airline's list. (D) keeps the sheet nearly complete, but the orders that are still open get no flight. Code can copy missing lines from the airline's list. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?: "Which three defaults should you say out loud?"](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/#which-three-defaults-should-you-say-out-loud)
 
-**3. B.** The allow list is for tools that may run without asking; a tool with an effect stays off it, so your rule gets the final say. (A) the callback is asked before the tool runs, when nothing else has decided the call; (C) custom tools go through the same permission chain as built-in ones; (D) the model never sees or overrides a permission decision; code makes it. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
+**3. A.** More planes leave until ten, and the price often falls after noon. The message says what was wrong and names the step that can still save the order. (B) is good advice where a person can make an exception. Here nobody can (constraint 1). (C) is right when no other flight can come. At noon, it gives up on roses that can still fly. (D) hides the reason, so the model may try the same offer again or look in the wrong place. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.9 What does an SDK still leave to me?: "What is harness engineering?"](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/#what-is-harness-engineering)
 
-**4. A.** Read what each run was given and how it ended, in whichever form the SDK reports it. (B) the last text can sound finished when the run was cut off; (C) two runs that hit the same limit can end with the same text; the result fields say how each run ended; (D) hides the signal without checking whether the work is done, at four times the possible cost. *Domain 4, Failure-Mode Diagnosis. Read:* [22.3 What does an SDK tell me about a run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/one-run-start-to-finish/)
+**4. A.** The limit says only that the run was stopped. The check compares the airline's bookings with every order, and that is what shows that the work is done. (B) is a fair choice when the check is weak. This one covers each point, and it has missed nothing so far. (C) is right when nothing has tested the result. Here it could book a second flight for orders that have one. (D) helps when some work is still open. The check shows that no order is without a flight. *Domain 4, Failure-Mode Diagnosis. Read:* [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/)
 
-**5. C.** Plan mode reads and proposes but does not edit source; you change mode once the plan is agreed. Checked against Anthropic's docs in December 2026. (A) the classifier lets safe edits through with no plan for you to agree; (B) it starts editing at once; you judge single changes, not a plan; (D) it edits files before you have agreed to anything. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**5. D.** The firm must show later what was read and written (constraint 1), and nothing else keeps the drafts. The data stays on its own server (constraint 2). (A) is the careful default, since a trace is one more copy of private data. Here the firm could not answer the tax office. (B) keeps the client data inside, but it proves only that some steps ran. (C) could answer the tax office, but it gives client data to one more service. *Domain 2, Application Boundary and Surface Behavior. Read:* [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/)
 
-**6. D.** An approval that may take a day pauses the run and hands the call back; the run resumes with the decision. (A) ties up a live process for hours and loses the call if it restarts; (B) the model can't wait, and a typed word in the chat is not a recorded approval; (C) moves money before the approval it needs. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
+**6. A.** In 38 of 40 cases, the scan itself could not be read. The model can't correct what it can't see, but a person can look at the paper. (B) gives the model more time to think about the same pale scan. (C) is a good first step when the model made a slip. Here it led to another wrong number. (D) hides the failure, and the partner may trust a wrong number. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/)
 
-**7. A.** Let each run read only the configuration written for it, and set every default that loads files to empty. (B) spreads one person's settings to every run, and they will drift again; (C) changes the model to hide a configuration difference; (D) makes personal files part of the product without review of what they set. *Domain 2, Configuration and SDLC Integration. Read:* [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/)
+**7. C.** The scans are files in a folder, and the MCP server has only the figures. Reading files is the one built-in tool that this job needs. (A) adds a shell, which no step of the job uses. A sentence hidden in a letter could try to use it. (B) puts a guard in front of tools that nobody needs. A tool that is off can't be called at all. (D) is right for a worker that gets everything through its connector. This one gets a path, and it could not open the letter. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
 
-**8. B.** Give a worker only the tools its job needs, and read the tool list each run reports. (A) records risky calls instead of removing tools the job never needs; (C) an instruction is not a limit; the tools are still there to be called; (D) contains the damage but still hands the worker tools its job doesn't need. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
+**8. C.** Plan mode reads and proposes but does not edit source; you change mode once the plan is agreed. Checked against Anthropic's docs in December 2026. (A) the classifier lets safe edits through with no plan for you to agree; (B) it starts editing at once; you judge single changes, not a plan; (D) it edits files before you have agreed to anything. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**9. C, D.** An SDK runs the loop, not your runtime: what the process inherits, where files and traces go, spend and upgrades stay yours. (A) the loop itself is exactly what an SDK takes over; (B) the SDK now runs the loop, including returning results with their ids. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.9 What does an SDK still leave to me?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/)
+**9. D.** The SDK writes these files so that a run can be continued later, and here no run ever is. A copy that nobody needs is best not written. (A) fits files that are needed for some weeks, but here it only leaves 30 days of client data on the disk; (B) protects files that must exist, and these have no use; (C) keeps one more copy of data that the firm already has in another system. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.7 Where does the conversation live?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-the-conversation-lives/)
 
-**10. B.** Decide where traces go before the first run, and turn the default off until you have agreed what may leave. (A) a pattern misses names it doesn't expect, and the rest of the record still goes to a place nobody chose; (C) the names are in the inputs the trace records, not only in the answers; (D) the SDK's tracing setting decides what is exported, not the model. *Domain 2, Application Boundary and Surface Behavior. Read:* [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/)
+**10. A.** Let each run read only the configuration written for it, and set every default that loads files to empty. (B) spreads one person's settings to every run, and they will drift again; (C) changes the model to hide a configuration difference; (D) makes personal files part of the product without review of what they set. *Domain 2, Configuration and SDLC Integration. Read:* [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/)
 
-**11. A.** The map records where every line of your own loop went: an SDK option, a hook, a callback or your own code. A line with no home, such as the cap, then shows. (B) running two versions doubles the cost and still doesn't say where the cap lives; (C) assumes the SDK took over a limit it may not enforce; (D) the same answers on ordinary invoices say nothing about a limit that matters only on a runaway run. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.2 Where did each line of my loop go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/the-map/)
+**11. B.** A tool on the allow list runs without asking, so the rule in the callback never sees it. Only tools that change nothing belong on that list. (A) is a good rule for a callback, but it changes nothing while this one isn't asked; (C) helps the model to choose, but it can't stop a call; (D) shows a wrong refund after the money has gone. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/)
 
-**12. D.** The SDK's last message says how the run ended (its subtype) and often its turns and cost; where an SDK leaves a fact out, you add it, as your own loop did. (A) the model can't see its own cost, so it will guess; (B) an average hides each run, and the invoice arrives a month late; (C) log lines are a poor stand-in and say nothing about cost or how the run ended. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.3 What does an SDK tell me about a run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/one-run-start-to-finish/)
+**12. C, D.** An SDK runs the loop, not your runtime: what the process inherits, where files and traces go, spend and upgrades stay yours. (A) the loop itself is exactly what an SDK takes over; (B) the SDK now runs the loop, including returning results with their ids. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.9 What does an SDK still leave to me?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/)
 
-**13. B.** The limits that stop a run are yours: set them yourself and prove each one fires, rather than trusting a default. (A) the model doesn't stop itself for cost, and a prompt is not a limit; (C) a person watching for alerts is slower than a limit in code; (D) a faster model still runs every turn, and every turn still costs money. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/)
+**13. A.** The map records where every line of your own loop went: an SDK option, a hook, a callback or your own code. A line with no home, such as the cap, then shows. (B) running two versions doubles the cost and still doesn't say where the cap lives; (C) assumes the SDK took over a limit it may not enforce; (D) the same answers on ordinary invoices say nothing about a limit that matters only on a runaway run. *Domain 1, Agent SDK Construction and Hooks. Read:* [22.2 Where did each line of my loop go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/the-map/)
 
 </details>
 

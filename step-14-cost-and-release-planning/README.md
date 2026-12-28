@@ -117,129 +117,173 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 14` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-14.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A loan-review worker's results vary more than its suite allows. The code sets the effort level from a config file that different developers edit, so requests in the same step run at different effort levels. What should change? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen questions, written like the exam's: each says how many answers to choose. The first seven are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 14` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** Remove the effort setting entirely, and lower the temperature to keep the results steady instead.
-- **B.** Set the effort to the maximum on every step, so that no loan file is ever reviewed with too little thinking.
-- **C.** Set effort and `max_tokens` in code, the same on every request of a step, changed only on a measured result.
-- **D.** Let the model choose its own effort on each request, since it knows best how hard each loan file is.
+#### Case 1: Meters before breakfast
 
-**2.** A developer tries a smaller model tier on three invoices, sees good answers, and switches the extraction step to it. A week later accuracy has dropped. What should the comparison have been? *Choose one.*
+> Ourika Water and Power serves three towns near Marrakesh, in Morocco. Every night its teams photograph about 900 meters. The phones send all the photos between 5:00 and 5:30 a.m.
+>
+> An AI worker reads each photo. Its answer is short: the meter's number and five digits. The worker runs at high effort, and most of its output is thinking. Last month the team doubled `max_tokens`. The cost rose, and soon the thinking filled the new limit too. In realtime, a night's photos take 25 minutes in all. The bills are printed at 6:15 a.m., from whatever has been read by then.
+>
+> The worker also answers complaint letters. Each answer is one request, with the same long rules at the start. About seven letters come in a day, two hours or more apart.
+>
+> **Constraints**
+>
+> 1. When the worker can't read a photo, a team visits the meter again. A visit costs 25 dirhams.
+> 2. At most 3 meters in 100 may be left unread.
+> 3. A letter is answered within ten minutes after it comes in.
+
+**1.** How should the photos be sent to the model? *Choose one.*
+
+- **A.** In a batch at 5:30, and what is left at 6:05 in realtime
+- **B.** In two batches, one at 5:15 and the other at 5:30
+- **C.** In a batch at 5:30, which is read as soon as it ends
+- **D.** In realtime, one request for each photo as it comes in
+
+**2.** The rules are most of each letter's input. Which cache breakpoint should the letter requests have? *Choose one.*
+
+- **A.** A one-hour breakpoint, right after the rules
+- **B.** No breakpoint, so the rules cost full price
+- **C.** A five-minute breakpoint, right after the rules
+- **D.** A one-hour breakpoint, at the end of the letter
+
+**3.** The team ran four set-ups on the same photos, three times each. The table shows the worst run of each.
+
+```text
+set-up   model cost per photo   photos left unread
+1        0.30 dirhams           0.8 percent
+2        0.10 dirhams           1.0 percent
+3        0.03 dirhams           1.5 percent
+4        0.01 dirhams           2.5 percent
+```
+
+Which set-up should read the photos? *Choose one.*
+
+- **A.** Set-up 1
+- **B.** Set-up 4
+- **C.** Set-up 2
+- **D.** Set-up 3
+
+**4.** One photo in 25 now stops at `max_tokens`, with no answer. What should the team try first, on the suite? *Choose one.*
+
+- **A.** A larger model, with the same `max_tokens`
+- **B.** A lower effort, with the same `max_tokens`
+- **C.** A lower `max_tokens`, so that it thinks less
+- **D.** A higher `max_tokens`, with the same effort
+
+#### Case 2: A new form in March
+
+> Lindeby Homes, in Odense, Denmark, manages flats for 30 housing associations. An AI worker writes the letters that renew a lease. It also makes summaries of old leases, which staff read when they have time.
+>
+> It is the middle of January. From 1 March, the law asks for a new form of letter. Until then, only the old form is valid.
+>
+> Each association has a monthly budget for the worker. The letters use about a tenth of it, and the summaries use the rest.
+>
+> The model behind the worker retires on 30 June. A newer one is ready. A move takes the team about four weeks: it compares the results, and then releases the newer model one step at a time.
+>
+> **Constraints**
+>
+> 1. If a letter is late or in a form that isn't valid, the lease runs on for a year at the old rent.
+> 2. From January to March, when most letters go out, only changes that the law asks for are released.
+> 3. Only an association's board can raise its budget, and it meets once a month.
+
+**5.** The prompt for the new form has passed the eval. How should it be released? *Choose one.*
+
+- **A.** Today, to all 30 associations in one step
+- **B.** Today to one association, and on 1 March to all 30
+- **C.** On 1 March, to all 30 associations in one step
+- **D.** On 1 March to one association, and a week later to all
+
+**6.** Some associations reach their budget around the 20th of the month. What should the budget check do? *Choose one.*
+
+- **A.** Stop summaries at 80 percent, and keep the rest for letters
+- **B.** Stop the summaries at 100 percent, and let the letters run on
+- **C.** Stop every run at 100 percent, and tell the association at once
+- **D.** Stop nobody at 100 percent, and share what the others have left
+
+**7.** When should the team begin to release the newer model to the associations? *Choose one.*
+
+- **A.** In mid-June, shortly before the model retires
+- **B.** In February, when the results are compared
+- **C.** On 1 March, in one release with the new form
+- **D.** In April, as soon as the busy months are over
+
+#### Single questions
+
+**8.** A developer tries a smaller model tier on three invoices, sees good answers, and switches the extraction step to it. A week later accuracy has dropped. What should the comparison have been? *Choose one.*
 
 - **A.** A public benchmark for both tiers, which measures general quality more fairly than a handful of invoices.
 - **B.** The same three invoices, run five times each, so the result is no longer a single lucky run.
 - **C.** A week of production traffic on both tiers, comparing the complaints each one gets from staff.
 - **D.** The step's suite cases, several trials each, with only the tier changed and the lowest trials compared.
 
-**3.** A clinic's portal extracts a patient's insurance details while the receptionist waits, and must answer in under three seconds. A larger tier is slightly more accurate but takes six seconds. How should the team write the choice? *Choose one.*
-
-- **A.** Choose the cheaper tier, since cost is the first thing any client asks about in a review.
-- **B.** Name the binding constraint, three seconds, and the measurement showing which tier meets it accurately enough.
-- **C.** Choose the larger tier, since accuracy matters more than speed for medical data in every situation there is.
-- **D.** Use the larger tier, and stream its answer so the receptionist sees the first fields within three seconds.
-
-**4.** A new version of the model a worker uses is released, with better benchmark scores. How should the team move to it? *Choose one.*
-
-- **A.** Pin its full id, run the suite and a recorded day on it, compare per step, and switch one step at a time.
-- **B.** Switch every step at once on release day, since a newer version of the same model is always better.
-- **C.** Switch the step with the most traffic first, and watch the complaints for a week before the rest.
-- **D.** Wait until the old version is retired, and switch then, since that is when a change is forced anyway.
-
-**5.** An agency's worker bill doubled this month. Its log records each model call's tokens but not which step or client it belonged to. What should the team do first? *Choose one.*
+**9.** An agency's worker bill doubled this month. Its log records each model call's tokens but not which step or client it belonged to. What should the team do first? *Choose one.*
 
 - **A.** Cap each client at last month's spend, so that no single client can double the bill again.
 - **B.** Tag each call with its step and company, reconcile with the Console, and divide spend by accepted results.
 - **C.** Move every step to the smallest tier, since cutting the price per token is the quickest way to halve any bill.
 - **D.** Turn on caching for every request, since cache misses are the most common reason a bill doubles.
 
-**6.** A contract-review conversation runs for thirty turns. The only cache breakpoint is after the system prompt and tools, so every earlier turn is sent at full price on each new turn. What change reduces cost the most without changing what the model sees? *Choose one.*
-
-- **A.** Add a rolling breakpoint at the end of the conversation so far, moved forward on each new turn.
-- **B.** Shorten the system prompt and tool descriptions, which are sent again on every one of the turns.
-- **C.** Move the single breakpoint to after the newest user message, so that the whole request is cached each time.
-- **D.** Summarise all earlier turns into one paragraph before each new turn, so fewer tokens are sent.
-
-**7.** An accounts team extracts 5,000 invoices each night in realtime requests, and nobody reads the results until 9 a.m. What is the better design? *Choose one.*
-
-- **A.** Keep realtime requests, but send them in parallel, so the whole night's run finishes in a few minutes.
-- **B.** Use a batch, and match results to invoices by their order in the response file.
-- **C.** Use a batch, and retry every request that didn't succeed by putting it into a new batch at 8:30 the next morning.
-- **D.** Send it as a batch, match results by `custom_id`, and rerun failures in realtime.
-
-**8.** A team made three changes in one month, caching, a smaller tier for one step and a shorter prompt, and reports "costs fell 30 percent". The client asks what each change saved. What should the report have done? *Choose one.*
+**10.** A team made three changes in one month, caching, a smaller tier for one step and a shorter prompt, and reports "costs fell 30 percent". The client asks what each change saved. What should the report have done? *Choose one.*
 
 - **A.** Credited the saving to the smaller tier, which usually saves more than caching or a shorter prompt.
 - **B.** Given the total saving only, since the three changes were all made for the same reason.
 - **C.** Reported each change as its own measured line against one baseline, in cost per accepted result.
 - **D.** Divided the 30 percent equally between the three changes, at 10 percent each, for a simple story.
 
-**9.** A team plans context use for a new model by counting words and multiplying by 1.3, as they did for the old one. Their long requests now hit the context limit sooner than predicted. What should they do? *Choose one.*
+**11.** A team plans context use for a new model by counting words and multiplying by 1.3, as they did for the old one. Their long requests now hit the context limit sooner than predicted. What should they do? *Choose one.*
 
 - **A.** Count characters instead of words, since characters map to tokens the same way on every model.
 - **B.** Ask the model how many tokens a request uses before sending it, and trust its estimate.
 - **C.** Count tokens on the model they will use; tokenizers differ between models.
 - **D.** Keep the 1.3 rule, but add a 10 percent margin, since tokenizers usually differ only slightly between models.
 
-**10.** A team writes the release gate for moving a step to a new model version. Which TWO belong in the gate? *Choose two.*
+**12.** A team writes the release gate for moving a step to a new model version. Which TWO belong in the gate? *Choose two.*
 
 - **A.** The step's suite passes on the candidate at the written threshold.
 - **B.** The candidate's cost per accepted result, compared with the current model's.
 - **C.** The vendor's announced benchmark gain for the new model version.
 - **D.** A developer's impression from a dozen chats with the new model version.
 
-**11.** A reviewer asks why an invoice worker's triage step uses the largest model tier. The developer answers: "It's the best model." What should the answer be instead? *Choose one.*
-
-- **A.** The vendor's benchmark ranking for each tier, showing the largest one ahead on reasoning tasks.
-- **B.** A promise to try a smaller tier later, once the worker has been in production for a few months.
-- **C.** A note that the largest tier is safest, since a wrong triage decision would cost the client money.
-- **D.** The binding constraint, and each tier's measured accuracy and cost on that step's own golden set.
-
-**12.** A team released a new prompt to all 40 client companies at once. It broke one client's invoices, and going back took a day of work. What release plan prevents both problems? *Choose one.*
+**13.** A team released a new prompt to all 40 client companies at once. It broke one client's invoices, and going back took a day of work. What release plan prevents both problems? *Choose one.*
 
 - **A.** Release to every company on a Friday evening, when fewer invoices arrive, and fix any problems over the weekend.
 - **B.** Release to one canary company, compare, then widen, keeping the old release for a one-step rollback.
 - **C.** Test the prompt more thoroughly on a developer's laptop, so that no release ever needs rolling back.
 - **D.** Release to every company behind one global switch, and turn it off if any client's error rate rises.
 
-**13.** One client company's month-end spike used up the worker's whole shared monthly API budget, and runs for every other company stopped. What should the worker have? *Choose one.*
-
-- **A.** A monthly budget per company, checked before each run, with a clear message when one is reached.
-- **B.** A larger shared budget, set at twice the busiest month so far, so that a spike never reaches it.
-- **C.** A rule that no company's runs may start after the 25th of the month, when spikes usually happen.
-- **D.** An alert to the team when the shared budget is half spent, so they can pause the busiest companies.
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. C.** Set effort and the output cap in code, the same on every request of a step, and change either only on a measured result. (A) drops a setting you should fix in code, and sampling doesn't replace it; (B) pays for maximum effort everywhere without checking it helps; (D) makes cost and behaviour vary from request to request with nothing measured. *Domain 5, Generation Mechanics and Model Options. Read:* [29.2 Thinking and effort](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/thinking-and-effort/)
+**1. D.** Realtime ends before 6:00. A batch may need an hour or more, and the bills are printed 45 minutes after the last photo. (A) is a good plan when the realtime part fits before the deadline. Here a full night needs 25 minutes, and only 10 are left. (B) gives the first photos a little more time, but neither batch is sure to end by 6:15. (C) costs half as much, and is right for work that is needed hours later. Here it may end after 6:15. *Domain 2, Messages API Mechanics. Read:* [29.8 Realtime or batch: "When do you use realtime, and when a batch?"](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/realtime-or-batch/#when-do-you-use-realtime-and-when-a-batch)
 
-**2. D.** Compare tiers on one step's suite cases, with only the tier changed; keep a candidate only if its lowest trial matches the current model's. (A) measures someone else's tasks, not this step's; (B) still a tiny sample that says nothing about the rest of the cases; (C) tests on real customers and measures complaints, not accuracy. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+**2. B.** The letters come two hours or more apart, so every entry is gone before the next letter. A cache write costs more than normal input, and here nothing would ever read it. The letters can't be saved up either (constraint 3). (A) helps when the gaps are between five minutes and an hour. Here they are longer. (C) is right for requests that follow each other closely. Here it pays for a write each time and never gets a read. (D) has the same fault, and it also stores a letter that no other request repeats. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.7 Caching by how often content changes: "When does the one-hour cache pay?"](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/caching-by-how-often-content-changes/#when-does-the-one-hour-cache-pay)
 
-**3. B.** For each step, name the one requirement a cheaper choice must still meet, and write the choice as one line with that constraint and its measurement. (A) picks on a habit, not on the step's binding constraint; (C) ignores the requirement the cheaper choice must still meet; (D) streaming shows text sooner, but the full extraction still takes six seconds, past the constraint. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
+**3. C.** Add the visits to the price of the model (constraint 1). For each photo, set-up 2 costs 0.10 + 0.25 = 0.35 dirhams, and no other set-up costs less in all. (A) leaves the fewest meters unread, but it costs 0.30 + 0.20 = 0.50 dirhams. (B) is the cheapest one that meets the target of constraint 2, which is often the right test. With the visits it costs 0.01 + 0.625 = 0.635 dirhams. (D) looks like a good middle, but it costs 0.03 + 0.375 = 0.405 dirhams. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost: "How do you compare two tiers on one step?"](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/#how-do-you-compare-two-tiers-on-one-step)
 
-**4. A.** Pin the full id, run the suite cases and one recorded day on the candidate, switch one step at a time, and keep the old id. (B) changes every step together, so a regression can't be traced; (C) tests on customers instead of on the suite; (D) leaves no time to compare, and changes everything under a deadline. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
+**4. B.** The answer is only a number and five digits, and thinking fills the output. So the worker thinks too much about an easy photo, and more room has already led to more thinking. (A) changes much more than one setting, and nothing shows that the photos are too hard. (C) doesn't make a model think less. It only cuts more answers off. (D) is right when a long answer needs the room. Here the team has tried it, and it paid for still more thinking about five digits. *Domain 5, Generation Mechanics and Model Options. Read:* [29.2 Thinking and effort: "What do you do when an answer stops at `max_tokens`?"](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/thinking-and-effort/#what-do-you-do-when-an-answer-stops-at-max_tokens)
 
-**5. B.** Tag every model call with its step and company, reconcile with the Console, and divide each step's spend by its accepted results. (A) limits the bill without finding what drove it; (C) acts before the cost driver is known, and may cut quality where it matters; (D) guesses the driver instead of finding it. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/)
+**5. C.** The new form is not valid one day earlier, and the old form is not valid one day later. Any other plan sends letters that don't count (constraint 1). (A) sends all the letters of January and February in the wrong form. (B) is the usual careful start with one customer. Here that association would send letters in a form that isn't valid yet. (D) is a canary too, but 29 associations would send the old form for a week in which it no longer counts. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning: "How do you switch to a new model?"](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/#how-do-you-switch-to-a-new-model)
 
-**6. A.** Place a breakpoint wherever the next block changes faster; in a conversation, a rolling breakpoint lets each turn reuse the turns before it. (B) they are already cached; the cost is in the uncached turns; (C) that prefix is new every time, so it is written but never read; (D) changes what the model sees and may drop details it needs. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.7 Caching by how often content changes](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/caching-by-how-often-content-changes/)
+**6. A.** The letters need a tenth of the budget, so the last fifth is enough for them. A letter that waits for the board can cost a year's rent rise (constraints 1 and 3). (B) saves the letters, but they then run with no limit that the board has agreed to. (C) is the usual rule, and it is right when somebody can raise the budget soon. Here letters would wait for weeks. (D) lets one association spend money that belongs to another. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving: "Why set a budget per accepted result?"](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/#why-set-a-budget-per-accepted-result)
 
-**7. D.** Send work nobody waits for as a batch, match every result by its `custom_id`, and run what is left in realtime. (A) faster, but at full price, for work nobody is waiting on; (B) results can come back in any order; only the `custom_id` matches them; (C) a new batch may not return before 9; leftovers belong in realtime. *Domain 2, Messages API Mechanics. Read:* [29.8 Realtime or batch](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/realtime-or-batch/)
+**7. D.** The law doesn't ask for a new model, so its release waits until April (constraint 2). The team can compare the results before that, and April still leaves far more than four weeks before 30 June. (A) leaves two weeks for work that takes four, and no old model to go back to. (B) is a good habit, because it leaves the most time. Here it changes the letters in the months when a mistake costs most, and constraint 2 forbids it. (C) puts two changes together, so nobody could say which one caused a fault. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning: "How long does a model id last?"](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/#how-long-does-a-model-id-last)
 
-**8. C.** Judge each step by its cost per accepted result, and report each change as its own measured line against one baseline. (A) assigns the saving by assumption, not measurement; (B) hides which change saved money and which may have cost quality; (D) invents a split with no measurement behind it. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
+**8. D.** Compare tiers on one step's suite cases, with only the tier changed; keep a candidate only if its lowest trial matches the current model's. (A) measures someone else's tasks, not this step's; (B) still a tiny sample that says nothing about the rest of the cases; (C) tests on real customers and measures complaints, not accuracy. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
 
-**9. C.** Count tokens on the model you will use, and judge any change over many runs. (A) no fixed ratio holds across models; (B) the model can't count its own tokens reliably; the API can; (D) guesses a margin instead of measuring the real count. *Domain 5, Generation Mechanics and Model Options. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
+**9. B.** Tag every model call with its step and company, reconcile with the Console, and divide each step's spend by its accepted results. (A) limits the bill without finding what drove it; (C) acts before the cost driver is known, and may cut quality where it matters; (D) guesses the driver instead of finding it. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/)
 
-**10. A, B.** Plan for behaviour change across releases with regression evaluations, and compare cost per accepted result step by step. (C) measures general tasks, not this step's job; (D) an impression is not a measurement the gate can apply. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
+**10. C.** Judge each step by its cost per accepted result, and report each change as its own measured line against one baseline. (A) assigns the saving by assumption, not measurement; (B) hides which change saved money and which may have cost quality; (D) invents a split with no measurement behind it. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
 
-**11. D.** A model choice is justified by the constraint that binds this step and by measurements on its own cases. (A) a general benchmark isn't this step's work; (B) puts off the measurement that should decide now; (C) safety is claimed, not measured, and a smaller tier may be just as accurate. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
+**11. C.** Count tokens on the model you will use, and judge any change over many runs. (A) no fixed ratio holds across models; (B) the model can't count its own tokens reliably; the API can; (D) guesses a margin instead of measuring the real count. *Domain 5, Generation Mechanics and Model Options. Read:* [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/)
 
-**12. B.** A canary limits a bad release to one company, and keeping the previous release makes going back one step. (A) still reaches every company, just at a quieter time; (C) no test removes the need for a rollback; (D) makes going back quick, but only after the bad release has reached every company. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
+**12. A, B.** Plan for behaviour change across releases with regression evaluations, and compare cost per accepted result step by step. (C) measures general tasks, not this step's job; (D) an impression is not a measurement the gate can apply. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
 
-**13. A.** A budget per company keeps one company's spike from stopping the others, and a clear message tells that company why its work waits. (B) a bigger shared pool only moves the point where one company starves the rest; (C) stops ordinary month-end work for everyone; (D) a person reacting to an alert is slower than a check in code, and picks by hand. *Domain 5, Cost Diagnosis and Optimization. Read:* [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/)
+**13. B.** A canary limits a bad release to one company, and keeping the previous release makes going back one step. (A) still reaches every company, just at a quieter time; (C) no test removes the need for a rollback; (D) makes going back quick, but only after the bad release has reached every company. *Domain 5, Model Tier Selection and Release Planning. Read:* [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
 
 </details>
 

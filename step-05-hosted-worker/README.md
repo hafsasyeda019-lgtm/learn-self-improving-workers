@@ -121,129 +121,170 @@ Add a test session that asks the worker to fetch a page from a host not on the a
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 5` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-05.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A small insurer wants its claims worker to run unattended for an hour at a time, in a sandbox, keeping its history if the office's connection drops, without the team running servers of its own. Its tools are all reachable over the internet. Which runtime fits best? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen questions, written like the exam's: each says how many answers to choose. The first seven are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 5` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** A hand-written loop inside a serverless function, since every model call finishes within a few seconds and the function scales by itself.
-- **B.** The Agent SDK on a developer's laptop, started by a scheduled task on that laptop each morning.
-- **C.** A managed, sandboxed agent runtime, with the agent, environment and each session kept as reviewed files.
-- **D.** A container the team runs on a rented virtual machine, with the Agent SDK inside and its disk kept between runs.
+#### Case 1: Books between the villages
 
-**2.** A developer sets up a hosted worker and, to save time, writes the operations manager's API token into the agent definition's instructions and the runtime environment's variables. What is wrong with this, and what should change? *Choose one.*
+> Red Quilla is a group of 31 public libraries around Cusco in Peru. Its readers write to a hosted worker on Claude Managed Agents, through the group's own website, day and night. The worker answers questions about loans. Its tools come from an MCP server that belongs to the ministry of culture. The group can use this server, but can't change it.
+>
+> `renew_loan` gives a reader two more weeks. The server refuses it when another reader waits for the book, or after the second renewal. The team has reviewed this tool, and a librarian can undo a renewal with one click. When the server's rules allow a renewal, the reader must get it at once, at any hour.
+>
+> `order_from_branch` sends a book to another village. A van takes the books at nine each morning.
+>
+> **Constraints**
+>
+> 1. A librarian must agree to each order from another branch. The librarians work from seven until six. An order without an answer at six in the evening lapses, and the reader must hear so that evening.
+> 2. The agent's files are in git. On a weekend, the person on duty may turn a tool off in the console. This ends on Monday at eight, unless they have changed the file too.
+> 3. The sandbox has no command tool, and this will not change.
+
+**1.** Which permission policy should `renew_loan` have? *Choose one.*
+
+- **A.** Decide: the platform judges each call
+- **B.** Allow: each call runs at once
+- **C.** None: the tool is turned off
+- **D.** Ask: a person confirms each call
+
+**2.** At half past five in the evening, a reader asks for a book from another village.
+
+```text
+1  in      message     "Can I have this book from Pisac?"
+2  status  running
+3  out     tool call   order_from_branch   permission: ask
+4  status  idle        stop reason: needs action, waiting on event 3
+```
+
+It is now eight, and nothing more has happened. What should the website do with this session? *Choose one.*
+
+- **A.** Let it wait, and show the call to a librarian at seven
+- **B.** Deny the call now, so that the reader hears it
+- **C.** Allow the call now, as the reader has asked for the book
+- **D.** Start a new session, as this one has stopped working
+
+**3.** On Monday at ten, the apply script refuses to run. In the console, `renew_loan` was turned off on Sunday, but the file still has it on. The team has another change ready. What should happen first? *Choose one.*
+
+- **A.** Turn the tool off in the file, have it reviewed, and apply
+- **B.** Make a new agent from the file, and leave the old one
+- **C.** Apply the file over the console, as the file is right
+- **D.** Leave the file and the console as they are for this week
+
+**4.** The worker shall now tell readers their exact fine. A tested script works it out from two dates and a table. How should the worker get this number? *Choose one.*
+
+- **A.** From a custom tool that the website's own code carries out
+- **B.** From a skill that brings the script into the sandbox
+- **C.** From the table in a skill, with the model doing the sum
+- **D.** From a new tool on the MCP server, next to the loan tools
+
+#### Case 2: Lunch for 120 schools
+
+> Adom Kitchens cooks lunch for 120 schools in Kumasi, Ghana. Every evening each school sends one line with the number of children for the next day. At night, a worker reads these 120 lines and writes the shopping list for the market.
+>
+> It also reads the files of the kitchen's scales, which show what is left in the store. These files are 30 GB in all and change every hour. They are on a computer in the kitchen, and the internet line is too slow to upload them. The worker needs only a few lines of them each night, and these lines may go to the model.
+>
+> The company has two developers. They don't want to look after an agent loop at night.
+>
+> **Constraints**
+>
+> 1. There is one shopping list for all schools. Food that is left over from one school is used for another, and the worker decides what can replace what.
+> 2. Akosua plans the meals. She changes her two pages of food rules on most days, in a table in the office system. A change counts on the same evening.
+> 3. A change to the agent's files goes live on Fridays, after a review.
+
+**5.** Where should this worker run? *Choose one.*
+
+- **A.** The platform runs the loop, and the sandbox is the computer in the kitchen
+- **B.** The team's program runs the loop, on a server that the company rents
+- **C.** The team's program runs the loop, on the computer in the kitchen
+- **D.** The platform runs the loop, and each session gets the platform's sandbox
+
+**6.** How should the work of one night be split into sessions? *Choose one.*
+
+- **A.** One session for each school
+- **B.** One session for all the schools
+- **C.** One session that stays open all month
+- **D.** One session for each part of the city
+
+**7.** How should the food rules reach the worker? *Choose one.*
+
+- **A.** The agent's instructions hold them, and are reviewed
+- **B.** A skill in the agent's files holds them, and is reviewed
+- **C.** A read-only MCP tool reads them from the office system
+- **D.** A developer pastes them into the first message each night
+
+#### Single questions
+
+**8.** A developer sets up a hosted worker and, to save time, writes the operations manager's API token into the agent definition's instructions and the runtime environment's variables. What is wrong with this, and what should change? *Choose one.*
 
 - **A.** The token is fine, but the environment variables should be encrypted at rest by the platform.
 - **B.** Nothing is wrong if the agent definition is private, since only the team can open it in the console.
 - **C.** The token should move into the system prompt only, where the model can read it when it needs to call a tool.
 - **D.** Secrets and people belong in neither; each session names the person's vault, which keeps the token.
 
-**3.** A portal shows a hosted session's events as they stream. The stream went silent for ten minutes, and the portal marked the task "done". The next morning, the work turned out to be half finished. What should the portal do? *Choose one.*
-
-- **A.** Ask the model to send a "still working" message every minute, so silence always means it has finished.
-- **B.** Never treat quiet as finished: read the stop reason, and re-read the history when the stream drops.
-- **C.** Mark a session done after five quiet minutes instead of ten, so that people see the result sooner.
-- **D.** Restart the session from the beginning whenever the stream drops, so the work is always done in full, however long the silence.
-
-**4.** Two developers change a hosted worker's instructions and tools directly in the console. A week later nobody can say which change made the worker stop citing invoice lines, or undo it. Which practice prevents this? *Choose one.*
-
-- **A.** Keep every resource as a file in the repository, show a plan before every apply, and commit the lock file.
-- **B.** Take a screenshot of the console after each change, and keep the screenshots in a shared folder.
-- **C.** Allow only one developer to edit the console, so there is never more than one person's change in play at any one time.
-- **D.** Export the agent's configuration from the console each night into the repository, so every change is in git.
-
-**5.** A hosted research worker sometimes spends $30 on one session, and once a month's bill doubled. Which TWO limits should the team set? *Choose two.*
+**9.** A hosted research worker sometimes spends $30 on one session, and once a month's bill doubled. Which TWO limits should the team set? *Choose two.*
 
 - **A.** A rule that the portal shows each session's cost to the person after it finishes.
 - **B.** A monthly spending limit on the workspace the worker's key belongs to.
 - **C.** A budget on every session, set from the worker's contract and checked by CI.
 - **D.** A line in the instructions asking the worker to keep each session under $2 of spend.
 
-**6.** A hosted worker's environment allows outbound traffic to any host, because its first version fetched public exchange rates. It now reads clients' contracts. What should change? *Choose one.*
+**10.** A hosted worker's environment allows outbound traffic to any host, because its first version fetched public exchange rates. It now reads clients' contracts. What should change? *Choose one.*
 
 - **A.** Block only the hosts on a public list of known malicious domains, and allow the rest as before.
 - **B.** Tell the worker in its instructions to send data only to the exchange-rate site and nowhere else.
 - **C.** Keep open access, and log every outbound request so that the team can spot unknown hosts after the fact.
 - **D.** Start the host allow list empty, add only hosts trusted with every operation, and turn off unneeded tools.
 
-**7.** A team adds a new connector tool, `export_customer_list`, to a hosted worker that runs at night. To avoid waking anyone, they set its permission policy so the platform judges each call itself. What is the risk, and the better policy? *Choose one.*
-
-- **A.** A platform's judgment replaces the person who must own the export; keep the tool on "ask", or off, until reviewed.
-- **B.** The risk is cost, so set the policy to "allow" instead, which runs the tool faster with no judgment step at all.
-- **C.** There is no risk, since the platform blocks clearly harmful calls; the policy can stay as it is.
-- **D.** The risk is noise, so keep the platform's judgment but log each export for a weekly review.
-
-**8.** A team moves a plugin to a hosted runtime. The plugin has two skills, a connector, and a hook that blocks any write to a closed accounting period. The hosted runtime runs skills and connectors but not that hook. What should the team do with the hook's check? *Choose one.*
-
-- **A.** Move it into a permission policy or into the connector itself, where it holds on every route.
-- **B.** Keep it in the plugin unchanged, since a hook that doesn't run still documents the rule for reviewers.
-- **C.** Drop it, since the hosted runtime's sandbox already keeps the worker away from closed periods.
-- **D.** Rewrite it as a sentence in one of the skills, so the worker reads the rule whenever the skill loads.
-
-**9.** A teammate is tired of approving every command while Claude sets up the hosted agent's resources in a local Code tab session, and wants Bypass permissions. The session runs on their everyday laptop, which holds their Neon and Stripe keys. What do you advise? *Choose one.*
+**11.** A teammate is tired of approving every command while Claude sets up the hosted agent's resources in a local Code tab session, and wants Bypass permissions. The session runs on their everyday laptop, which holds their Neon and Stripe keys. What do you advise? *Choose one.*
 
 - **A.** Use Bypass permissions in a cloud session instead, where it is safe because nothing runs locally.
 - **B.** Use Bypass permissions, with a CLAUDE.md rule telling Claude never to open credential files.
 - **C.** Use Bypass permissions for this one session only, since the mode resets once the session ends.
 - **D.** Use Accept edits or Auto instead, and keep Bypass permissions for an isolated container or VM.
 
-**10.** A hosted AP worker must mark invoices ready to pay through the company's own action service, which checks approvals and keeps a ledger. Where should that tool run? *Choose one.*
-
-- **A.** As a script inside the worker's sandbox, holding the accounting system's key so it can call the system directly.
-- **B.** As a built-in tool of the platform, configured with the accounting system's address and key.
-- **C.** As a custom tool the team's application carries out, so every call passes the action service.
-- **D.** As a skill whose instructions tell the worker to check approvals before marking invoices ready.
-
-**11.** A team moves its worker from an SDK on a laptop to a hosted runtime. They plan to drop their approval checks and evals, "because the platform runs it now". What stays theirs? *Choose one.*
+**12.** A team moves its worker from an SDK on a laptop to a hosted runtime. They plan to drop their approval checks and evals, "because the platform runs it now". What stays theirs? *Choose one.*
 
 - **A.** Nothing that matters for safety, since the platform's sandbox now limits whatever the worker does.
 - **B.** The decisions: whom each run acts for, its tools, what needs approval, and checking the work.
 - **C.** Only the prompt, since the platform takes over tools, permissions, budgets and the record of work.
 - **D.** Only the instructions and the budget, since the platform enforces permissions and checks results.
 
-**12.** A team keeps its hosted agent's definition in a file, but each developer applies changes from their own laptop without seeing what will change. One apply quietly removed a tool. What practice prevents this? *Choose one.*
+**13.** A team keeps its hosted agent's definition in a file, but each developer applies changes from their own laptop without seeing what will change. One apply quietly removed a tool. What practice prevents this? *Choose one.*
 
 - **A.** Let only the team lead apply changes, from the console, after reading the file in the repository.
 - **B.** Apply every change twice, once in the morning and once at night, so a bad change is quickly undone.
 - **C.** Copy the definition into the console by hand, field by field, so each value is checked as it is typed.
 - **D.** Plan first to preview the difference, review it, then apply from CI and commit the updated lock file.
 
-**13.** A developer's code creates a new agent and a new environment for every invoice it processes, then starts a session. The platform's list of agents now runs to thousands. What is the right shape? *Choose one.*
-
-- **A.** One agent, environment and session per company, kept open all month so that it can hold every invoice.
-- **B.** A new agent per invoice, but one shared environment, since the environment is the costly part to make.
-- **C.** One agent and one environment, made once and shared by every run, with a new session for each run of work.
-- **D.** One session for all companies, with each invoice sent as a new message so the history stays complete.
-
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. C.** Choose where a worker runs from what its work needs: here a sandbox, durable sessions and no servers to run point to a managed runtime. (A) an hour-long run doesn't fit a short-lived function, and the team keeps every limit by hand; (B) ties hour-long runs to one laptop that may sleep, with no sandbox and no durable history; (D) works, but it is a server the team must run, patch and watch, which the insurer wants to avoid. *Domain 1, Architecture and Runtime Selection. Read:* [23.17 Which extras are worth their cost, and where should the worker run?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/patterns-and-when-to-host-it-yourself/)
+**1. B.** The server itself refuses the two cases that matter, the team has reviewed the tool, and a renewal is easy to undo. A person would have nothing to add. (A) lets the platform judge each call. It can stop a renewal that the rules allow, and at night nobody is there to help. The server already refuses the two cases that matter. (C) is safe, but the readers write to renew their books, and the tool was made for that. (D) is the right start for a tool that is new or that changes something a person must answer for. Here a reader would wait all night for a yes that is always given. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/)
 
-**2. D.** Keep secrets and people out of the agent definition and the environment; put the person, the vault and the budget on the session. (A) still shares one person's token with every session of every user; (B) every session of that agent then carries one person's secret, whoever it runs for; (C) puts a secret in front of the model, where it can be repeated or leaked. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/)
+**2. B.** The session would wait without a time limit, but the order lapsed at six (constraint 1). After a denial the session goes on, and the reader hears it tonight. (A) is right when a late answer still counts, and it would even be early enough for the van. Here the order is no longer valid at seven. (C) takes the decision away from the librarian, who must agree to each order (constraint 1). (D) takes a quiet session for a broken one. The new session would stop at the same question. *Domain 4, Failure-Mode Diagnosis. Read:* [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/)
 
-**3. B.** A session's state comes from its stop reason and its history, not from a quiet stream. (A) makes completion depend on the model remembering to speak; (C) still guesses completion from silence, just sooner; (D) may repeat actions already taken, and ignores what the history says. *Domain 4, Failure-Mode Diagnosis. Read:* [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/)
+**3. C.** What the person on duty did was valid until Monday at eight. They didn't change the file, so the tool should be on again (constraint 2). (A) is right when the tool has to stay off. Then the person on duty would have changed the file on Sunday. (B) suits a test of two versions side by side. Here the website would still use the old agent, with the tool off. (D) is careful, but readers can't renew their books in the meantime, and no other change can go live. *Domain 2, Configuration and SDLC Integration. Read:* [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/)
 
-**4. A.** Resources as code: every change is a reviewed file with a plan and a lock file, never a web-form edit. (B) records what it looked like, not what changed, and can't be applied again; (C) still leaves changes unreviewed and with no history to compare or roll back; (D) records changes after they happen, unreviewed and with no plan; git holds a copy, not the source. *Domain 2, Configuration and SDLC Integration. Read:* [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/)
+**4. A.** The website belongs to the group, so its code can run the script and send the number back. The group can't add anything to the ministry's server. (B) works where the sandbox can run commands. Here it can't (constraint 3). (C) needs no new tool, but a model can get a sum wrong, and the reader asked for the exact number. (D) is the best place when the server is your own, because every AI app then gets the same number. This server belongs to the ministry. *Domain 8, Capability Mechanism Selection. Read:* [23.6 Which parts of my plugin can a hosted worker use?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/what-travels/)
 
-**5. B, C.** Put a budget on every session and bound the month with a workspace limit; expect the last call to cross the session budget. (A) shows the cost after it is spent, without capping it; (D) an instruction is not a limit; the model can't see or stop its own spend. *Domain 5, Cost Diagnosis and Optimization. Read:* [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/)
+**5. A.** The files can't leave the kitchen's computer, so the tools that read them must run there. The loop can still run on the platform, and nobody has to look after it at night. (B) has both problems: the files are not there, and the loop is the team's to run. (C) can read the files, but the two developers then own the loop and its failures at night. (D) is the least work, and it is right when the files can be reached from outside. Here 30 GB would have to go up a slow line, again and again. *Domain 1, Architecture and Runtime Selection. Read:* [23.17 Which extras are worth their cost, and where should the worker run?: "Where can a worker run?"](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/patterns-and-when-to-host-it-yourself/#where-can-a-worker-run)
 
-**6. D.** Every host allow list starts empty; a sandbox that can reach anywhere can send data anywhere. (A) any unlisted host can still receive the contracts; (B) an instruction can be overridden by text inside a contract; (C) logging shows a leak after it happens instead of preventing it. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.7 Where can the worker send data?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-sandbox-and-its-network/)
+**6. B.** The worker moves food from one school to another, so it must see all of them at once (constraint 1). The input is only 120 short lines. (A) is a clean split when the pieces of work don't touch each other. Here no session would know what another school has left. (C) mixes the nights, and its history grows although each list needs only today's lines. (D) makes the lists smaller, but food can't move from one part of the city to another. *Domain 1, Architecture and Runtime Selection. Read:* [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/)
 
-**7. A.** Ask by default, allow only tools you reviewed, and never let the platform's judgment stand in for a person who must own the action. (B) runs an unreviewed export with nobody asked at all; (C) an export to the wrong place can look routine; a judgment is not an owner; (D) a weekly review finds a bad export days after the data has left. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/)
+**7. C.** The rules change on most days and count the same evening (constraint 2). A tool reads what Akosua has written, and nobody has to apply anything. (A) puts them where the model always sees them, but this too goes live only on Fridays. (B) is the natural home for know-how that changes rarely. Here a new rule would wait until Friday. (D) is up to date, but it needs a person each night, and nobody works then. *Domain 8, Capability Mechanism Selection. Read:* [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/)
 
-**8. A.** Reuse skills and connectors unchanged, and move every check a hook or settings file made into a policy or the connector. (B) a hook that never runs enforces nothing; (C) the sandbox limits where the worker runs, not which periods it may write to; (D) turns a rule enforced in code into advice the model may skip. *Domain 8, Capability Mechanism Selection. Read:* [23.6 Which parts of my plugin can a hosted worker use?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/what-travels/)
+**8. D.** Keep secrets and people out of the agent definition and the environment; put the person, the vault and the budget on the session. (A) still shares one person's token with every session of every user; (B) every session of that agent then carries one person's secret, whoever it runs for; (C) puts a secret in front of the model, where it can be repeated or leaked. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/)
 
-**9. D.** Bypass permissions skips the prompts, like `--dangerously-skip-permissions`, and is meant only for sandboxed containers or VMs; cloud sessions don't offer it. Checked against Anthropic's docs in December 2026. (A) Bypass permissions is not offered in cloud sessions at all; (B) a rule in a prompt is not a permission, and Bypass removes every prompt; (C) one session is long enough to run a harmful command unasked. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**9. B, C.** Put a budget on every session and bound the month with a workspace limit; expect the last call to cross the session budget. (A) shows the cost after it is spent, without capping it; (D) an instruction is not a limit; the model can't see or stop its own spend. *Domain 5, Cost Diagnosis and Optimization. Read:* [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/)
 
-**10. C.** In a managed runtime, a custom tool runs in your own application, so a governed action passes your checks before it happens. (A) puts the key in the sandbox and skips the service that checks approvals; (B) hands the effect to a tool the team doesn't control or audit; (D) a skill is guidance; nothing enforces the check. *Domain 8, Capability Mechanism Selection. Read:* [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/)
+**10. D.** Every host allow list starts empty; a sandbox that can reach anywhere can send data anywhere. (A) any unlisted host can still receive the contracts; (B) an instruction can be overridden by text inside a contract; (C) logging shows a leak after it happens instead of preventing it. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.7 Where can the worker send data?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-sandbox-and-its-network/)
 
-**11. B.** Hosting moves the machinery (the loop, the sandbox, the sessions), not the product's decisions. (A) a sandbox limits where code runs, not whether an action is right or approved; (C) tools, permissions and the record of work stay the team's to choose; (D) the platform enforces the policy you set, but choosing it and checking the results stay yours. *Domain 1, Architecture and Runtime Selection. Read:* [23.1 What moves when the worker leaves my laptop?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-worker-leaves-the-laptop/)
+**11. D.** Bypass permissions skips the prompts, like `--dangerously-skip-permissions`, and is meant only for sandboxed containers or VMs; cloud sessions don't offer it. Checked against Anthropic's docs in December 2026. (A) Bypass permissions is not offered in cloud sessions at all; (B) a rule in a prompt is not a permission, and Bypass removes every prompt; (C) one session is long enough to run a harmful command unasked. *Domain 3, Claude Code Operation. Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
-**12. D.** A plan shows what an apply would change before it happens, and the lock file records which version of each resource is live. (A) one person in the console still makes unreviewed changes that no file records; (B) applying more often doesn't show what a change does; (C) copying by hand adds typos and leaves no record. *Domain 2, Configuration and SDLC Integration. Read:* [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/)
+**12. B.** Hosting moves the machinery (the loop, the sandbox, the sessions), not the product's decisions. (A) a sandbox limits where code runs, not whether an action is right or approved; (C) tools, permissions and the record of work stay the team's to choose; (D) the platform enforces the policy you set, but choosing it and checking the results stay yours. *Domain 1, Architecture and Runtime Selection. Read:* [23.1 What moves when the worker leaves my laptop?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-worker-leaves-the-laptop/)
 
-**13. C.** The agent and the environment are made once and reused; a session is one run, and its events are what happened in it. (A) a month-long session mixes many runs and grows without end; (B) the agent is a definition too, and shouldn't be remade for each invoice; (D) one session for all companies breaks the rule of one person and one company per session. *Domain 1, Architecture and Runtime Selection. Read:* [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/)
+**13. D.** A plan shows what an apply would change before it happens, and the lock file records which version of each resource is live. (A) one person in the console still makes unreviewed changes that no file records; (B) applying more often doesn't show what a change does; (C) copying by hand adds typos and leaves no record. *Domain 2, Configuration and SDLC Integration. Read:* [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/)
 
 </details>
 

@@ -128,70 +128,105 @@ Coding agents will write most of the changes to this worker from here on, and a 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 12` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-12.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A purchasing worker's action service checks an `approvals` table before releasing a payment. The worker's own service account can insert rows into that table. What is the weakness, and the fix? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve questions, written like the exam's: each says how many answers to choose. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 12` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** Approvals last too long; make each one valid for an hour, so a stale approval can't release a payment.
-- **B.** The worker could approve itself; make approval a row only a signed-in person can write.
-- **C.** The rows lack timestamps; add a time column so that every approval can be audited afterwards.
-- **D.** None, since the service account is used only by the worker and nobody else can reach its credentials.
+#### Case 1: Two halves of a fee
 
-**2.** An action service calls a bank's API to send a supplier payment. The call times out, and nobody knows whether the payment went. The service's retry logic sends the request again. What should it do instead? *Choose one.*
+> Arinis College, in Oradea, Romania, pays back course fees when a student leaves early. An AI worker reads the student's letter and proposes the refund. An action layer checks the proposal and pays through the bank.
+>
+> The college's fee system knows each student's course and the day they left. From these it works out the sum, by a fixed table. The letters are friendly, but the sums in them are often wrong.
+>
+> A refund is paid in two equal halves. The first half leaves at once. The second leaves 30 days later, in a new run of the worker.
+>
+> **Constraints**
+>
+> 1. The finance director approves the whole sum of a request. An approval ends after 40 days. A request that is still open then needs a new one.
+> 2. The bank takes a reference with every payment. When a reference comes a second time, the bank pays nothing and repeats its first answer.
+> 3. The bank has no search. Its list of payments is ready the next morning.
+> 4. The student must hear on the same day whether the first half has left.
 
-- **A.** Mark the payment as sent, since most timeouts happen after the bank has already accepted a request.
-- **B.** Mark the payment as failed, and let the next day's run send it again with the other unpaid invoices.
-- **C.** Retry at once with backoff, since a timeout is a service-side fault and retrying is the documented response to one of those.
-- **D.** Ask the bank whether the payment happened before any retry, and if that can't be confirmed, ask a person.
+**1.** The action layer sends a first half to the bank, and the call times out. What should it do next? *Choose one.*
 
-**3.** An action layer sends a payment, then writes the result to the case record in a separate call. Once, the payment went through but the case-record write failed, and the two records disagreed for a week. What design prevents this? *Choose one.*
+- **A.** Wait for the bank's list, then decide
+- **B.** Note it as sent, and tell the student
+- **C.** Send it again, with the same reference
+- **D.** Ask the director whether to pay again
 
-- **A.** Write each step to a durable ledger before the next, and check every open entry before a new action.
-- **B.** Write the case record first and the payment second, so the record is always ahead of the bank.
-- **C.** Run both calls inside one database transaction, so that they both succeed or both fail together.
-- **D.** Retry the case-record write until it succeeds, and alert someone after ten failed attempts.
+**2.** What should the model fill in when it calls the tool `propose_refund`? *Choose one.*
 
-**4.** A team writes an Agent SDK `PreToolUse` hook that must block any payment over $10,000. The hook matches tools named `pay`, but the tool's full name is `mcp__actions__mark_ready_to_pay`, and large payments still run. What does the rule miss? *Choose one.*
+- **A.** The number of the refund request, and the leaving date
+- **B.** The number of the refund request, and nothing more
+- **C.** The number of the refund request, and the sum to pay
+- **D.** The number of the refund request, and the bank account
+
+**3.** Which key should mark one payment, so that it is made only once? *Choose one.*
+
+- **A.** The run's id and the number of the half
+- **B.** The approval's id, with nothing added to it
+- **C.** The approval's id and the number of the half
+- **D.** The request's number and the number of the half
+
+#### Case 2: Spare parts by morning
+
+> Fahsai Home Repair, in Lampang, Thailand, repairs fans and rice cookers under warranty. An AI worker reads about 80 claims a day and proposes what to send. An action layer carries it out.
+>
+> Spare parts come from an outside warehouse. It answers every order at once with "accepted". At night its staff collect the parts from the shelves, and at 5 a.m. they publish a list of what they found. About one order in twenty is not on the list, because the shelf was empty.
+>
+> When a part no longer exists, the customer gets store credit. A loyalty firm keeps the credits, and the action layer adds one through that firm's API. Customers use a credit days or weeks later.
+>
+> A part costs between 60 and 250 baht, and unused parts come back. In spring, a fault sent 40 parts for one claim in a single night.
+>
+> **Constraints**
+>
+> 1. By 10 a.m. the next day, the customer must hear whether a part is on its way. It then travels for up to five days.
+> 2. No repair needs more than three parts.
+> 3. The only manager travels, and opens the portal twice a week.
+
+**4.** How should the action layer give a store credit? *Choose one.*
+
+- **A.** Write the credit first, and the ledger row after it
+- **B.** Write the credit and the ledger row together in one transaction
+- **C.** Write the ledger row first, and the credit after it
+- **D.** Write an outbox row, and let a dispatcher add the credit
+
+**5.** When should the case record say that a part has been sent? *Choose one.*
+
+- **A.** When the dispatcher has sent the order
+- **B.** When the morning list names the part
+- **C.** When the warehouse accepts the order
+- **D.** When the repair shop has got the part
+
+**6.** What should the company's policy table say about spare parts? *Choose one.*
+
+- **A.** No approval, and at most three parts for each claim
+- **B.** No approval, and at most 250 baht for each single part
+- **C.** The manager's approval for every part that is sent
+- **D.** No approval, and a list of all parts sent to the manager
+
+#### Single questions
+
+**7.** A team writes an Agent SDK `PreToolUse` hook that must block any payment over $10,000. The hook matches tools named `pay`, but the tool's full name is `mcp__actions__mark_ready_to_pay`, and large payments still run. What should the team change? *Choose one.*
 
 - **A.** Rename the tool to `pay`, so that the existing hook matches it without being changed at all.
 - **B.** Move the check into the system prompt, where it applies to every tool whatever its name is.
 - **C.** Name the tool in full in the hook's matcher, and deny the call there when the amount is over $10,000.
 - **D.** Add a second hook that matches every tool, and let it decide from the arguments when a call looks like a payment.
 
-**5.** A team's only guard against unapproved payments is a hook in its Agent SDK worker. A new portal button lets staff ask for payments through another route, and an unapproved payment goes out. Where should the check live? *Choose one.*
-
-- **A.** In the worker's instructions, so the model refuses any payment request that it hasn't been told about by an approver.
-- **B.** In the action service, which every route passes, with route guards as earlier layers.
-- **C.** In the hook only, with a rule that staff must never use the portal button for payments.
-- **D.** In a second hook, added to the portal's code, that copies the first hook's logic exactly.
-
-**6.** A worker must be able to propose that an invoice be marked ready to pay, but over $2,500 a manager must approve. How should the tool behave above that amount? *Choose one.*
-
-- **A.** Return an error telling the worker to stop working on the invoice until a manager contacts it directly.
-- **B.** Ask the worker to confirm twice that it is sure, then carry out the action as requested.
-- **C.** Record the proposal and a pending approval, return its id to the worker, and act only after approval.
-- **D.** Carry out the action at once, and send the manager a message so they can reverse it if they disagree.
-
-**7.** A worker's memory has a note: "Sunrise Packaging is paid on Net 45." The company's current vendor-terms policy says Net 15. Which source should the worker follow, and what happens to the note? *Choose one.*
+**8.** A worker's memory has a note: "Sunrise Packaging is paid on Net 45." The company's current vendor-terms policy says Net 15. Which source should the worker follow, and what happens to the note? *Choose one.*
 
 - **A.** The worker should ask the supplier which terms apply, and follow the supplier's answer.
 - **B.** Whichever is newer wins, so the worker should compare the two documents' dates each run.
 - **C.** The note wins, since it records what the worker learned from real runs with this supplier.
 - **D.** The policy wins; the note is wrong even if it seldom matters, and it is corrected or removed.
 
-**8.** An AP worker's action layer uses one administrator key for the accounting system. Which TWO changes follow least privilege? *Choose two.*
+**9.** An AP worker's action layer uses one administrator key for the accounting system. Which TWO changes follow least privilege? *Choose two.*
 
 - **A.** Only the dispatcher holds the accounting credential; no tool the model calls ever sees it.
 - **B.** Give the model a read-write key, so that it can correct small accounting errors itself.
 - **C.** The dispatcher's credential can mark invoices ready and record payments, and nothing else.
 - **D.** Share one admin key between the action layer and the reporting tools, so it is rotated once.
-
-**9.** An action service inserts a ledger row, then calls the accounting API in the same function. A crash between the two left rows saying "sent" for actions never sent. What is the better design? *Choose one.*
-
-- **A.** Write the action to an outbox with the ledger row, then let a dispatcher send it with its idempotency key.
-- **B.** Wrap the function in a retry loop, so a crash simply runs the whole function again from the start.
-- **C.** Write the ledger row only at the end of the day, once all the day's actions have been confirmed.
-- **D.** Call the accounting API first, then write the ledger row, so that the row only ever exists once the call has worked.
 
 **10.** To keep the case record tidy, a developer's code updates each case's row in place as the work moves on. An auditor asks how a case reached its current state, and nobody can say. What should the case record be? *Choose one.*
 
@@ -219,23 +254,23 @@ Coding agents will write most of the changes to this worker from here on, and a 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. B.** Make each approval a row that no token the worker holds can write; a person approves as themselves. (A) the worker can still write a fresh approval for itself whenever it needs one; (C) an audit trail of self-approvals is still self-approval; (D) the worker is exactly who must not be able to approve its own payments. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
+**1. C.** The bank recognises the reference, so a second call can't pay twice, and its answer says what happened (constraint 2). The student hears the same day (constraint 4). (A) is the right habit when a repeat could pay twice. Here it only makes the student wait until tomorrow. (B) tells the student something that nobody has confirmed. (D) is right when nobody can find out what happened. Here the bank itself can say it at once. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker: "What if an action happens twice?"](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/#what-if-an-action-happens-twice)
 
-**2. D.** An action with an unclear outcome is reconciled with the outside system first; one that can't be confirmed goes to a person. (A) assumes success the record can't support, and may leave a supplier unpaid; (B) assumes a failure that may not have happened, and may pay twice tomorrow; (C) a blind retry of an action with an unknown outcome may pay twice. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+**2. B.** The fee system already works out the sum from facts that it holds. Every extra field is one more value that the model can copy wrongly from a letter. (A) asks the model for a date that the fee system already knows. (C) is right when the model has to judge the sum. Here a table gives it, and the sums in the letters are often wrong. (D) lets a letter decide where the money goes. *Domain 8, Tool Design and Response Shaping. Read:* [28.4 Least privilege for tools, data and network: "Who may propose a payment?"](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/#who-may-propose-a-payment)
 
-**3. A.** An outside action and a record update can't share one transaction, so each step is written to a durable ledger first. (B) the record then claims payments that may never happen; (C) a bank call can't join your database's transaction; (D) still leaves no durable trace if the process dies between the two. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [Chapter 31 reference: self-improving AI workers, in detail](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-does-one-action-stay-safe)
+**3. D.** The request keeps its number when it needs a new approval (constraint 1), so the same half always has the same key. The number of the half tells the two payments apart. (A) changes with each run. A second run for the same half would then pay it again. (B) is the usual key when one approval pays once. Here the second half would look like a repeat, and it would never be paid. (C) is a safe key when a request can have only one approval. Here a second approval would give the same half a second key, and the half could be paid twice. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network: "How does one approval pay only once?"](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/#how-does-one-approval-pay-only-once)
 
-**4. C.** Put a required action and a deny in one `PreToolUse` callback, in that order, naming the tool in full. (A) fixes this name while leaving the rule fragile for the next tool; (B) an instruction is advice, and the model can be argued out of it; (D) guessing which calls are payments is the gap that let these through. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
+**4. D.** The credit is made in another firm's system, so it can't be saved together with a row of the action layer. The outbox row survives a crash, and the dispatcher can try again until the credit is confirmed. (A) leaves a credit that no record explains, if a crash comes between the two. (B) is the best way when both rows are in the action layer's own database. Here an outside API can't join the transaction. (C) leaves a record of a credit that the customer never got, if a crash comes between the two and nothing sends it later. *Domain 2, Integration Resilience. Read:* [Chapter 31 reference: self-improving AI workers, in detail](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-does-one-action-stay-safe)
 
-**5. B.** A hook decides on its own route; the check that must hold everywhere goes where every route passes. (A) the portal route doesn't pass through the model at all; (C) relies on people avoiding a route instead of guarding it; (D) every new route needs another copy, and one will be missed. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/)
+**5. B.** The warehouse accepts orders that it can't fill, so only the list confirms the result. It comes at 5 a.m., in time for the message to the customer (constraint 1). (A) proves that the order left the outbox, and says nothing about the part. (C) is enough when the answer comes after the part is taken from the shelf. Here one order in twenty is accepted and never filled. (D) is the strongest proof, but it can come five days later, and the customer must hear by 10 a.m. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [Chapter 31 reference: self-improving AI workers, in detail](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-does-one-action-stay-safe)
 
-**6. C.** A governed action goes through prepare and authorize before it executes; the tool records the proposal and waits for the approval row. (A) drops the proposal, so the manager has nothing to approve; (B) the worker confirming itself is not a manager's approval; (D) moves money before the approval the policy requires. *Domain 8, Tool Design and Response Shaping. Read:* [Chapter 31 reference: self-improving AI workers, in detail](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-does-one-action-stay-safe)
+**6. A.** A part is cheap and comes back, so one part needs no person. What went wrong was the number, and code can stop that at three (constraint 2). (B) allows every part that exists, so it would not have stopped the 40 parts in spring. (C) is right for an action that is costly or can't be undone. Here 80 claims a day would wait for a manager who looks twice a week (constraint 3). (D) would show the manager 40 parts for one claim days after they left. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.3 Layers of defense that keep the agent working: "Who answers an 'ask'?"](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/#who-answers-an-ask)
 
-**7. D.** Memory never overrides policy: active policy and permissions sit at the top of the order of authority. (A) the company's policy, not a supplier, sets its payment terms; (B) the order of authority doesn't depend on dates; (C) memory never overrides active policy. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
+**7. C.** A matcher of plain letters is compared as an exact name, so `pay` matches no tool here. The tool's full name does, and a `PreToolUse` hook can then deny the call before it runs. (A) the full name would then be `mcp__actions__pay`, and `pay` doesn't match that either; (B) an instruction is advice, and the model can be argued out of it; (D) this hook runs on every tool and guesses from the arguments, so it can block harmless calls, and miss a payment whose amount has another field name. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/)
 
-**8. A, C.** Give each part the fewest scopes it needs, and keep keys where no tool returns them. (B) hands the model the power the action layer exists to govern; (D) one key with every scope, in two places, widens what a leak can do. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
+**8. D.** Memory never overrides policy: active policy and permissions sit at the top of the order of authority. (A) the company's policy, not a supplier, sets its payment terms; (B) the order of authority doesn't depend on dates; (C) memory never overrides active policy. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
 
-**9. A.** Record the intent durably first, then deliver it once: an outbox and a dispatcher with an idempotency key. (B) may send the action twice, or log it twice, with no record of which; (C) leaves a whole day of actions unrecorded if anything fails; (D) a crash then leaves a sent action with no record at all. *Domain 2, Integration Resilience. Read:* [Chapter 31 reference: self-improving AI workers, in detail](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-does-one-action-stay-safe)
+**9. A, C.** Give each part the fewest scopes it needs, and keep keys where no tool returns them. (B) hands the model the power the action layer exists to govern; (D) one key with every scope, in two places, widens what a leak can do. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
 
 **10. D.** The case record is append-only: where each piece of work stands, and how it got there. (A) transcripts say what the model said, not what changed and who changed it; (B) misses every step between snapshots; (C) the worker can rewrite its own history in that field. *PCDV-F only (Chapter 31, not on CCDV-F). Read:* [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
 

@@ -115,77 +115,105 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Twelve scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 7` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-07.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A courier company's worker starts a run for every "invoice received" webhook from its accounting system. The system retries a webhook when it doesn't get a reply in five seconds, and some invoices were processed twice. What is the best fix? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Twelve questions, written like the exam's: each says how many answers to choose. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 7` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** Turn off the accounting system's retries, so each webhook arrives exactly once and is never repeated.
-- **B.** Raise the reply timeout on the accounting system's side to thirty seconds, so it stops retrying slow replies.
-- **C.** Reply at once, skip repeats by event id, fetch the invoice's current state, and make each write safe to repeat.
-- **D.** Queue each webhook, process the queue once an hour, and have a person compare that hour's invoices for duplicates.
+#### Case 1: Green coffee from Moshi
 
-**2.** A clinic's worker accepts any POST to its webhook address as a new lab result and starts a run. A security review sends a fake result from a laptop, and the worker files it. What should the endpoint do first? *Choose one.*
+> Mlimani Beans exports green coffee from Moshi, Tanzania. When a lot of coffee is weighed, the warehouse system sends a signed webhook to the company's portal. The message holds a message ID, the time of sending, the lot number, the time of weighing and the weight. If the system gets no reply, it sends the message again, with a new ID and a new time of sending. Its own database keeps only the last weight of each lot.
+>
+> A lot is often weighed two or three times, because the beans lose water. The portal keeps a log of all weighings, and it starts one run of the AI worker for each new weighing. The run writes the export papers of the lot, and the portal's code checks them. If a paper fails the check, the portal can send the failure back to the session, at most twice.
+>
+> **Constraints**
+>
+> 1. The insurance company may ask for every weighing of a lot, with its time.
+> 2. The quality certificate of a lot comes by e-mail to Rehema, the export clerk. The worker has no access to e-mail.
 
-- **A.** Keep the address secret, and change it each month so that only the lab system knows where to send.
-- **B.** Check each webhook's signature and timestamp against the sender's secret, and reject anything that fails.
-- **C.** Accept only requests whose body looks like a real lab result, with every field the system usually sends.
-- **D.** Ask the worker to judge whether each result looks genuine before it files the result in the record.
+**1.** A webhook arrives, and its signature is good. It says that lot 214 weighs 5,980 kg. Which weight should the portal write in its log? *Choose one.*
 
-**3.** A marketing agency's report worker has an outer loop: it writes a report, asks the model "is this report good?", and repeats until the model says yes. Some runs loop thirty times; others stop after one poor draft. What is missing? *Choose one.*
+- **A.** The webhook's, if it differs from the last
+- **B.** The lower one, as beans lose water
+- **C.** The weight that stands in the webhook itself
+- **D.** The weight that the system returns now
 
-- **A.** A "done" that code can check, a check by code, feedback that names what failed, a round limit and a budget.
-- **B.** A higher temperature on the writing step, so that each new draft differs more from the one before.
-- **C.** A rubric in the review prompt listing what a good report contains, so the model's yes or no is better informed.
-- **D.** A stronger model for the review step, so the answer to "is this good?" is more reliable and consistent from round to round.
+**2.** How should the portal recognize a webhook that it has already handled? *Choose one.*
 
-**4.** A sales assistant's nightly run uses each salesperson's own sign-in. One salesperson left the company; every night since, the refresh of her token is refused, and the run retries it until it times out. What should happen? *Choose one.*
+- **A.** By the lot number, for the rest of that day
+- **B.** By the message ID that the sender gave it
+- **C.** By a hash of everything that the message holds
+- **D.** By the lot number together with the time of weighing
+
+**3.** The check refuses the papers of lot 231, because the number of the quality certificate is missing. What should the portal do? *Choose one.*
+
+- **A.** Send the failure back to the session, and name the lot
+- **B.** Start a new session for the lot, with the same task
+- **C.** Mark the run for Rehema, and name the missing number
+- **D.** Raise the budget, so that the run can search for longer
+
+#### Case 2: Papers before six
+
+> Aktaia Cargo in Piraeus, Greece, prepares customs papers for containers. A schedule starts its AI worker once a day. The worker reads the port's list of containers, writes the missing papers and sends them in. A run takes about 15 minutes.
+>
+> The port's list shows every container that has no papers yet, however long it has been there. The port's computers use UTC all year. Clocks in Greece are two hours ahead of UTC in winter, and three hours ahead in summer.
+>
+> The worker signs in with the token of Eleni, who leads the customs team. On some mornings the port's sign-in server starts again at about five, and its refresh service then gives errors for some minutes, until 05:20 UTC at the latest.
+>
+> **Constraints**
+>
+> 1. Each day's list is complete at 05:00 UTC. The port takes papers only between then and 06:00 UTC.
+> 2. A container that still has no papers at 06:00 UTC costs 90 euros for that day.
+
+**4.** The platform may start a run a few minutes late. Which start should the schedule have? *Choose one.*
+
+- **A.** 08:10 every day, in the time zone Europe/Athens
+- **B.** 07:10 every day, in the time zone Europe/Athens
+- **C.** 04:40 every day, in the time zone UTC
+- **D.** 05:10 every day, in the time zone UTC
+
+**5.** By mistake, the schedule was paused for two days. Somebody notices at 10:00 UTC and turns it on again. What should happen to the work of the two missed runs? *Choose one.*
+
+- **A.** Let the platform make up the two runs that it missed
+- **B.** Leave it to the next run, tomorrow morning
+- **C.** Start two runs by hand tomorrow, one for each day
+- **D.** Start one run by hand now, for both of the days
+
+**6.** At 05:12 UTC, the refresh of Eleni's token fails, and the run has no access to the port. What should the worker's code do? *Choose one.*
+
+- **A.** Wait ten minutes, and then try the refresh again
+- **B.** Continue this run with the token of one of Eleni's colleagues
+- **C.** Pause the schedule, and ask Eleni to sign in again
+- **D.** Skip today, since the next list has the same containers
+
+#### Single questions
+
+**7.** A marketing agency's worker writes a monthly report. Code compares each total in the report with the sales table, and it has never been wrong. When a total differs, the loop sends "The report is not correct, try again" to the same session, at most three times. Then a person gets the report. Most reports that reach a person still have the same wrong total as in the first round. What should the team change first? *Choose one.*
+
+- **A.** Send back which total is wrong, with the number that the code expects.
+- **B.** Raise the effort on the writing step, so that each round is more careful.
+- **C.** Let the loop go on for six rounds before a person gets the report.
+- **D.** Let a stronger model check the report, in place of the comparison by code.
+
+**8.** A sales assistant's nightly run uses each salesperson's own sign-in. One salesperson left the company; every night since, the refresh of her token is refused, and the run retries it until it times out. What should happen? *Choose one.*
 
 - **A.** Store her password in the vault, so the run can sign in again by itself whenever a refresh fails.
 - **B.** Keep retrying each night, since a refused refresh is usually a short outage at the sign-in server that clears by the next run.
 - **C.** Switch her runs to an administrator's token, so that her nightly reports keep arriving on time.
 - **D.** When a refresh is refused for good, stop her schedules and ask a current member to sign in.
 
-**5.** A worker's morning run is set for "07:00". The team in Karachi gets its report at noon, and after a daylight-saving change, a team in London gets theirs an hour late. What is the fix? *Choose one.*
-
-- **A.** Move all runs to midnight, so differences in time zone matter less to the people reading reports.
-- **B.** Ask each team to convert the schedule's hour to their own local time when they plan their day.
-- **C.** Run the job every hour, and let the worker decide whether it is morning for each team.
-- **D.** Give every schedule an explicit time zone, and a budget, in the schedule's own definition.
-
-**6.** A retailer's worker updates stock only from "stock changed" webhooks. Twice this month a webhook never arrived, and the worker's view was wrong for days. What should be added? *Choose one.*
-
-- **A.** An instruction to the worker to estimate stock levels when no webhook has arrived for a day.
-- **B.** A reconcile on a timer that fetches the current state and corrects anything the webhooks missed.
-- **C.** A second webhook address, so that each event is sent twice and one copy is likely to arrive.
-- **D.** A longer retention period for webhook logs, so the team can find missing events afterwards.
-
-**7.** A grant-writing worker's outer loop runs a code check on each draft and, when it fails, sends back only "Check failed, try again." The model often repeats the same mistake for all five rounds. What should change? *Choose one.*
-
-- **A.** Lower the temperature, so each attempt is more consistent with the attempt that came before it.
-- **B.** Raise the round limit to twenty, so the model has more attempts to find the fix by trial and error before the run gives up.
-- **C.** Name the check that failed, where in the draft it failed, and what it expects.
-- **D.** Remove the code check, and ask the model to review its own draft against the rules instead.
-
-**8.** A team launched a hosted worker without writing down its retention, network or budget settings. Months later they find sessions kept far longer than their client contract allows. What practice would have prevented this? *Choose one.*
+**9.** A team launched a hosted worker without writing down its retention, network or budget settings. Months later they find sessions kept far longer than their client contract allows. What practice would have prevented this? *Choose one.*
 
 - **A.** Writing the design down, one row per discipline, each held in a file or a check, so no default decides.
 - **B.** Asking the client to confirm which settings matter to them before every change to the worker's design goes to production.
 - **C.** Keeping the hosted worker small, since a small worker has fewer settings that need decisions.
 - **D.** Reading the platform's release notes every week, so any change to a default is noticed when it ships.
 
-**9.** A nightly job marks matched invoices ready to pay. After a crash, the job was restarted, and some invoices were marked twice. Which TWO changes make a rerun safe? *Choose two.*
+**10.** A nightly job marks matched invoices ready to pay. After a crash, the job was restarted, and some invoices were marked twice. Which TWO changes make a rerun safe? *Choose two.*
 
 - **A.** Give each run a longer timeout, so the job is less likely to crash part-way through the list.
 - **B.** Agree as a team never to restart the job by hand after a crash, and wait for the next night's run instead.
 - **C.** Before retrying an action, ask the system whether it already happened, and act only if it hasn't.
 - **D.** Give each action a stable id and pass it as the provider's idempotency key, so a repeat is carried out once.
-
-**10.** A worker's connector issues access tokens valid for 90 days, and refresh tokens that never change. What is the better token policy? *Choose one.*
-
-- **A.** Short-lived access tokens, and refresh tokens that rotate on every use.
-- **B.** No refresh tokens at all, so each person signs in again every morning.
-- **C.** Keep 90-day access tokens, and revoke them all when anyone leaves.
-- **D.** One shared token per company, which an administrator renews each quarter.
 
 **11.** A webhook handler puts each event on a queue. The consumer reads the company id from the event's body, which the sender's system wrote, and then starts a session. What should change? *Choose one.*
 
@@ -194,41 +222,41 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 - **C.** Ask the worker, at the start of each session, to confirm which company the event belongs to.
 - **D.** Encrypt the event body on the queue, so nobody can change the company id once it was received.
 
-**12.** A webhook from a supplier portal says "invoice INV-7710 updated, amount $9,800". The worker records the new amount from the webhook body. A week later, the portal shows $8,900. What rule was missing? *Choose one.*
+**12.** A dental supplier's portal posts a report when the platform's webhook says that a session has finished. On Tuesday, the portal was down for two hours. It has worked well since then, but three of Tuesday's reports never appeared, although their sessions finished. The portal checks each signature and skips repeated events. What should the team add? *Choose one.*
 
-- **A.** Store every webhook body exactly as it arrived, so the team can compare the amounts later on.
-- **B.** Ask the supplier to confirm each changed amount by email before the worker records the update.
-- **C.** Treat the webhook as a notice only, and fetch the current record from the source before acting.
-- **D.** Accept an amount from a webhook only when it differs from the stored amount by under ten percent.
+- **A.** A longer memory for event ids, so that messages which arrive late are still recognized.
+- **B.** A new session for each report that is an hour late, with the same task and budget.
+- **C.** A job that lists the recent sessions every hour, and handles those it never heard about.
+- **D.** A queue behind the webhook address, so that the portal can take many messages at once.
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. C.** Delivery is at least once: check each webhook, skip repeats, fetch the current state, and make results safe to receive twice. (A) a lost webhook is then never delivered, and duplicates can still arrive; (B) makes duplicates rarer, but any retry still processes the invoice twice; (D) delays the work and still relies on a person to catch duplicates. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+**1. C.** The log needs each weighing (constraint 1), and the warehouse system keeps only the last one. The signed message is the only record of this weighing. (A) drops a real weighing that gave the same result as before, and the insurance company may ask for it. (B) may record a different weighing from the one in the message. (D) is the usual rule, and it is right when only the present state matters. If the lot has been weighed again, this weighing would be lost. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
-**2. B.** Check every webhook before acting on it; a payload proves nothing until its signature does. (A) a leaked address still accepts anything sent to it; (C) anyone can copy the shape of a real message; (D) leaves the trust decision to a model reading attacker-written text. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+**2. D.** A repeated message has a new ID and a new time of sending. Only the lot and the time of weighing stay the same, and together they name one weighing. (A) also drops a second, real weighing on the same day. (B) is right for a sender that repeats a message with the same ID. This one gives each copy a new ID. (C) changes with every copy, because the ID and the time of sending are part of the message. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
-**3. A.** Design the loop, not only the prompt: a trigger, a checkable "done", a check by code, specific feedback, a round limit and a budget. (B) more variety doesn't tell the loop what to fix or when to stop; (C) a rubric helps the judge, but there is still no check by code, no feedback to the writer, no round limit and no budget; (D) a stronger judge of a vague question still has no checkable definition of done. *Domain 1, Agent Pattern Diagnosis. Read:* [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/)
+**3. C.** The number is in an e-mail that only Rehema can read (constraint 2). No further round can find it, so the loop should stop and hand over the exact gap. (A) is right when the session has the fact and has left it out. Here each round costs money and invites the model to invent a number. (B) helps when the old session has lost a rule. A new one has no way to the e-mail either. (D) gives more time to look in places where the number isn't. *Domain 1, Agent Pattern Diagnosis. Read:* [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/)
 
-**4. D.** Keep access tokens short and refresh tokens rotating; when a refresh is refused for good, stop the schedules and ask for a new sign-in. (A) a worker never holds passwords, and her access has ended on purpose; (B) a refusal for good won't clear, so each night wastes a run and hides the problem; (C) lets one person's access stand in for another's after she has gone. *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
+**4. D.** The port works in UTC all year (constraint 1), so only a start in UTC stays inside its hour in summer and in winter. (A) is good in summer, but in winter it means 06:10 UTC, after the port has closed. (B) is right when people in Athens set the hour. In summer it means 04:10 UTC, before the list is complete. (C) leaves more time for a long run, but it reads a list that isn't complete yet. *Domain 2, Configuration and SDLC Integration. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
-**5. D.** Give every schedule a time zone and a budget. (A) every team still gets its report at the wrong local hour; (B) moves a configuration fault onto the people the report serves; (C) spends 24 runs a day and leaves timing to the model. *Domain 2, Configuration and SDLC Integration. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+**5. B.** The port takes no papers now, so a run at this hour can't help. Tomorrow's list still shows every container without papers, so one run covers them all. (A) waits for something that won't come. A paused schedule doesn't catch up. (C) is needed when each list holds one day only. Here both runs would read the same list and write the same papers twice. (D) is right when the port accepts papers at any time, since each day costs money. At 10:00 UTC it is closed. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
-**6. B.** Webhooks can be lost: reconcile on a timer against the current state. (A) replaces a missing fact with a guess; (C) doubles the duplicates and still can't recover an event that was never sent; (D) shows the gap later instead of closing it. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+**6. A.** The sign-in server sometimes starts again at this hour, so the failure should pass by 05:20. A run that starts at about 05:22 still ends before 06:00 UTC. (B) lets one person's access stand in for another's, and the port's records would name the wrong person. (C) is right when a refresh is refused for good, for example because the person has left. Here it would stop good work and ask Eleni for nothing. (D) loses no container, but each one costs 90 euros for the day (constraint 2). *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
 
-**7. C.** Feedback must be specific: the loop tells the model what failed, where, and what was expected. (A) makes the repeated mistake more consistent, not less likely; (B) more blind attempts cost more and still don't say what to fix; (D) drops the one reliable check in the loop. *Domain 1, Agent Pattern Diagnosis. Read:* [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/)
+**7. A.** The check already knows what is wrong, but the worker never hears it. A specific failure lets the session correct that one total. (B) pays for more thought about a message that doesn't say what to look for; (C) helps when each round gets closer, and here the rounds repeat the same mistake; (D) replaces the one part that works, and a model can miss a wrong sum. *Domain 1, Agent Pattern Diagnosis. Read:* [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/)
 
-**8. A.** A hosted platform runs what your design says, and its defaults decide whatever your design leaves out. (B) hands the team's design decisions to the client; (C) every worker has retention, network and budget, however small it is; (D) notices changes, but the original gaps were never decided at all. *Domain 1, Architecture and Runtime Selection. Read:* [23.18 What is still mine to design?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/designing-a-hosted-worker/)
+**8. D.** Keep access tokens short and refresh tokens rotating; when a refresh is refused for good, stop the schedules and ask for a new sign-in. (A) a worker never holds passwords, and her access has ended on purpose; (B) a refusal for good won't clear, so each night wastes a run and hides the problem; (C) lets one person's access stand in for another's after she has gone. *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
 
-**9. C, D.** Make every result safe to receive twice: a stable id with an idempotency key, or a check of the provider's state before a retry. (A) fewer crashes still leave the next one unsafe to rerun; (B) relies on people never making a mistake, and leaves the night's work undone. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+**9. A.** A hosted platform runs what your design says, and its defaults decide whatever your design leaves out. (B) hands the team's design decisions to the client; (C) every worker has retention, network and budget, however small it is; (D) notices changes, but the original gaps were never decided at all. *Domain 1, Architecture and Runtime Selection. Read:* [23.18 What is still mine to design?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/designing-a-hosted-worker/)
 
-**10. A.** Keep access tokens short and refresh tokens rotating. (B) safe, but it breaks the nightly runs the worker exists for; (C) a stolen token still works for up to 90 days, and refresh tokens are never replaced; (D) can't say who called, and one leak exposes the company. *Domain 7, API Key and Credential Handling. Read:* [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/)
+**10. C, D.** Make every result safe to receive twice: a stable id with an idempotency key, or a check of the provider's state before a retry. (A) fewer crashes still leave the next one unsafe to rerun; (B) relies on people never making a mistake, and leaves the night's work undone. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 
 **11. B.** The company comes from what your code verified (the signed sender), travels in the tenant envelope with the user and request id, and is re-checked before any data is touched. (A) a known id can still be the wrong company's; (C) the model can be told any company by the text it reads; (D) encryption protects the body on the queue, but doesn't make the sender's claim true. *Domain 7, Deterministic Guardrails and Least Privilege. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
-**12. C.** Fetch, don't trust: a webhook says that something changed, and the source's own record says what is true now. (A) keeping the body helps afterwards, but the wrong amount was still recorded; (B) adds days and a manual step, and an email can be forged too; (D) a threshold still records wrong amounts, just smaller ones. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+**12. C.** After a few failed attempts, the platform drops a message for good. Only a look at the sessions themselves shows which ones the portal has missed. (A) helps against repeats, and these messages never arrived at all; (B) pays a second time for work that is already done; (D) helps when messages come too fast, but a portal that is down can't put anything on its queue. *Domain 2, Integration Resilience. Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
 
 </details>
 

@@ -120,102 +120,118 @@ Write INCIDENT.md: how an incident is declared, who does what, what customers ar
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/step-22.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A payroll firm's worker has an alert that fires whenever CPU on its database goes above 80%. It fires most nights and nobody acts on it, yet last week clients waited six hours for answers without any alert. What should the team alert on instead? *Choose one.*
+> 📝 **Practice in the CCDV-F 1.1 style.** Ten questions, written like the exam's: each says how many answers to choose. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Answer on your own, without AI, in about two minutes each, then check all ten against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
-- **A.** CPU at 95% instead of 80%, so the alert fires less often and people take it more seriously.
-- **B.** Every error the worker logs, so the team sees each problem the moment it first happens.
-- **C.** What clients feel, such as cases waiting past their promised time or an inbox that keeps growing.
-- **D.** The model provider's status page, since most slowdowns in a worker like this come from the model being overloaded.
+#### Case 1: Trucks for tomorrow
 
-**2.** A service promises "95% of claims triaged within four business hours". This month it is at 93% with a week to go. Under an error-budget policy, what should the team do? *Choose one.*
+> Narae Dock, in Incheon, runs an AI worker that books unloading slots for trucks. Its customers are 14 warehouse companies. Suppliers write to the worker, and it books a slot in the warehouse's own system. Most requests come between 14:00 and 17:00, so the inbox grows every afternoon and is empty again by 17:30. On a normal day, no request waits longer than 12 minutes. A few come at night.
+>
+> Two operators are on duty from 08:00 to 20:00. At night, an alert can call one of them at home. They can also book a slot in the warehouse's system by hand. Until 18:00, warehouse staff take bookings by phone, at about four minutes each. They write them on a paper plan, even when the system is down.
+>
+> **Constraints**
+>
+> 1. Each supplier is promised a slot within 30 minutes of the request, by day and by night.
+> 2. The warehouses' systems take no request key, but they show a list of all booked slots with the truck's number.
+> 3. When a customer's monthly model budget is used up, the operators may raise it by up to a fifth. Any more needs the customer's manager.
 
-- **A.** Lower the promise to 90% for this month, so the service stays inside its objective.
-- **B.** Pause feature work and put the team on reliability until the objective is met again.
-- **C.** Add more capacity at once and keep shipping features, since capacity fixes any slowdown.
-- **D.** Carry on with feature work, since 93% is close to 95% and the last week usually lifts the month back over the line.
+**1.** The team wants one alert for bookings that are too slow, and the operators should always act on it. When should it fire? *Choose one.*
 
-**3.** One client company's documents start failing in the worker because a supplier changed its file format overnight. Other companies are fine. What should the operator do first? *Choose one.*
+- **A.** When the waiting requests won't all be booked by the evening
+- **B.** When any request has been waiting for more than 20 minutes
+- **C.** When the inbox has been growing for 20 minutes without a pause
+- **D.** When two booking runs have failed, one directly after the other
 
-- **A.** Pause only that company's runs, let its inbox keep filling, and drain it in order once fixed.
-- **B.** Let the runs keep failing and retrying with backoff, since the retries will succeed on their own once the fix is deployed.
-- **C.** Stop the worker for every company until the format problem is understood and fixed.
-- **D.** Delete that company's waiting events, so failed runs stop piling up while the fix is made.
+**2.** At 16:40 the booking system of one warehouse company stops. The company expects it back at 19:00, and 8 of its requests are waiting. What should the operators do? *Choose one.*
 
-**4.** A worker's calls to the model API sometimes fail. Which two error types should the worker retry with backoff? *Choose two.*
+- **A.** Pause its runs, and book its requests by phone
+- **B.** Pause its runs, and drain its inbox after 19:00
+- **C.** Ask its suppliers to send the requests again after 19:00
+- **D.** Keep its runs going, with longer waits between tries
+
+**3.** A run crashed just after it had sent a booking, and before it saved an answer. What should the next run do first? *Choose one.*
+
+- **A.** Book a new slot, and later release one if there are two
+- **B.** Hand the request to an operator, and make no second try
+- **C.** Send the booking again, with the same key as the first time
+- **D.** Look for the truck in the warehouse's list of booked slots
+
+**4.** On the evening of the 24th, a customer has used its whole budget for a month of 30 days. It sends about the same number of requests every day. What should the operators do? *Choose one.*
+
+- **A.** Raise it by a quarter, and tell the manager what was done
+- **B.** Stop the customer's runs until the manager has answered
+- **C.** Keep the budget, and use a cheaper model for the last days
+- **D.** Raise it by a fifth, and ask the manager for the rest today
+
+**5.** At 02:10, three requests land in the dead-letter queue. All the other requests are being booked. What should the alert do? *Choose one.*
+
+- **A.** Stay silent until at least ten requests have failed
+- **B.** Call the operator at home, with a link to the queue
+- **C.** Start all three again every hour until they succeed
+- **D.** Go on the list that the operators open at 08:00
+
+#### Single questions
+
+**6.** A service promises that 95% of claims are triaged within four business hours. It expects 1,000 claims this month, so its error budget is 50 late claims. The team's policy says that new features may be released only while some of the month's budget is left. With a week to go, 56 of the first 800 claims were late. What should the team do? *Choose one.*
+
+- **A.** Go on releasing features, since the last 200 claims can still bring the month up to 95%.
+- **B.** Stop releasing features, and put the team on the causes of the late claims.
+- **C.** Go on releasing features, and give the worker more capacity until the month ends.
+- **D.** Change this month's promise to 93%, so that the service is inside its budget again.
+
+**7.** A worker's calls to the model API sometimes fail. Which two error types should the worker retry with backoff? *Choose two.*
 
 - **A.** An invalid-request error saying a parameter is wrong.
 - **B.** An authentication error saying the API key is invalid.
 - **C.** A rate-limit error saying too many requests were sent.
 - **D.** An overloaded error saying the service is busy right now.
 
-**5.** After an outage, a team writes a review that names the engineer who deployed the bad change and recommends they take more care. Two months later a similar outage happens. What should the review have done? *Choose one.*
+**8.** A change to how the worker reads due dates brings a service down. Two people had approved it, and all the tests had passed, because no test has a date from another time zone. The review of the outage asks the engineer to take more care. Two months later, a similar change causes a similar outage. What should the first review have led to? *Choose one.*
 
-- **A.** Recommended that only senior engineers may deploy, since a senior engineer would not have made the mistake.
-- **B.** Kept the review private to the managers, so the engineer is not embarrassed in front of the team.
-- **C.** Named every person involved, not only the engineer, so everyone shares the responsibility.
-- **D.** Found the gap in the system that let the change through, and fixed that, without blaming a person.
+- **A.** A third approver for each change to the code that reads dates.
+- **B.** A rule that only senior engineers may change the code for dates.
+- **C.** An alert that rolls a change back as soon as the service goes down.
+- **D.** A test with such a date, which stops any change that fails it.
 
-**6.** A team's dead-letter queue has held 40 messages for three days. Nobody noticed, and 40 clients are waiting for answers. What should the operating plan include? *Choose one.*
-
-- **A.** An alert whenever the dead-letter queue isn't empty, with a runbook step to inspect and replay it.
-- **B.** More retries before a message is dead-lettered, so fewer messages reach the queue at all.
-- **C.** A longer retention time on the dead-letter queue, so the messages are not lost before someone looks.
-- **D.** A weekly report of the queue's size, sent to the team every Monday morning.
-
-**7.** A support lead asks why the worker's measured triage time looks fine while clients complain of slow answers. The time is measured from when a run starts to when it finishes. What is wrong with the measure? *Choose one.*
+**9.** A support lead asks why the worker's measured triage time looks fine while clients complain of slow answers. The time is measured from when a run starts to when it finishes. What is wrong with the measure? *Choose one.*
 
 - **A.** It is averaged wrongly: the team should report the mean of all runs instead of the median.
 - **B.** It starts too late: the clock should start when the event arrives in the inbox, not when a run picks it up.
 - **C.** It ignores retries: runs that were retried should be left out, so only clean runs are timed.
 - **D.** It should use the model's own timing: the API's latency field is a better measure of triage time.
 
-**8.** A provider runs a game day, injecting faults into a staging copy of its worker. Which outcome shows the game day was worth running? *Choose one.*
+**10.** During an outage, a clerk wants to know why a colleague's run has stopped. Both work for the same company. A session is open only to the person who started it. The clerk types the id of the colleague's session into the portal's address bar. The portal's record says who started each session. What should the portal do? *Choose one.*
 
-- **A.** A recording of the day for training, kept on file until a real incident happens.
-- **B.** A list of faults the team chose not to inject, because they might have broken staging.
-- **C.** A gap found in the runbook or alerts, written up and fixed before a real incident finds it.
-- **D.** Every injected fault handled perfectly, so the team can stop running game days.
-
-**9.** A company's users ask the provider during an outage "is it just us?". Support answers each email by hand and falls behind. What should the provider have in place? *Choose one.*
-
-- **A.** A status page per company, fed by the incident record: what is affected and what is next.
-- **B.** A shared email address for outage questions, answered by a larger team during an incident.
-- **C.** A message from the worker itself to every user, sent as soon as any run fails anywhere.
-- **D.** A rule that support never confirms an outage until it is fully understood and fixed, so as not to alarm users early.
-
-**10.** A company is about to reach its monthly model budget on day 20 because of a spike in documents. What should the service do? *Choose one.*
-
-- **A.** Switch the company to a cheaper tier for the rest of the month, and note it in the monthly report.
-- **B.** Warn the operator and the company early, then follow the plan's agreed rule at the limit.
-- **C.** Keep running past the budget silently, and add the extra cost to next month's invoice.
-- **D.** Stop all runs the moment the company hits the limit, and email the operator that it has stopped.
+- **A.** Answer "not found", as it does for an id that doesn't exist.
+- **B.** Show the events, since both people work for the same company.
+- **C.** Show the events, but without the buttons to approve or stop.
+- **D.** Say whose session it is, so the clerk can ask that colleague.
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. C.** Symptom alerts watch what the customer feels; causes are found once a symptom says something is wrong. (A) still a cause deep in the stack, and it missed the slow answers; (B) floods people with noise, most of which clients never feel; (D) one possible cause, and it misses every other reason clients wait. *Domain 4, Failure-Mode Diagnosis. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**1. B.** The promise is 30 minutes for each request (constraint 1), and on a normal day none waits longer than 12. So this alert is silent on a normal day, and it leaves ten minutes to act. (A) is right when the promise is about the end of the day. Here a request could wait for two hours at 14:00, and the alert would stay silent. (C) is a good alert where requests come evenly. Here it fires every afternoon, and soon nobody reads it. (D) watches a cause. Two failed runs may harm nobody, and slow runs that never fail would go unseen. *Domain 4, Failure-Mode Diagnosis. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
 
-**2. B.** An error budget turns an objective into a decision: once the budget is spent, reliability work comes before new features. (A) moving the target hides the miss instead of fixing it; (C) the cause may not be capacity, and features keep adding risk; (D) the budget is spent; that is the signal to stop and fix. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**2. A.** A supplier waits 30 minutes at most (constraint 1). The staff at the warehouse still write bookings on paper, and two operators make 8 calls of four minutes in 16 minutes, so even a supplier who has already waited 12 minutes hears in time. The pause stops runs that can only fail. (B) is the normal way to handle a customer's outage, and it loses no event. Here the 8 suppliers would wait for more than two hours. (C) gives the work back to the suppliers, and they still wait for more than two hours. (D) is right for a fault of seconds or minutes. This one lasts for more than two hours. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
 
-**3. A.** A per-company pause stops new runs for one tenant without losing events; resume drains its inbox in order. (B) retries burn money and may act on bad reads in the meantime; (C) an outage for every company to protect one; (D) deleting events loses work the client is owed. *Domain 2, Integration Resilience. Read:* [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
+**3. D.** The booking may or may not have been made. The list answers that (constraint 2), so the run books only if the truck is not there. (A) takes a slot from another truck, and nothing makes sure that the second one is released. (B) is right when the result can't be checked. Here a look at the list settles it, without a person. (C) is the best way when the other system carries out each key only once. These systems ignore a key, so the truck could get two slots. *Domain 2, Integration Resilience. Read:* [31.9 The always-on worker: "What if an action happens twice?"](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/#what-if-an-action-happens-twice)
 
-**4. C, D.** Errors by class: transient ones (rate limits, overload) are retried with backoff; fix-it errors (bad key, bad request) are not. (A) the request must be fixed; resending it changes nothing; (B) retrying a bad key fails the same way every time. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+**4. D.** Six more days at the same speed need 6/24, a quarter more. The operators may add only a fifth (constraint 3), which lasts for almost five days, so there is time to get the manager's answer. (A) is the right amount, but it is more than the operators may add alone. (B) would be right if they could add nothing. Here trucks would wait for no reason, since a fifth is allowed now. (C) doesn't work at the cap. The budget is already used up, so a cheaper model can't run either, and nobody has tested it on this work. *Domain 5, Cost Diagnosis and Optimization. Read:* [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/)
 
-**5. D.** A blameless review asks what in the system allowed the failure and fixes that, so the next person can't make the same mistake. (A) seniority does not close the gap that let the change through; (B) privacy does not fix the system, and others can't learn from it; (C) more names still fixes no part of the system. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
+**5. B.** The promise of 30 minutes holds at night too (constraint 1), and nobody else looks before 08:00. The operator can see why the requests failed, and book the three slots by hand. (A) hides three suppliers who are waiting. If no more requests fail, nobody ever learns about them. (C) repeats a failure that nobody has looked at. Requests in this queue have already used up their normal tries. (D) is right for work that can wait until the morning, and it saves a night call. Here three suppliers would wait for almost six hours. *Domain 4, Failure-Mode Diagnosis. Read:* [31.9 The always-on worker: "What are the seven parts?"](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/#what-are-the-seven-parts)
 
-**6. A.** A dead-letter queue is a list of clients waiting; it should never be silently non-empty. (B) a message that fails for a real reason still lands there, later; (C) keeping them longer still leaves clients waiting unseen; (D) three days of waiting is already too long for a weekly report. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
+**6. B.** The budget was 50 late claims, and 56 are late already, so by the policy reliability work comes first. (A) can't happen: even with no more late claims, only 944 of 1,000 are on time; (C) may help if the claims are late for lack of capacity, but nobody has looked at the cause yet, and the policy stops the features in any case; (D) moves the target after the result is known, and the customers were promised 95%. *Domain 4, Evaluation Design. Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
 
-**7. B.** A service level is measured from the client's side: from the event's arrival, using the case record and the inbox. (A) the mean of the wrong interval is still the wrong interval; (C) drops the slowest runs, which are part of what clients wait for; (D) model latency is one part of the run, not the client's wait. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**7. C, D.** Errors by class: transient ones (rate limits, overload) are retried with backoff; fix-it errors (bad key, bad request) are not. (A) the request must be fixed; resending it changes nothing; (B) retrying a bad key fails the same way every time. *Domain 2, Integration Resilience. Read:* [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/)
 
-**8. C.** A game day rehearses an incident on purpose, so gaps in alerts, runbooks and the system are found and fixed calmly. (A) a recording without fixes changes nothing; (B) skipping the hard faults leaves the riskiest gaps unknown; (D) one clean run does not prove the next change is safe. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
+**8. D.** The cause is the gap in the tests, and a case for it stops the next such change, whoever writes it. (A) is a fair step when nobody read the change, but two people read this one and saw nothing; (B) blames the person, and a senior engineer would see the same green tests; (C) makes the next outage shorter, which is worth having, but the cause stays in place. *Domain 4, Failure-Mode Diagnosis. Read:* [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
 
-**9. A.** Incidents are communicated from the incident record, once, to everyone affected, on a page they can check. (B) still one answer per email, and slower the bigger the outage; (C) a run failure is not an incident, and the message is noise; (D) silence makes users ask more, and they lose trust. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
+**9. B.** A service level is measured from the client's side: from the event's arrival, using the case record and the inbox. (A) the mean of the wrong interval is still the wrong interval; (C) drops the slowest runs, which are part of what clients wait for; (D) model latency is one part of the run, not the client's wait. *Domain 4, Evaluation Design. Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
 
-**10. B.** A budget is part of the service: near-limit alerts, and a stated rule at the limit that the company agreed to in advance. (A) quality drops before anyone agreed to it, and the company learns only after the month ends; (C) a surprise bill breaks the plan the company agreed to; (D) the warning comes only after work has stopped, and the company never agreed to that rule. *Domain 5, Cost Diagnosis and Optimization. Read:* [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/)
+**10. A.** A session belongs to the person who started it, and the portal checks every request against its record. "Not found" also doesn't tell the clerk that the session exists. (B) the company check is needed too, but it isn't enough: the events can hold what only the colleague may see; (C) protects the actions, but reading the events needs the same check; (D) is friendly, but it confirms the session and its owner to anyone who tries an id. *Domain 2, Application Boundary and Surface Behavior. Read:* [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/)
 
 </details>
 

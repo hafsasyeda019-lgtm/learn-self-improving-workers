@@ -105,7 +105,7 @@ Plan about 4 to 6 hours, plus defence 5. Short of time? See [what to cut first](
 
 **1. Finish the work.** Step 20: instruction 5 (does learning pay?), the run evidence and the eval report, a second AI's review, **the defence** (instruction 6), tag `step-20-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md` (your score and the domain and book section of each miss), which step 26 gathers.
+**2. Practice questions,** on their own page: [step 20](https://panaversity.github.io/learn-self-improving-workers/practice/step-20.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md`, which step 26 gathers. Or practise in the **chat tab** of Claude Desktop with the practice-questions skill, which gives you the same lines and also answers your questions:
 
 ```text
 Practice questions for class 16.

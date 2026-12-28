@@ -48,6 +48,6 @@ Missed: 4 (Domain 2, re-read 23.4), 9 (PCDV-F only, re-read 31.5)
 
 **Why the Decisions table first?** Your design call is written and committed before you ask Claude about it, so it is the first thing in the notes that you write. A change of mind is a new dated row, never a rewrite ([Design calls](design-calls.md)).
 
-**Why the `Practice:` lines?** [Step 26](../step-26-know-the-exam/) gathers your practice scores, and the domain and book section of each miss, from every step's notes. The [practice-questions skill](practice-questions.md) gives you both lines at the end of a step's questions. The score is never graded; the record of what you re-read is checked.
+**Why the `Practice:` lines?** [Step 26](../step-26-know-the-exam/) gathers your practice scores, and the domain and book section of each miss, from every step's notes. The [step's practice page](https://panaversity.github.io/learn-self-improving-workers/practice/) and the [practice-questions skill](practice-questions.md) both give you these lines at the end of a step's questions. The score is never graded; the record of what you re-read is checked.
 
 The [work-checker skill](work-checker.md) checks that the route and hours are filled in, that the Decisions table has this step's design call marked **Me** and that it was committed before the code, that the practice record and the defence link are there where the step needs them, and that the three reflection lines are written.
