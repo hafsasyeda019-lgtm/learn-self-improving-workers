@@ -1,0 +1,15 @@
+[
+  {"po": "PO-LT-101", "supplier_id": "S1", "lines": [{"sku": "TOWEL-DOZ", "qty": 30, "unit_price": 2400}]},
+  {"po": "PO-LT-102", "supplier_id": "S2", "lines": [{"sku": "PAPER-REAM", "qty": 60, "unit_price": 1450}, {"sku": "TAPE-ROLL", "qty": 50, "unit_price": 75}]},
+  {"po": "PO-LT-103", "supplier_id": "S3", "lines": [{"sku": "PAINT-4L", "qty": 25, "unit_price": 3200}]},
+  {"po": "PO-LT-104", "supplier_id": "S4", "lines": [{"sku": "BULB-BOX", "qty": 40, "unit_price": 1800}]},
+  {"po": "PO-LT-105", "supplier_id": "S1", "lines": [{"sku": "TOWEL-DOZ", "qty": 15, "unit_price": 2400}]},
+  {"po": "PO-LT-106", "supplier_id": "S2", "lines": [{"sku": "PAPER-REAM", "qty": 100, "unit_price": 1500}]},
+  {"po": "PO-LT-107", "supplier_id": "S3", "lines": [{"sku": "PAINT-4L", "qty": 10, "unit_price": 3200}]},
+  {"po": "PO-LT-108", "supplier_id": "S4", "lines": [{"sku": "BULB-BOX", "qty": 20, "unit_price": 1800}]},
+  {"po": "PO-LT-109", "supplier_id": "S1", "lines": [{"sku": "TOWEL-DOZ", "qty": 50, "unit_price": 2400}, {"sku": "TAPE-ROLL", "qty": 80, "unit_price": 75}]},
+  {"po": "PO-LT-110", "supplier_id": "S2", "lines": [{"sku": "PAPER-REAM", "qty": 40, "unit_price": 1450}]},
+  {"po": "PO-LT-111", "supplier_id": "S3", "lines": [{"sku": "PAINT-4L", "qty": 1000, "unit_price": 3000}]},
+  {"po": "PO-LT-112", "supplier_id": "S4", "lines": [{"sku": "BULB-BOX", "qty": 35, "unit_price": 1800}]},
+  {"po": "PO-LT-113", "supplier_id": "S1", "lines": [{"sku": "TOWEL-DOZ", "qty": 12, "unit_price": 2400}]}
+]

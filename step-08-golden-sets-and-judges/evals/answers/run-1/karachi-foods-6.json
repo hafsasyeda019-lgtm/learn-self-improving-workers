@@ -1,0 +1,75 @@
+{
+  "worker": "0f982940f73ebca2",
+  "papers": "fda33f61b602c76c",
+  "company": "evmy73iqjt-karachi-foods",
+  "page": 6,
+  "run": 1,
+  "at": "2026-12-28T09:54:59.652Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1017",
+    "INV-KF-1018",
+    "INV-KF-1019"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1017",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 1305000,
+      "reason": "qty 200 unit 6525 vs order 6500 received 200"
+    },
+    {
+      "invoice": "INV-KF-1018",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 225000,
+      "reason": "qty 30 unit 7500 vs order 7500 received 50"
+    },
+    {
+      "invoice": "INV-KF-1019",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "later copy of earlier invoice"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1017",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 1305000,
+      "reason": "qty 200 unit 6525 vs order 6500 received 200"
+    },
+    {
+      "invoice": "INV-KF-1018",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 225000,
+      "reason": "qty 30 unit 7500 vs order 7500 received 50"
+    },
+    {
+      "invoice": "INV-KF-1019",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "later copy of earlier invoice"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1017",
+    "INV-KF-1018"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 4,
+  "cost_usd": 0.00362409,
+  "seconds": 8.488,
+  "request_ids": [
+    "req_01may15658ezp81n22659rnabr",
+    "req_01may15eame75a0wsrv6630n6k",
+    "req_01may15n89evkbhkzehak5njec",
+    "req_01may161efecptc44wnvfybgs8"
+  ]
+}

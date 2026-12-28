@@ -1,0 +1,17 @@
+# What the hosted worker may do alone. This is my design call from step 05 (NOTES.md, Decisions).
+# To change a line, add a dated row there first, then change it here and run "npm run apply".
+#   allow: runs without asking    ask: saved for a person, and the other work goes on
+#   deny:  the worker never gets the tool
+tools:
+  list_open_invoices: allow
+  get_invoice: allow
+  get_purchase_order: allow
+  get_goods_receipt: allow
+  propose_ready_to_pay: ask
+
+# Every session gets these limits. The budget is in US dollars, at Groq's paid prices.
+session:
+  usd: 0.05
+  turns: 40
+  # Working time. Waits that the free plan asks for are not counted.
+  seconds: 300

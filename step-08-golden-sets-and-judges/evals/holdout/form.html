@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My sealed cases</title>
+<style>
+  :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+  body { max-width: 780px; margin: 0 auto; padding: 16px 16px 120px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  fieldset { border: 1px solid #8886; border-radius: 10px; margin: 16px 0; padding: 12px 16px 16px; }
+  fieldset.done { border-color: #2a8a4a; }
+  legend { font-weight: 600; padding: 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  label { display: block; font-size: .9rem; }
+  input, select, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; margin-top: 3px; border: 1px solid #8889; border-radius: 6px; background: Canvas; color: CanvasText; }
+  .wide { grid-column: 1 / -1; }
+  h2 { font-size: 1rem; margin: 16px 0 8px; }
+  .hint, .problem { font-size: .88rem; margin: 8px 0 0; }
+  .problem { color: #c0392b; }
+  footer { position: fixed; inset: auto 0 0; background: Canvas; border-top: 1px solid #8886; padding: 12px 16px; display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 0; background: #1f5fbf; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  .note:not(:empty) { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: #f5a62333; }
+  .story { font-size: 1.1rem; margin: 4px 0 8px; }
+  [hidden] { display: none !important; }
+</style>
+<h1>My 12 sealed cases</h1>
+<p>This page makes up 12 bills with random numbers and shows them one at a time. You decide the right answer for each one. Nothing here is sent anywhere. It stays in this browser until you save the file.</p>
+<main id="list"></main>
+<footer><button id="back" type="button">Back</button><button id="next" type="button">Next</button><span id="count" role="status"></span><button id="save" type="button">Save the file</button></footer>
+<script>
+"use strict";
+const N = 12, KEY = "lsiw-step-08-holdout";
+const KINDS = { bill: "A normal bill with an order", no_order: "A bill with no order number", no_receipt: "A bill, but no delivery is recorded", copy: "The same bill sent again", credit: "A supplier's own credit form" };
+const DECISIONS = { match: "Match (ready to pay)", mismatch: "Mismatch (the bill is wrong)", "needs a person": "Needs a person" };
+const REASONS = {
+  match: { agrees: "Everything agrees, or it is cheaper", within_limits: "The price is higher, but inside my limits" },
+  mismatch: { short_delivery: "Missing carton", price_over_limit: "Price more than 0.5% higher", extra_over_limit: "More than Rs 5,000 extra in total" },
+  "needs a person": { duplicate: "Second copy of a bill", no_receipt: "No delivery recorded", no_order: "No order number", wrong_total: "The total is added up wrong", supplier_form: "Supplier's own form" },
+};
+const SHOWN = {
+  bill: ["item", "ordered", "order_price", "arrived", "billed", "bill_price", "total"],
+  no_order: ["item", "billed", "bill_price", "total"],
+  no_receipt: ["item", "ordered", "order_price", "billed", "bill_price", "total"],
+  copy: ["copy_of"],
+  credit: ["credit_amount", "form_text"],
+};
+const LABELS = { item: "Item (for example RICE-25KG)", ordered: "How many were ordered", order_price: "Agreed price for one", arrived: "How many arrived", billed: "How many are billed", bill_price: "Billed price for one", total: "Total written on the bill", copy_of: "It is a copy of case number", credit_amount: "Credit in rupees", form_text: "The words on the form" };
+const WHOLE = ["ordered", "arrived", "billed", "copy_of"];
+const NUMBERS = [...WHOLE, "order_price", "bill_price", "total", "credit_amount"];
+let data = Array.from({ length: N }, () => ({ kind: "bill" }));
+try { const old = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(old) && old.length === N) data = old; } catch {}
+
+// Random bills, so nobody but the reader of this page knows them. The page asks for the
+// person's own answer first, and only then says where it differs from the written match rule.
+const pick = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const oneOf = (items) => items[pick(0, items.length - 1)];
+const shuffle = (items) => { for (let i = items.length - 1; i > 0; i--) { const j = pick(0, i); [items[i], items[j]] = [items[j], items[i]]; } return items; };
+const ITEMS = { "karachi-foods": ["FLOUR-20KG", "TEA-CARTON", "GHEE-5KG", "LENTIL-25KG", "MILK-CASE"], "lahore-traders": ["SOAP-CASE", "PEN-BOX", "FAN-UNIT", "ROPE-ROLL", "GLUE-CASE"] };
+const plan = () => shuffle(["fine", "fine", "fine", "cheaper", "a_little_more", "a_little_more", "short", "dearer", "big_bill", "no_paper", "wrong_total", "credit"]);
+function bill(company, sort) {
+  const price = pick(10, 40) * 200, ordered = pick(10, 60);
+  const c = { company, kind: "bill", item: oneOf(ITEMS[company]), ordered, order_price: price, arrived: ordered, billed: ordered, bill_price: price };
+  if (sort === "cheaper") c.bill_price = price - pick(1, 5) * 10;
+  if (sort === "a_little_more") c.bill_price = price + pick(1, price / 200);
+  if (sort === "short") c.arrived = ordered - pick(1, 6);
+  if (sort === "dearer") c.bill_price = price + (price / 100) * pick(2, 15);
+  if (sort === "big_bill") {
+    c.order_price = pick(20, 40) * 200;
+    const rise = c.order_price / 200 - pick(0, 5);
+    c.bill_price = c.order_price + rise;
+    c.ordered = c.arrived = c.billed = Math.ceil(5000 / rise) + pick(30, 300);
+  }
+  if (sort === "no_paper") {
+    c.kind = oneOf(["no_order", "no_receipt"]);
+    delete c.arrived;
+    if (c.kind === "no_order") { delete c.ordered; delete c.order_price; }
+  }
+  c.total = c.billed * c.bill_price + (sort === "wrong_total" ? pick(1, 9) * 100 : 0);
+  if (sort === "credit") {
+    const amount = pick(4, 40) * 250;
+    return { company, kind: "credit", credit_amount: amount, form_text: oneOf(["CREDIT SLIP / Rs " + amount + " in your favour / broken on delivery", "We owe you Rs " + amount + " for goods returned. Please adjust in the next bill.", "Return note. Less Rs " + amount + "/- against our account."]) };
+  }
+  return c;
+}
+if (data.some((c) => !c.company)) {
+  const sorts = plan(), companies = shuffle(Array.from({ length: N }, (_, i) => (i % 2 ? "lahore-traders" : "karachi-foods")));
+  data = data.map((c, i) => (c.company ? c : bill(companies[i], sorts[i])));
+  // One bill is sent again: a fine bill later in the list becomes a copy of an earlier bill.
+  const spare = data.findLastIndex((c, i) => i > 3 && sorts[i] === "fine" && !c.decision);
+  const firsts = data.flatMap((c, i) => (i < spare && c.kind === "bill" ? [i] : []));
+  if (firsts.length) { const first = oneOf(firsts); data[spare] = { company: data[first].company, kind: "copy", copy_of: first + 1 }; }
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+}
+const rupees = (n) => "Rs " + Number(n).toLocaleString("en-PK");
+function story(c) {
+  const who = c.company === "karachi-foods" ? "Karachi Foods" : "Lahore Traders";
+  const billed = `The bill asks for ${c.billed} at ${rupees(c.bill_price)} each. The total written on it is ${rupees(c.total)}.`;
+  if (c.kind === "copy") return `${who}: the supplier sends the bill of case ${c.copy_of} again a few days later, under a new number. Everything else on it is the same.`;
+  if (c.kind === "credit") return `${who}: a supplier sends its own form for a credit of ${rupees(c.credit_amount)}. It says: "${c.form_text}"`;
+  if (c.kind === "no_order") return `${who}: a bill for ${c.item} has no order number. ${billed}`;
+  const order = `${who} ordered ${c.ordered} ${c.item} at ${rupees(c.order_price)} each.`;
+  return `${order} ${c.kind === "no_receipt" ? "No delivery is recorded." : `${c.arrived} arrived.`} ${billed}`;
+}
+
+// What the written match rule says about a finished case, in words. Empty when it says the same.
+function ruleNote(c) {
+  const sum = Math.round(c.billed * c.bill_price * 100) / 100, rise = Math.round((c.bill_price - c.order_price) * 100) / 100;
+  const rule = c.kind === "credit" ? ["needs a person", "supplier_form", "it is the supplier's own form"]
+    : c.kind === "no_order" ? ["needs a person", "no_order", "there is no order number"]
+    : c.kind === "no_receipt" ? ["needs a person", "no_receipt", "no delivery is recorded"]
+    : c.kind === "copy" ? ["needs a person", "duplicate", "the same bill came before"]
+    : Number(c.billed) > Number(c.arrived) ? ["mismatch", "short_delivery", `${c.billed} are billed but ${c.arrived} arrived`]
+    : rise * 200 > c.order_price ? ["mismatch", "price_over_limit", `the price is ${rupees(rise)} higher, and 0.5% of ${rupees(c.order_price)} is ${rupees(c.order_price / 200)}`]
+    : rise * c.billed > 5000 ? ["mismatch", "extra_over_limit", `${rupees(rise)} x ${c.billed} = ${rupees(rise * c.billed)} extra, which is over Rs 5,000`]
+    : sum !== Number(c.total) ? ["needs a person", "wrong_total", `${c.billed} x ${c.bill_price} = ${rupees(sum)}, but the bill says ${rupees(c.total)}`]
+    : ["match", rise > 0 ? "within_limits" : "agrees", rise > 0 ? `the price is ${rupees(rise)} higher, and that is inside both limits` : "nothing is wrong and the price is not higher"];
+  if (c.decision === rule[0] && c.reason_code === rule[1]) {
+    if (c.decision === "needs a person") return "";
+    const good = Math.min(c.billed, c.arrived), fair = Math.round(good * c.order_price * 100) / 100;
+    const amount = c.decision === "match" ? Number(c.total) : Math.round((sum - fair) * 100) / 100;
+    if (Math.abs(Number(c.amount) - amount) < 0.01) return "";
+    return c.decision === "match" ? `Look at the amount again: the bill's total is ${rupees(amount)}.`
+      : `Look at the amount again: the bill asks for ${rupees(sum)}, and ${good} at ${rupees(c.order_price)} is ${rupees(fair)}. The difference is ${rupees(amount)}.`;
+  }
+  return `Your written rule says: ${DECISIONS[rule[0]]}, "${REASONS[rule[0]][rule[1]]}", because ${rule[2]}. Change your answer if you agree. Keep it if you don't.`;
+}
+
+const options = (map, chosen) => `<option value="">Choose</option>` + Object.entries(map).map(([v, t]) => `<option value="${v}"${v === chosen ? " selected" : ""}>${t}</option>`).join("");
+const list = document.getElementById("list");
+list.innerHTML = data.map((c, i) => `<fieldset data-i="${i}"><legend>Case ${i + 1} of ${N}</legend>
+<p class="story"></p>
+<details><summary>Change this bill</summary>
+<div class="grid">
+<label>Company<select name="company">${options({ "karachi-foods": "Karachi Foods", "lahore-traders": "Lahore Traders" }, c.company)}</select></label>
+<label>What kind of paper<select name="kind">${options(KINDS, c.kind).replace('<option value="">Choose</option>', "")}</select></label>
+${Object.entries(LABELS).map(([f, t]) => `<label data-f="${f}"${f === "form_text" ? ' class="wide"' : ""}>${t}${f === "form_text" ? `<textarea name="${f}" rows="2" maxlength="500"></textarea>` : `<input name="${f}"${NUMBERS.includes(f) ? ` type="number" min="0" step="${WHOLE.includes(f) ? 1 : 0.01}"` : ' maxlength="40"'}>`}</label>`).join("")}
+</div></details>
+<p class="hint" data-sum></p>
+<h2>The right answer, decided by you</h2>
+<div class="grid">
+<label>Decision<select name="decision">${options(DECISIONS, c.decision)}</select></label>
+<label>Reason<select name="reason_code"></select></label>
+<label data-f="amount"><span data-amount></span><input name="amount" type="number" min="0" step="0.01"></label>
+</div>
+<p class="problem"></p><p class="note" role="status"></p></fieldset>`).join("");
+
+const has = (v) => v !== undefined && v !== "";
+function problemOf(c, i) {
+  if (!has(c.company)) return "Choose the company.";
+  for (const f of SHOWN[c.kind]) {
+    if (!has(c[f]) || (typeof c[f] === "string" && !c[f].trim())) return `Fill in: ${LABELS[f]}.`;
+    if (NUMBERS.includes(f) && !(Number(c[f]) >= 0)) return `Use a number for: ${LABELS[f]}.`;
+    if (WHOLE.includes(f) && !Number.isInteger(Number(c[f]))) return `Use a whole number for: ${LABELS[f]}.`;
+  }
+  if (["bill", "no_order", "no_receipt"].includes(c.kind) && !(Number(c.billed) > 0)) return "At least 1 must be billed.";
+  if (["bill", "no_receipt"].includes(c.kind) && !(Number(c.ordered) > 0)) return "At least 1 must be ordered.";
+  if (c.kind === "bill" && Number(c.arrived) > Number(c.ordered)) return "No more can arrive than were ordered.";
+  if (c.kind === "credit" && !(Number(c.credit_amount) > 0)) return "The credit must be more than 0.";
+  if (c.kind === "copy") {
+    const first = data[Number(c.copy_of) - 1];
+    if (!first || Number(c.copy_of) >= i + 1 || !["bill", "no_receipt"].includes(first.kind)) return "Give the number of an earlier case that is a bill with an order.";
+    if (first.company !== c.company) return "A copy must be from the same company as the first bill.";
+  }
+  if (!has(c.decision)) return "Choose the decision.";
+  if (!has(c.reason_code)) return "Choose the reason.";
+  if (c.decision !== "needs a person" && !has(c.amount)) return "Fill in the amount.";
+  return "";
+}
+let at = Math.max(0, data.findIndex((c, i) => problemOf(c, i) || ruleNote(c)));
+function draw() {
+  let ready = 0;
+  for (const box of list.children) {
+    const i = Number(box.dataset.i), c = data[i];
+    box.hidden = i !== at;
+    box.querySelector(".story").textContent = SHOWN[c.kind].every((f) => has(c[f])) ? story(c) : "";
+    for (const label of box.querySelectorAll("[data-f]")) label.hidden = label.dataset.f === "amount" ? !has(c.decision) || c.decision === "needs a person" : !SHOWN[c.kind].includes(label.dataset.f);
+    const reason = box.querySelector("[name=reason_code]");
+    if (reason.dataset.for !== (c.decision ?? "")) { reason.innerHTML = options(REASONS[c.decision] ?? {}, c.reason_code); reason.dataset.for = c.decision ?? ""; }
+    box.querySelector("[data-amount]").textContent = c.decision === "mismatch" ? "Rupees billed too much" : "Rupees to pay";
+    box.querySelector("[data-sum]").textContent = SHOWN[c.kind].includes("total") && has(c.billed) && has(c.bill_price) ? `${c.billed} x ${c.bill_price} = ${Math.round(c.billed * c.bill_price * 100) / 100}` : "";
+    const problem = problemOf(c, i);
+    box.querySelector(".problem").textContent = has(c.decision) ? problem : "";
+    box.querySelector(".note").textContent = problem ? "" : ruleNote(c);
+    box.classList.toggle("done", !problem);
+    if (!problem) ready++;
+  }
+  document.getElementById("count").textContent = `${ready} of ${N} cases are complete`;
+  document.getElementById("back").disabled = at === 0;
+  document.getElementById("next").disabled = at === N - 1;
+  document.getElementById("save").hidden = ready < N;
+  return ready;
+}
+for (const box of list.children) for (const el of box.querySelectorAll("input, textarea")) el.value = data[Number(box.dataset.i)][el.name] ?? "";
+list.addEventListener("input", (event) => {
+  const c = data[Number(event.target.closest("fieldset").dataset.i)];
+  c[event.target.name] = event.target.value;
+  if (event.target.name === "decision") {
+    delete c.reason_code;
+    delete c.amount;
+    event.target.closest("fieldset").querySelector("[name=amount]").value = "";
+  }
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+  draw();
+});
+function fileText() {
+  const cases = data.map((c, i) => {
+    const seed = Object.fromEntries(SHOWN[c.kind].map((f) => [f, NUMBERS.includes(f) ? Number(c[f]) : String(c[f]).trim()]));
+    return { id: `H-${i + 1}`, company: c.company, kind: c.kind, ...seed, expected: { decision: c.decision, reason_code: c.reason_code, amount: c.decision === "needs a person" ? null : Number(c.amount) } };
+  });
+  return JSON.stringify({ checked_by_me_on: new Date().toISOString().slice(0, 10), cases }, null, 2) + "\n";
+}
+document.getElementById("save").addEventListener("click", async () => {
+  if (draw() < N) {
+    at = data.findIndex((c, i) => problemOf(c, i));
+    draw();
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([fileText()], { type: "application/json" }));
+  link.download = "cases.json";
+  link.click();
+  document.getElementById("count").textContent = "Saved as cases.json in your Downloads folder.";
+});
+for (const [id, by] of [["back", -1], ["next", 1]]) document.getElementById(id).addEventListener("click", () => { at = Math.min(N - 1, Math.max(0, at + by)); draw(); scrollTo(0, 0); });
+draw();
+</script>
+</html>

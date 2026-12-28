@@ -1,0 +1,12 @@
+# gitleaks' own rules, and one more: a database address with a password in it.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "database-address-with-password"
+description = "A database address with a password in it"
+regex = '''postgres(?:ql)?://[^\s:/@"'`]+:([^\s@"'`]+)@[a-z0-9.-]+\.neon\.tech'''
+keywords = ["neon.tech"]
+[[rules.allowlists]]
+description = "Examples without a real password, and code that puts one in"
+regexes = ['''replace-with''', '''\$\{''', '''<[a-z-]+>''', '''://[^:]+:(password|PASSWORD|xxx+|\*+|\.\.\.)@''']

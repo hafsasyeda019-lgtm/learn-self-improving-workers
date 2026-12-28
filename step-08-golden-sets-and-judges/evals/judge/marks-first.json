@@ -1,0 +1,362 @@
+[
+  {
+    "key": "478da1cf0aa5909a",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1003",
+    "verdict": "not clear",
+    "explanation": "The message fails to name the specific item or invoice involved, making it impossible for the clerk to identify which transaction the decision applies to.",
+    "request_id": "req_01may29r8he52s6rb6c36a209k",
+    "cost_usd": 0.0004648
+  },
+  {
+    "key": "15152eb1fefdc4fb",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1009",
+    "verdict": "not clear",
+    "explanation": "The message fails to explain why the invoice requires a person (e.g., whether it is a true duplicate or a billing error) and does not specify what action the person should take, making it unclear for the clerk to act on.",
+    "request_id": "req_01may29rmeejdvcsc788mhnsfb",
+    "cost_usd": 0.0005136
+  },
+  {
+    "key": "1ac39a72c4a174fe",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1013",
+    "verdict": "not clear",
+    "explanation": "The message does not name the specific item or quantity that caused the mismatch, only the calculation of the difference.",
+    "request_id": "req_01may29ry4eq89hg2tqa71qzp8",
+    "cost_usd": 0.0004224
+  },
+  {
+    "key": "5b6667cf6c64a294",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1015",
+    "verdict": "not clear",
+    "explanation": "The message does not explain why the invoice requires a person, failing question 1.",
+    "request_id": "req_01may29sdbe0m92xay55wj7v5t",
+    "cost_usd": 0.00038960000000000004
+  },
+  {
+    "key": "2083fa85660ff855",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1020",
+    "verdict": "not clear",
+    "explanation": "The message fails to explain why the invoice requires a person's attention, stating only that the item was not ordered and the price is null without linking this to the specific decision.",
+    "request_id": "req_01may29sryeyvr6emytebkkk1a",
+    "cost_usd": 0.00048640000000000006
+  },
+  {
+    "key": "6831fad8e00c0c41",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1021",
+    "verdict": "not clear",
+    "explanation": "The message fails question 4 because it uses the internal jargon 'Code check' and 'line totals' which a person unfamiliar with the specific program might not understand.",
+    "request_id": "req_01may29t1web7bkkgvnys51tdj",
+    "cost_usd": 0.0005136
+  },
+  {
+    "key": "57a992731cb8cf2d",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1002",
+    "verdict": "not clear",
+    "explanation": "The message describes a quantity mismatch (billed vs received), which contradicts the decision reason of 'Rupees billed too much' (a price/value mismatch), failing question 5.",
+    "request_id": "req_01may29tb1ewhs2js4j3vxxzmw",
+    "cost_usd": 0.0004832
+  },
+  {
+    "key": "3ed1bb471e263e68",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1004",
+    "verdict": "not clear",
+    "explanation": "The message does not name the specific item or what is missing, only providing unit numbers without context.",
+    "request_id": "req_01may29tkse05s67rjxv0qfjth",
+    "cost_usd": 0.00042080000000000004
+  },
+  {
+    "key": "17550f6b067319a8",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1011",
+    "verdict": "not clear",
+    "explanation": "The message does not name the specific item or goods for which the receipt is missing, failing question 2.",
+    "request_id": "req_01may29tz8eqfv6yfm1kv9avdh",
+    "cost_usd": 0.0004088
+  },
+  {
+    "key": "a37a3fc779ed2a28",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1015",
+    "verdict": "not clear",
+    "explanation": "The message 'credit' does not explain why the invoice received the decision 'needs a person', nor does it name the specific item or missing information required to act.",
+    "request_id": "req_01may29v75e4v9akdsn1q8qffj",
+    "cost_usd": 0.00045040000000000005
+  },
+  {
+    "key": "2d690a36ccc8cc7d",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1016",
+    "verdict": "not clear",
+    "explanation": "The message fails to name the specific item or missing component that caused the mismatch, only providing unit and order numbers without context.",
+    "request_id": "req_01may2a1hae3nt60bnaq15dwgk",
+    "cost_usd": 0.00043840000000000003
+  },
+  {
+    "key": "6d906b96bca075a3",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1019",
+    "verdict": "not clear",
+    "explanation": "The message describes a quantity mismatch (billed vs received), which contradicts the decision reason provided (Rupees billed too much), failing question 5.",
+    "request_id": "req_01may2a7svem68e775cg5qm7ap",
+    "cost_usd": 0.0004616
+  },
+  {
+    "key": "10de376837aa420e",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1020",
+    "verdict": "not clear",
+    "explanation": "The message does not name the specific item or detail what is missing beyond the general absence of a purchase order, failing question 2.",
+    "request_id": "req_01may2ae43eg4vqtyfc4qt9e4y",
+    "cost_usd": 0.00042960000000000003
+  },
+  {
+    "key": "cdb59be259f88c51",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1022",
+    "verdict": "not clear",
+    "explanation": "The message does not explain why the invoice requires a person's attention, failing question 1.",
+    "request_id": "req_01may2amgvehsrkb98609r7x16",
+    "cost_usd": 0.0003992
+  },
+  {
+    "key": "744106b658ef7bd1",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1001",
+    "verdict": "clear",
+    "explanation": "The message clearly states the reason for the match (quantity and price alignment) and provides the specific numbers compared, allowing the clerk to verify the decision.",
+    "request_id": "req_01may2av3ke6ss5ced35mkrrvt",
+    "cost_usd": 0.000456
+  },
+  {
+    "key": "6495a19122e17c3e",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1007",
+    "verdict": "not clear",
+    "explanation": "The message does not explain why the invoice received a 'match' decision, only listing the items and quantities.",
+    "request_id": "req_01may2b1h6eeqtw58escbc4nqa",
+    "cost_usd": 0.00042960000000000003
+  },
+  {
+    "key": "657a76b12c077be4",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1014",
+    "verdict": "not clear",
+    "explanation": "The message uses internal variable names (qty10, unit5200) and lacks the specific item names or context required for a person unfamiliar with the system to understand what is being matched.",
+    "request_id": "req_01may2b7twep1v708z8fb4q8x3",
+    "cost_usd": 0.0005176
+  },
+  {
+    "key": "52d21b0fe6da7393",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1018",
+    "verdict": "not clear",
+    "explanation": "The message does not name the specific item or identify what is missing, making it impossible for the clerk to act without the purchase order.",
+    "request_id": "req_01may2be7kejvrnb9pkfq1dm54",
+    "cost_usd": 0.000448
+  },
+  {
+    "key": "5b2c3be2f777ed83",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1007",
+    "verdict": "not clear",
+    "explanation": "The message fails to explain why the invoice was matched despite the price discrepancy, and it does not clearly identify the specific item or missing information required for the clerk to act.",
+    "request_id": "req_01may2bmp4e209wzd60fgmkx3p",
+    "cost_usd": 0.000496
+  },
+  {
+    "key": "cfe5e8dfc658291e",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1013",
+    "verdict": "not clear",
+    "explanation": "The message fails to name the specific item or identify what is missing, only providing quantity and unit price.",
+    "request_id": "req_01may2bv59ec58tpabaj2fg6vr",
+    "cost_usd": 0.000436
+  },
+  {
+    "key": "a9a903fdaaff2125",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1001",
+    "verdict": "not clear",
+    "explanation": "The message fails to provide both numbers compared (it lists the unit price twice instead of the total order price) and uses undefined jargon ('order_price') that a person unfamiliar with the program might not understand.",
+    "request_id": "req_01may2c1f2ewfa1nvnesqhgtfp",
+    "cost_usd": 0.0005072
+  },
+  {
+    "key": "a2ea432c8a759f71",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1002",
+    "verdict": "not clear",
+    "explanation": "The message fails to provide both numbers compared (it lists the unit price twice as 7500 instead of the calculated total 150000) and contains a mathematical contradiction (20 * 7500 != 7500), making it impossible for the clerk to verify the decision.",
+    "request_id": "req_01may2c7sgekh8bnqvx9vfgsen",
+    "cost_usd": 0.0006032
+  },
+  {
+    "key": "90f3b9939956e0c4",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1003",
+    "verdict": "not clear",
+    "explanation": "The message fails to name the specific item or invoice involved, making it impossible for the clerk to identify which transaction has the mismatch.",
+    "request_id": "req_01may2cejneqm9pf1ykmeqazh1",
+    "cost_usd": 0.0004592
+  },
+  {
+    "key": "292663a0c0e34735",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1004",
+    "verdict": "not clear",
+    "explanation": "The message fails to name the specific items or explain the basis for the match, only providing a calculation that does not identify the goods or the missing information required for verification.",
+    "request_id": "req_01may2cmx6e44bev188q8wqfnz",
+    "cost_usd": 0.0005088
+  },
+  {
+    "key": "0a354266b165e833",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1005",
+    "explanation": "The message fails to name the specific item or invoice being matched, making it impossible for the clerk to identify the subject of the decision.",
+    "verdict": "not clear",
+    "request_id": "req_01may2d3vven3bzvyvspa2z0nn",
+    "cost_usd": 0.00047040000000000005
+  },
+  {
+    "key": "d996ca86814319c7",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1006",
+    "explanation": "The message does not provide both numbers that were compared to determine the mismatch (it lists quantities but not the specific monetary values or the total billed amount mentioned in the decision context), failing question 3.",
+    "verdict": "not clear",
+    "request_id": "req_01may2d4aheada5z3a4banjt1k",
+    "cost_usd": 0.0004976000000000001
+  },
+  {
+    "key": "48c456bdd70d5904",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1008",
+    "explanation": "The message does not provide both numbers that were compared (the invoice amount and the order amount) to verify the match, only the calculation for the order side.",
+    "verdict": "not clear",
+    "request_id": "req_01may2damaekea8g0t3r2g4zf4",
+    "cost_usd": 0.00046080000000000003
+  },
+  {
+    "key": "48bf9763d99ff943",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1011",
+    "explanation": "The message fails to name the specific item or identify what is missing, as it only provides a calculation and a generic reference to 'order' without specifying the goods or services involved.",
+    "verdict": "not clear",
+    "request_id": "req_01may2dh4bekgbfyah7gwy1f61",
+    "cost_usd": 0.0004984000000000001
+  },
+  {
+    "key": "6cfe05ae0fb7f514",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1016",
+    "explanation": "The message uses the symbol '≈' and the term 'order' without defining them, making it unclear to a person who does not know the specific program or context.",
+    "verdict": "not clear",
+    "request_id": "req_01may2dqdwebdrp9g7fm6fmckf",
+    "cost_usd": 0.00047840000000000003
+  },
+  {
+    "key": "960dac334dfe1b0d",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1017",
+    "explanation": "The message does not provide both numbers that were compared to justify the decision, as it lists the unit price and quantity but omits the total calculated amount or the specific order total for comparison.",
+    "verdict": "not clear",
+    "request_id": "req_01may2dxv4esqrmhbqwek74xxq",
+    "cost_usd": 0.0004944
+  },
+  {
+    "key": "c47b9dc37c638836",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1019",
+    "explanation": "The message does not name the specific item, missing information, or other invoice that matters, failing question 2.",
+    "verdict": "not clear",
+    "request_id": "req_01may2e4b6e5mbxzmwqm753ek6",
+    "cost_usd": 0.0004136
+  },
+  {
+    "key": "57f6f420699aef3d",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "KF-1022",
+    "explanation": "The message does not name the specific item, missing information, or other invoice that requires human intervention, failing question 2.",
+    "verdict": "not clear",
+    "request_id": "req_01may2eavbezqtn2na2ypsv86s",
+    "cost_usd": 0.0004224
+  },
+  {
+    "key": "91baaa0ad6d1fe98",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1001",
+    "explanation": "The message fails to name the specific item or identify what is missing, only providing a calculation that matches the total.",
+    "verdict": "not clear",
+    "request_id": "req_01may2ehepeecrcj3rx9ebv57c",
+    "cost_usd": 0.0004464
+  },
+  {
+    "key": "2ac1105aef7c3737",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1003",
+    "explanation": "The message fails to name the specific item or identify what is missing, as it only provides a calculation and a generic reference to 'order' without specifying the goods or services involved.",
+    "verdict": "not clear",
+    "request_id": "req_01may2eqtxe49bqkz4j4zmz17s",
+    "cost_usd": 0.0004984000000000001
+  },
+  {
+    "key": "128c75a1cfccd762",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1005",
+    "explanation": "The message fails to provide both numbers that were compared (it gives the unit price and quantity but not the total or the specific PO reference number to verify against), so the clerk cannot independently check the calculation or the match.",
+    "verdict": "not clear",
+    "request_id": "req_01may2eyese7br6xsgxr9nsp8k",
+    "cost_usd": 0.0005264000000000001
+  },
+  {
+    "key": "fae078b24092b579",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1006",
+    "explanation": "The message fails to explain why the decision was made, as it only states an action without providing the underlying reason or context.",
+    "verdict": "not clear",
+    "request_id": "req_01may2f4ypes79ay61zcehxt8x",
+    "cost_usd": 0.0004464
+  },
+  {
+    "key": "1e6a13cf34b988f2",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1008",
+    "explanation": "The message fails to name the specific item or identify what is missing, making it unclear to a clerk who has not seen the purchase order.",
+    "verdict": "not clear",
+    "request_id": "req_01may2fbdgeg398f4ye0kgaxas",
+    "cost_usd": 0.00046719999999999997
+  },
+  {
+    "key": "e3a435909e6220e4",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1010",
+    "explanation": "The message explicitly names the specific items (quantities) and provides both the invoice and order prices for comparison, satisfying the requirements for clarity.",
+    "verdict": "clear",
+    "request_id": "req_01may2fhqseks8rqsm7mbyv2ge",
+    "cost_usd": 0.00047440000000000004
+  },
+  {
+    "key": "eaec4406a7d5267c",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1012",
+    "explanation": "The message uses internal variable names like 'unit_price' and 'order_price' which a person unfamiliar with the specific system might not understand, failing question 4.",
+    "verdict": "not clear",
+    "request_id": "req_01may2fr5hex6a5az39xzc6s2b",
+    "cost_usd": 0.0004936000000000001
+  },
+  {
+    "key": "2597ed5d51bf6d69",
+    "rubric": "53c92f0d90ee08ca",
+    "id": "LT-1014",
+    "explanation": "The message fails to name the specific item or invoice, using only generic variable names like 'qty12' and 'unit_price2400' which are not understandable to a person unfamiliar with the internal program.",
+    "verdict": "not clear",
+    "request_id": "req_01may2fymye3hr8bh860b85tw0",
+    "cost_usd": 0.000512
+  }
+]

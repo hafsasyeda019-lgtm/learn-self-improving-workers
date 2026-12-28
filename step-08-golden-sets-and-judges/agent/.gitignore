@@ -1,0 +1,6 @@
+# Made by each run. They stay on this computer.
+traces/
+sessions/
+approvals.csv
+# The lock file for the test host on this computer. agent.lock.json is committed.
+agent.lock.laptop.json

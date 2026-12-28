@@ -1,0 +1,7 @@
+{
+  "runs_per_case": 5,
+  "wrong_bills_approved": 0,
+  "good_bills_held_percent": 5,
+  "mistakes_per_case": 0,
+  "judge_agreement_percent": 80
+}

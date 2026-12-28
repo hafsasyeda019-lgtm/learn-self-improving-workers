@@ -1,0 +1,59 @@
+# Step 08: the release gate. It marks the saved answers of the eval and fails below evals/target.json,
+# and it fails when any commit holds a key, a token or a connection string.
+#
+# The worker itself runs on my computer ("npm run eval"), because a full eval needs more requests than
+# the free plan allows in a day (NOTES.md, Decisions). An answer only counts for the exact prompt, tools,
+# model and checks it was made with, so a changed worker fails here until it has been asked again.
+name: step-08 eval
+on:
+  push:
+    paths: ["step-08-golden-sets-and-judges/**", ".github/workflows/step-08-eval.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: step-08-golden-sets-and-judges
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: step-08-golden-sets-and-judges/agent
+      - run: npm ci --ignore-scripts
+        working-directory: step-08-golden-sets-and-judges/evals
+      - name: The eval's own tests, and the wall around the sealed cases
+        run: npm test
+        working-directory: step-08-golden-sets-and-judges/evals
+      - name: The code check's tests
+        run: npm test
+        working-directory: step-08-golden-sets-and-judges/agent
+      - name: Is this worker good enough to release?
+        run: npm run eval:score
+        working-directory: step-08-golden-sets-and-judges/evals
+      - name: Show the report
+        if: always()
+        run: cat eval-report.md >> "$GITHUB_STEP_SUMMARY"
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS: 8.30.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Every commit, because a secret that was deleted later is still public.
+          fetch-depth: 0
+      - name: Get gitleaks and check that it is the published file
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS}/gitleaks_${GITLEAKS}_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP" gitleaks
+          rm gitleaks.tar.gz
+      - name: Look for secrets in every commit
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose --config step-08-golden-sets-and-judges/evals/gitleaks.toml .'

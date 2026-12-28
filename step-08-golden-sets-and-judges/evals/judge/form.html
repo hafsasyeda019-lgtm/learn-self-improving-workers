@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Is the message clear?</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #1c1c1c; background: #fff; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 20px; margin: 16px 0; }
+  .message { font-size: 22px; margin: 12px 0; overflow-wrap: anywhere; }
+  .label { color: #555; font-size: 16px; }
+  button { font: inherit; padding: 12px 22px; border-radius: 8px; border: 1px solid #888; background: #f4f4f4; cursor: pointer; margin: 0 8px 8px 0; }
+  input { font: inherit; width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #aaa; border-radius: 8px; margin: 12px 0; }
+</style>
+<h1>Is the message clear?</h1>
+<p>You are the clerk. You have the bill in front of you, but not the order. Can you understand <b>why</b> it got this decision?</p>
+<div id="app"></div>
+<script>
+const messages = /*MESSAGES*/[];
+const grades = JSON.parse(localStorage.getItem("grades") ?? "[]").filter((g) => messages.some((m) => m.key === g.key));
+const app = document.getElementById("app");
+const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
+function show() {
+  localStorage.setItem("grades", JSON.stringify(grades));
+  const m = messages[grades.length];
+  if (!m) {
+    const save = el("button", "Save my grades");
+    save.onclick = () => el("a", "", { href: URL.createObjectURL(new Blob([JSON.stringify(grades, null, 2) + "\n"], { type: "application/json" })), download: "my-grades.json" }).click();
+    app.replaceChildren(el("p", `Done. All ${messages.length} are graded.`), save);
+    return;
+  }
+  const card = el("div", "", { className: "card" });
+  const amount = m.amount === null ? "" : m.decision === "match" ? ` - pay Rs ${m.amount}` : ` - Rs ${m.amount} too much`;
+  card.append(el("div", `Decision: ${m.decision}${amount}`, { className: "label" }), el("div", m.message, { className: "message" }));
+  const why = el("input", "", { placeholder: "Why not clear? (you can leave this empty)" });
+  const grade = (clear) => () => { grades.push({ ...m, clear, ...(why.value.trim() ? { why: why.value.trim() } : {}) }); show(); };
+  const back = el("button", "Back", { disabled: grades.length === 0, onclick: () => { grades.pop(); show(); } });
+  app.replaceChildren(el("p", `${grades.length + 1} of ${messages.length}`), card, el("button", "Clear", { onclick: grade(true) }), el("button", "Not clear", { onclick: grade(false) }), back, why);
+}
+show();
+</script>
+</html>

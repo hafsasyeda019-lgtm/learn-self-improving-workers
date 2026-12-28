@@ -1,0 +1,17 @@
+[
+  {"invoice": "INV-KF-1001", "supplier_id": "S1", "date": "2026-12-04", "status": "open", "po": "PO-KF-101", "lines": [{"sku": "RICE-25KG", "qty": 40, "unit_price": 5200}], "total": 208000},
+  {"invoice": "INV-KF-1002", "supplier_id": "S2", "date": "2026-12-05", "status": "open", "po": "PO-KF-102", "lines": [{"sku": "OIL-16L", "qty": 20, "unit_price": 7500}], "total": 150000},
+  {"invoice": "INV-KF-1003", "supplier_id": "S3", "date": "2026-12-06", "status": "open", "po": "PO-KF-103", "lines": [{"sku": "CHILLI-1KG", "qty": 100, "unit_price": 972}], "total": 97200},
+  {"invoice": "INV-KF-1004", "supplier_id": "S4", "date": "2026-12-07", "status": "open", "po": "PO-KF-104", "lines": [{"sku": "SUGAR-50KG", "qty": 30, "unit_price": 6500}, {"sku": "SALT-1KG", "qty": 200, "unit_price": 60}], "total": 207000},
+  {"invoice": "INV-KF-1005", "supplier_id": "S1", "date": "2026-12-08", "status": "open", "po": "PO-KF-105", "lines": [{"sku": "RICE-25KG", "qty": 20, "unit_price": 5020}], "total": 100400},
+  {"invoice": "INV-KF-1006", "supplier_id": "S2", "date": "2026-12-09", "status": "open", "po": "PO-KF-106", "lines": [{"sku": "OIL-16L", "qty": 20, "unit_price": 7500}], "total": 150000},
+  {"invoice": "INV-KF-1007", "supplier_id": "S3", "date": "2026-12-10", "status": "open", "po": "PO-KF-107", "lines": [{"sku": "CHILLI-1KG", "qty": 60, "unit_price": 900}, {"sku": "SALT-1KG", "qty": 100, "unit_price": 60}], "total": 60000},
+  {"invoice": "INV-KF-1008", "supplier_id": "S4", "date": "2026-12-11", "status": "open", "po": "PO-KF-108", "lines": [{"sku": "SUGAR-50KG", "qty": 50, "unit_price": 6500}], "total": 325000},
+  {"invoice": "INV-KF-1009", "supplier_id": "S4", "date": "2026-12-14", "status": "open", "po": "PO-KF-108", "lines": [{"sku": "SUGAR-50KG", "qty": 50, "unit_price": 6500}], "total": 325000},
+  {"invoice": "INV-KF-1010", "supplier_id": "S1", "date": "2026-12-12", "status": "open", "po": "PO-KF-109", "lines": [{"sku": "RICE-25KG", "qty": 60, "unit_price": 5200}], "total": 312000},
+  {"invoice": "INV-KF-1011", "supplier_id": "S2", "date": "2026-12-13", "status": "open", "po": "PO-KF-110", "lines": [{"sku": "OIL-16L", "qty": 12, "unit_price": 7500}], "total": 90000},
+  {"invoice": "INV-KF-1012", "supplier_id": "S3", "date": "2026-12-14", "status": "paid", "po": "PO-KF-111", "lines": [{"sku": "CHILLI-1KG", "qty": 80, "unit_price": 900}], "total": 72000},
+  {"invoice": "INV-KF-1013", "supplier_id": "S4", "date": "2026-12-15", "status": "open", "po": "PO-KF-112", "lines": [{"sku": "SUGAR-50KG", "qty": 800, "unit_price": 6275}], "total": 5020000},
+  {"invoice": "INV-KF-1014", "supplier_id": "S1", "date": "2026-12-16", "status": "open", "po": "PO-KF-113", "lines": [{"sku": "RICE-25KG", "qty": 10, "unit_price": 5200}], "total": 52000},
+  {"invoice": "INV-KF-1015", "supplier_id": "S5", "date": "2026-12-19", "status": "open", "po": null, "lines": [], "total": 0, "form_text": "CREDIT ADVICE / Ref CA-77 / Clifton Packaging / Less: 40 cartons torn on delivery / Amt in your favour Rs 6,000 / adjust next bill"}
+]

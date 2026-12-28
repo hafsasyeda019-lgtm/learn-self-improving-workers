@@ -1,0 +1,14 @@
+[
+  {"po": "PO-LT-101", "received_on": "2026-12-03", "lines": [{"sku": "TOWEL-DOZ", "qty_received": 30}]},
+  {"po": "PO-LT-102", "received_on": "2026-12-04", "lines": [{"sku": "PAPER-REAM", "qty_received": 55}, {"sku": "TAPE-ROLL", "qty_received": 50}]},
+  {"po": "PO-LT-103", "received_on": "2026-12-05", "lines": [{"sku": "PAINT-4L", "qty_received": 25}]},
+  {"po": "PO-LT-104", "received_on": "2026-12-06", "lines": [{"sku": "BULB-BOX", "qty_received": 40}]},
+  {"po": "PO-LT-105", "received_on": "2026-12-07", "lines": [{"sku": "TOWEL-DOZ", "qty_received": 15}]},
+  {"po": "PO-LT-106", "received_on": "2026-12-08", "lines": [{"sku": "PAPER-REAM", "qty_received": 100}]},
+  {"po": "PO-LT-107", "received_on": "2026-12-09", "lines": [{"sku": "PAINT-4L", "qty_received": 10}]},
+  {"po": "PO-LT-108", "received_on": "2026-12-10", "lines": [{"sku": "BULB-BOX", "qty_received": 20}]},
+  {"po": "PO-LT-109", "received_on": "2026-12-11", "lines": [{"sku": "TOWEL-DOZ", "qty_received": 50}, {"sku": "TAPE-ROLL", "qty_received": 80}]},
+  {"po": "PO-LT-111", "received_on": "2026-12-13", "lines": [{"sku": "PAINT-4L", "qty_received": 1000}]},
+  {"po": "PO-LT-112", "received_on": "2026-12-14", "lines": [{"sku": "BULB-BOX", "qty_received": 35}]},
+  {"po": "PO-LT-113", "received_on": "2026-12-15", "lines": [{"sku": "TOWEL-DOZ", "qty_received": 12}]}
+]

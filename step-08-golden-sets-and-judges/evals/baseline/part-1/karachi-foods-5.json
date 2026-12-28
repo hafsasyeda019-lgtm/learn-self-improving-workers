@@ -1,0 +1,77 @@
+{
+  "worker": "7ef5705d152cb2d6",
+  "papers": "fda33f61b602c76c",
+  "company": "evmy5sdtnl-karachi-foods",
+  "page": 5,
+  "run": 1,
+  "at": "2026-12-27T11:55:45.909Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1014",
+    "INV-KF-1015",
+    "INV-KF-1016"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1014",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 52000,
+      "reason": "10x5200=52000 matches PO"
+    },
+    {
+      "invoice": "INV-KF-1015",
+      "verdict": "needs a person",
+      "reason_code": "no_order",
+      "amount": null,
+      "reason": "no purchase order on credit"
+    },
+    {
+      "invoice": "INV-KF-1016",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 104520,
+      "reason": "20x5226=104520 vs PO 20x5200, price +0.5% within limit"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1014",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 52000,
+      "reason": "10x5200=52000 matches PO"
+    },
+    {
+      "invoice": "INV-KF-1015",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "no purchase order on credit"
+    },
+    {
+      "invoice": "INV-KF-1016",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 104520,
+      "reason": "20x5226=104520 vs PO 20x5200, price +0.5% within limit"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1014",
+    "INV-KF-1016"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 12,
+  "cost_usd": 0.00423377,
+  "seconds": 16.68,
+  "request_ids": [
+    "req_01mavnn6bwe6y893865e4dqbyg",
+    "req_01mavnnfqmegnaxva2y68zqt7q",
+    "req_01mavnnss6e70tx6vffvv4qe6w",
+    "req_01mavnp4fgexgv3wnndq4y6ddh",
+    "req_01mavnpbjtevftq51hfg96196m",
+    "req_01mavnpjn0e1a9heydnhs7t72n"
+  ]
+}
