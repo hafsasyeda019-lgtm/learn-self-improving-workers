@@ -1,10 +1,10 @@
 {
-  "worker_version": "0f982940f73ebca2",
-  "at": "2026-12-28T10:10:01.194Z",
+  "worker_version": "0e483fc9dd438134",
+  "at": "2026-12-31T12:43:03.080Z",
   "tried": 78,
   "refused": 78,
   "worker": {
     "asked": 2,
-    "refused": 1
+    "refused": 2
   }
 }

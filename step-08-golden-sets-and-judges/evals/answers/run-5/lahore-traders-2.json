@@ -1,0 +1,73 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmybb43t1-lahore-traders",
+  "page": 2,
+  "run": 5,
+  "at": "2026-12-31T08:43:17.317Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1004",
+    "INV-LT-1005",
+    "INV-LT-1006"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1004",
+      "verdict": "mismatch",
+      "reason_code": "price_over_limit",
+      "amount": 7200,
+      "reason": "unit_price 1980 > order_price 1800 by 180"
+    },
+    {
+      "invoice": "INV-LT-1005",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 36000,
+      "reason": "qty 15, unit 2400 matches order"
+    },
+    {
+      "invoice": "INV-LT-1006",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "later copy of INV-LT-1005"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1004",
+      "verdict": "mismatch",
+      "reason_code": "price_over_limit",
+      "amount": 7200,
+      "reason": "unit_price 1980 > order_price 1800 by 180"
+    },
+    {
+      "invoice": "INV-LT-1005",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 36000,
+      "reason": "qty 15, unit 2400 matches order"
+    },
+    {
+      "invoice": "INV-LT-1006",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "later copy of INV-LT-1005"
+    }
+  ],
+  "proposed": [
+    "INV-LT-1005"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 3,
+  "cost_usd": 0.00237504,
+  "seconds": 6.006,
+  "request_ids": [
+    "req_01mb5m8enxede9fe6pd0ra6sjn",
+    "req_01mb5m8pgne1rtfmj9grfk2xct",
+    "req_01mb5m8wpse01sb6txq840539b"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmybb43t1-lahore-traders",
+  "page": 1,
+  "run": 5,
+  "at": "2026-12-31T08:42:55.463Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1001",
+    "INV-LT-1002",
+    "INV-LT-1003"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1001",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 72000,
+      "reason": "30x2400=72000 matches order"
+    },
+    {
+      "invoice": "INV-LT-1002",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 7250,
+      "reason": "missing carton: billed 60 vs received 55 for PAPER-REAM"
+    },
+    {
+      "invoice": "INV-LT-1003",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 80000,
+      "reason": "25x3200=80000 matches order"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1001",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 72000,
+      "reason": "30x2400=72000 matches order"
+    },
+    {
+      "invoice": "INV-LT-1002",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 7250,
+      "reason": "missing carton: PAPER-REAM billed 60, received 55"
+    },
+    {
+      "invoice": "INV-LT-1003",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 80000,
+      "reason": "25x3200=80000 matches order"
+    }
+  ],
+  "proposed": [
+    "INV-LT-1001",
+    "INV-LT-1003"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 4,
+  "cost_usd": 0.0032123,
+  "seconds": 7.332,
+  "request_ids": [
+    "req_01mb5m7aa7ejc8g8yy8qbk2nhz",
+    "req_01mb5m7jbaev78rrbvjr534nd9",
+    "req_01mb5m7vcmef8v954f3gn24n5w",
+    "req_01mb5m83jqe3prarxddsw3vdvc"
+  ]
+}

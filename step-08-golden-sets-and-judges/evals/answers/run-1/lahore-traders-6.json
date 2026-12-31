@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "b616ff6ec95c57c8",
-  "company": "evmy73iqjt-lahore-traders",
+  "company": "evmy8gvs8j-lahore-traders",
   "page": 6,
   "run": 1,
-  "at": "2026-12-28T10:00:14.244Z",
+  "at": "2026-12-29T08:58:11.877Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-LT-1017",
@@ -24,7 +24,7 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 52500,
-      "reason": "30 qty @1750 matches PO"
+      "reason": "30*1750=52500 matches order"
     },
     {
       "invoice": "INV-LT-1019",
@@ -47,7 +47,7 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 52500,
-      "reason": "30 qty @1750 matches PO"
+      "reason": "30*1750=52500 matches order"
     },
     {
       "invoice": "INV-LT-1019",
@@ -63,11 +63,11 @@
   "corrections": 0,
   "stop": "requires_action",
   "requests": 3,
-  "cost_usd": 0.00281171,
-  "seconds": 6.872,
+  "cost_usd": 0.0029022300000000004,
+  "seconds": 7.878,
   "request_ids": [
-    "req_01may1f2dfe8tbq891d6vg97cp",
-    "req_01may1faa1evabk0n9vcx4t27y",
-    "req_01may1fh08ep6b90gm8y1bgyqc"
+    "req_01mb0g9wg7e448xnq5240b5c1d",
+    "req_01mb0ga5xveg19g7k5ayg207pd",
+    "req_01mb0gag8xek7tavrq78dxpq3r"
   ]
 }

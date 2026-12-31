@@ -40,13 +40,14 @@ export interface CaseRun {
   cost: number;
   first: Cause | undefined;
   final: Cause | undefined;
+  firstRow?: Row | undefined;
   row: Row | undefined;
 }
 export function scorePage(cases: Case[], answer: Answer): CaseRun[] {
   return cases.map((c) => {
     const find = (rows: Row[]) => rows.find((r) => r.invoice === c.paper);
     const row = find(answer.final);
-    return { case: c, run: answer.run, cost: answer.cost_usd / cases.length, first: causeOf(find(answer.first), c.expected), final: causeOf(row, c.expected, answer.proposed.includes(c.paper)), row };
+    return { case: c, run: answer.run, cost: answer.cost_usd / cases.length, first: causeOf(find(answer.first), c.expected), final: causeOf(row, c.expected, answer.proposed.includes(c.paper)), firstRow: find(answer.first), row };
   });
 }
 

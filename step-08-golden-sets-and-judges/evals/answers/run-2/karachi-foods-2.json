@@ -1,0 +1,75 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmy8gvs8j-karachi-foods",
+  "page": 2,
+  "run": 2,
+  "at": "2026-12-29T09:03:23.501Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1004",
+    "INV-KF-1005",
+    "INV-KF-1006"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1004",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 207000,
+      "reason": "30x6500=195000,200x60=12000 total 207000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1005",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 100400,
+      "reason": "20x5020=100400 price 0.4% above order, within limits"
+    },
+    {
+      "invoice": "INV-KF-1006",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 22500,
+      "reason": "missing carton: billed 20 > received 17, excess 22500"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1004",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 207000,
+      "reason": "30x6500=195000,200x60=12000 total 207000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1005",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 100400,
+      "reason": "20x5020=100400 price 0.4% above order, within limits"
+    },
+    {
+      "invoice": "INV-KF-1006",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 22500,
+      "reason": "missing carton: OIL-16L billed 20, received 17"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1004",
+    "INV-KF-1005"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 4,
+  "cost_usd": 0.0031747399999999997,
+  "seconds": 7.461,
+  "request_ids": [
+    "req_01mb0gkjqmejssek0dhe2q6f8k",
+    "req_01mb0gktyve58tzsgjs4nqtgpn",
+    "req_01mb0gm142eppr3cfhg4vah00t",
+    "req_01mb0gm7pmedbavj34ft5nkb28"
+  ]
+}

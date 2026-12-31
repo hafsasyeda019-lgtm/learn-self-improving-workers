@@ -1,0 +1,70 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmy9vbx65-karachi-foods",
+  "page": 7,
+  "run": 3,
+  "at": "2026-12-30T08:31:02.747Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1020",
+    "INV-KF-1021",
+    "INV-KF-1022"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1020",
+      "verdict": "needs a person",
+      "reason_code": "not_on_order",
+      "amount": null,
+      "reason": "order_price null for TEA-1KG"
+    },
+    {
+      "invoice": "INV-KF-1021",
+      "verdict": "needs a person",
+      "reason_code": "wrong_total",
+      "amount": null,
+      "reason": "line sum 6000 != total 6600"
+    },
+    {
+      "invoice": "INV-KF-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit paper on supplier form"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1020",
+      "verdict": "needs a person",
+      "reason_code": "not_on_order",
+      "amount": null,
+      "reason": "order_price null for TEA-1KG"
+    },
+    {
+      "invoice": "INV-KF-1021",
+      "verdict": "needs a person",
+      "reason_code": "wrong_total",
+      "amount": null,
+      "reason": "line sum 6000 != total 6600. Code check: the lines add up to Rs 6000, the supplier wrote Rs 6600, a difference of Rs 600"
+    },
+    {
+      "invoice": "INV-KF-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit paper on supplier form"
+    }
+  ],
+  "proposed": [],
+  "corrections": 0,
+  "stop": "end_turn",
+  "requests": 2,
+  "cost_usd": 0.0017624000000000003,
+  "seconds": 5.181,
+  "request_ids": [
+    "req_01mb315a3xehqvbp0hv77skk3a",
+    "req_01mb315j4kedybeh9crpvat08p"
+  ]
+}

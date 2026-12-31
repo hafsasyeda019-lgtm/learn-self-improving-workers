@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "fda33f61b602c76c",
-  "company": "evmy73iqjt-karachi-foods",
+  "company": "evmy7e9v59-karachi-foods",
   "page": 5,
   "run": 1,
-  "at": "2026-12-28T09:54:23.902Z",
+  "at": "2026-12-28T14:52:47.724Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-KF-1014",
@@ -17,21 +17,21 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 52000,
-      "reason": "qty10=received10, unit5200=order5200"
+      "reason": "qty 10=received10, unit_price 5200=order_price"
     },
     {
       "invoice": "INV-KF-1015",
       "verdict": "needs a person",
       "reason_code": "supplier_form",
       "amount": null,
-      "reason": "credit paper, supplier form"
+      "reason": "credit on supplier's own form"
     },
     {
       "invoice": "INV-KF-1016",
       "verdict": "match",
       "reason_code": "within_limits",
       "amount": 104520,
-      "reason": "qty20=received20, unit5226≈order5200 (+0.5%)"
+      "reason": "qty 20=received20, unit_price 5226 within 0.5% of order_price"
     }
   ],
   "final": [
@@ -40,21 +40,21 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 52000,
-      "reason": "qty10=received10, unit5200=order5200"
+      "reason": "qty 10=received10, unit_price 5200=order_price"
     },
     {
       "invoice": "INV-KF-1015",
       "verdict": "needs a person",
       "reason_code": "supplier_form",
       "amount": null,
-      "reason": "credit paper, supplier form"
+      "reason": "credit on supplier's own form"
     },
     {
       "invoice": "INV-KF-1016",
       "verdict": "match",
       "reason_code": "within_limits",
       "amount": 104520,
-      "reason": "qty20=received20, unit5226≈order5200 (+0.5%)"
+      "reason": "qty 20=received20, unit_price 5226 within 0.5% of order_price"
     }
   ],
   "proposed": [
@@ -64,12 +64,12 @@
   "corrections": 0,
   "stop": "requires_action",
   "requests": 4,
-  "cost_usd": 0.00321152,
-  "seconds": 6.718,
+  "cost_usd": 0.0031482800000000003,
+  "seconds": 6.758,
   "request_ids": [
-    "req_01may1438vebc82fc0yw4g6639",
-    "req_01may14b4gepav5h5w2jv25sn2",
-    "req_01may14hd4edebn380egan4jfz",
-    "req_01may14t8re63bdqz92m160zgx"
+    "req_01mayj6myfef99z52nhfmx495d",
+    "req_01mayj6wy2ejg8pnswcvt71m0w",
+    "req_01mayj737kem3ar1kvh4v42vk1",
+    "req_01mayj797zehmbtazjyeqg089q"
   ]
 }

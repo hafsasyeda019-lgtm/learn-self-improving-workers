@@ -1,0 +1,73 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmy9vbx65-lahore-traders",
+  "page": 6,
+  "run": 3,
+  "at": "2026-12-30T08:34:06.916Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1017",
+    "INV-LT-1018",
+    "INV-LT-1019"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1017",
+      "verdict": "mismatch",
+      "reason_code": "extra_over_limit",
+      "amount": 5012,
+      "reason": "extra 5012 (14*358) exceeds Rs5000"
+    },
+    {
+      "invoice": "INV-LT-1018",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 52500,
+      "reason": "qty30 unit_price1750 <= order_price1800"
+    },
+    {
+      "invoice": "INV-LT-1019",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 17600,
+      "reason": "missing carton: billed 40 vs received 36"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1017",
+      "verdict": "mismatch",
+      "reason_code": "extra_over_limit",
+      "amount": 5012,
+      "reason": "extra 5012 (14*358) exceeds Rs5000"
+    },
+    {
+      "invoice": "INV-LT-1018",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 52500,
+      "reason": "qty30 unit_price1750 <= order_price1800"
+    },
+    {
+      "invoice": "INV-LT-1019",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 17600,
+      "reason": "missing carton: TOWEL-DOZ billed 40, received 36"
+    }
+  ],
+  "proposed": [
+    "INV-LT-1018"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 3,
+  "cost_usd": 0.00311638,
+  "seconds": 6.165,
+  "request_ids": [
+    "req_01mb31an08ev2tk29vccv35bhw",
+    "req_01mb31awvdesvshk949edx3znh",
+    "req_01mb31b37ve2xspzjqwfqk8bdz"
+  ]
+}

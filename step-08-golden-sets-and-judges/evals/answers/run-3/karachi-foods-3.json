@@ -1,0 +1,75 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmy9vbx65-karachi-foods",
+  "page": 3,
+  "run": 3,
+  "at": "2026-12-30T08:28:52.828Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1007",
+    "INV-KF-1008",
+    "INV-KF-1009"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1007",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 60000,
+      "reason": "CHILLI-1KG qty60 price900=order, SALT-1KG qty100 price60=order"
+    },
+    {
+      "invoice": "INV-KF-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 325000,
+      "reason": "SUGAR-50KG qty50 price6500=order"
+    },
+    {
+      "invoice": "INV-KF-1009",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "later copy of INV-KF-1008"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1007",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 60000,
+      "reason": "CHILLI-1KG qty60 price900=order, SALT-1KG qty100 price60=order"
+    },
+    {
+      "invoice": "INV-KF-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 325000,
+      "reason": "SUGAR-50KG qty50 price6500=order"
+    },
+    {
+      "invoice": "INV-KF-1009",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "later copy of INV-KF-1008"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1007",
+    "INV-KF-1008"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 4,
+  "cost_usd": 0.00331738,
+  "seconds": 7.474,
+  "request_ids": [
+    "req_01mb310sq4e35b687crh7dtay6",
+    "req_01mb3111sve53rthw0k0csd6qt",
+    "req_01mb31185gejprhpnf3z2teekf",
+    "req_01mb311e7yebrseybk0p35z66r"
+  ]
+}

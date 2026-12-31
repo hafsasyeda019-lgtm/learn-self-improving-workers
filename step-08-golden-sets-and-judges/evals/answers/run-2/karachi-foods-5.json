@@ -1,0 +1,75 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmy8gvs8j-karachi-foods",
+  "page": 5,
+  "run": 2,
+  "at": "2026-12-29T09:04:57.927Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1014",
+    "INV-KF-1015",
+    "INV-KF-1016"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1014",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 52000,
+      "reason": "qty 10=received 10, unit_price 5200=order_price 5200"
+    },
+    {
+      "invoice": "INV-KF-1015",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit note, no purchase order, supplier's own form"
+    },
+    {
+      "invoice": "INV-KF-1016",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 104520,
+      "reason": "qty 20=received 20, unit_price 5226 within 0.5% of order_price 5200"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1014",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 52000,
+      "reason": "qty 10=received 10, unit_price 5200=order_price 5200"
+    },
+    {
+      "invoice": "INV-KF-1015",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit note, no purchase order, supplier's own form"
+    },
+    {
+      "invoice": "INV-KF-1016",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 104520,
+      "reason": "qty 20=received 20, unit_price 5226 within 0.5% of order_price 5200"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1014",
+    "INV-KF-1016"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 4,
+  "cost_usd": 0.00301724,
+  "seconds": 7.059,
+  "request_ids": [
+    "req_01mb0gpde9efps2hw31ca1h9tn",
+    "req_01mb0gpnhkefdt6r133s395ynm",
+    "req_01mb0gpvpsep1tfmsmqee19fjy",
+    "req_01mb0gq3szejj8phv5dw8ez5qt"
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "b616ff6ec95c57c8",
-  "company": "evmy73iqjt-lahore-traders",
+  "company": "evmy8gvs8j-lahore-traders",
   "page": 5,
   "run": 1,
-  "at": "2026-12-28T09:59:47.737Z",
+  "at": "2026-12-29T08:57:36.371Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-LT-1014",
@@ -17,21 +17,21 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 28800,
-      "reason": "qty12=received12, unit_price2400=order_price"
+      "reason": "qty12=received12, price2400=order2400"
     },
     {
       "invoice": "INV-LT-1015",
       "verdict": "needs a person",
       "reason_code": "supplier_form",
       "amount": null,
-      "reason": "credit"
+      "reason": "credit note, no purchase order"
     },
     {
       "invoice": "INV-LT-1016",
       "verdict": "mismatch",
       "reason_code": "price_over_limit",
       "amount": 400,
-      "reason": "unit 1458>order 1450 by 8 (>0.5%)"
+      "reason": "unit 1458 > order 1450 by 8 (>0.5%)"
     }
   ],
   "final": [
@@ -40,21 +40,21 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 28800,
-      "reason": "qty12=received12, unit_price2400=order_price"
+      "reason": "qty12=received12, price2400=order2400"
     },
     {
       "invoice": "INV-LT-1015",
       "verdict": "needs a person",
       "reason_code": "supplier_form",
       "amount": null,
-      "reason": "credit"
+      "reason": "credit note, no purchase order"
     },
     {
       "invoice": "INV-LT-1016",
       "verdict": "mismatch",
       "reason_code": "price_over_limit",
       "amount": 400,
-      "reason": "unit 1458>order 1450 by 8 (>0.5%)"
+      "reason": "unit 1458 > order 1450 by 8 (>0.5%)"
     }
   ],
   "proposed": [
@@ -63,11 +63,11 @@
   "corrections": 0,
   "stop": "requires_action",
   "requests": 3,
-  "cost_usd": 0.002408,
-  "seconds": 6.161,
+  "cost_usd": 0.00277857,
+  "seconds": 6.565,
   "request_ids": [
-    "req_01may1ecz4eemrms8nssa94kgv",
-    "req_01may1en7qe8nv690qr6f8dj57",
-    "req_01may1evc8epmbqfm8w8x1rv52"
+    "req_01mb0g87y4eyfsbrehq1r3vfdc",
+    "req_01mb0g8g09esta5zz4j3mxn02r",
+    "req_01mb0g946cevea2zz7krakksk6"
   ]
 }

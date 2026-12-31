@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "fda33f61b602c76c",
-  "company": "evmy73iqjt-karachi-foods",
+  "company": "evmy79w85l-karachi-foods",
   "page": 2,
   "run": 1,
-  "at": "2026-12-28T09:52:41.428Z",
+  "at": "2026-12-28T12:49:54.099Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-KF-1004",
@@ -17,21 +17,21 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 207000,
-      "reason": "30*6500=195000, 200*60=12000, total=207000"
+      "reason": "30*6500=195000,200*60=12000 total=207000"
     },
     {
       "invoice": "INV-KF-1005",
       "verdict": "match",
       "reason_code": "within_limits",
       "amount": 100400,
-      "reason": "20*5020=100400, unit price +0.4% within limit"
+      "reason": "20*5020=100400, unit price 5020 within 0.5% of order 5000"
     },
     {
       "invoice": "INV-KF-1006",
       "verdict": "mismatch",
       "reason_code": "short_delivery",
       "amount": 22500,
-      "reason": "missing carton: billed 20 > received 17, excess 22500"
+      "reason": "missing carton: billed 20 > received 17"
     }
   ],
   "final": [
@@ -40,14 +40,14 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 207000,
-      "reason": "30*6500=195000, 200*60=12000, total=207000"
+      "reason": "30*6500=195000,200*60=12000 total=207000"
     },
     {
       "invoice": "INV-KF-1005",
       "verdict": "match",
       "reason_code": "within_limits",
       "amount": 100400,
-      "reason": "20*5020=100400, unit price +0.4% within limit"
+      "reason": "20*5020=100400, unit price 5020 within 0.5% of order 5000"
     },
     {
       "invoice": "INV-KF-1006",
@@ -64,12 +64,12 @@
   "corrections": 0,
   "stop": "requires_action",
   "requests": 4,
-  "cost_usd": 0.00340932,
-  "seconds": 7.196,
+  "cost_usd": 0.00346977,
+  "seconds": 7.602,
   "request_ids": [
-    "req_01may10tz2eegryn9vas9m7kmg",
-    "req_01may1130qerjre3hb5e4y0dzn",
-    "req_01may1199teehvt7z5n2wj3tq8",
-    "req_01may11s49ecb80zn5hcr1qk2p"
+    "req_01mayb5hyaep6rqznsmr8sf9ek",
+    "req_01mayb5t1re0xb3b4e5reaw828",
+    "req_01mayb6004ef8s69hxn6w3tq7x",
+    "req_01mayb6657ecqsfjqjsze8eaqk"
   ]
 }

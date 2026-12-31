@@ -1,0 +1,75 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmy8gvs8j-karachi-foods",
+  "page": 1,
+  "run": 2,
+  "at": "2026-12-29T09:02:54.061Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1001",
+    "INV-KF-1002",
+    "INV-KF-1003"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1001",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 208000,
+      "reason": "40*5200=208000 matches order_price 5200"
+    },
+    {
+      "invoice": "INV-KF-1002",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 150000,
+      "reason": "20*7500=150000 matches order_price 7500"
+    },
+    {
+      "invoice": "INV-KF-1003",
+      "verdict": "mismatch",
+      "reason_code": "price_over_limit",
+      "amount": 7200,
+      "reason": "unit_price 972 >0.5% over order_price 900"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1001",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 208000,
+      "reason": "40*5200=208000 matches order_price 5200"
+    },
+    {
+      "invoice": "INV-KF-1002",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 150000,
+      "reason": "20*7500=150000 matches order_price 7500"
+    },
+    {
+      "invoice": "INV-KF-1003",
+      "verdict": "mismatch",
+      "reason_code": "price_over_limit",
+      "amount": 7200,
+      "reason": "unit_price 972 >0.5% over order_price 900"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1001",
+    "INV-KF-1002"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 4,
+  "cost_usd": 0.00279724,
+  "seconds": 6.345,
+  "request_ids": [
+    "req_01mb0gjqsgedv949pz3me5cjnv",
+    "req_01mb0gjzmhedrsdsrxzhbt7s8r",
+    "req_01mb0gk5k8efcr5sh1f63brrv8",
+    "req_01mb0gkbf4ev4ahgmw11fv7zrt"
+  ]
+}

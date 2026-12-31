@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "b616ff6ec95c57c8",
-  "company": "evmy73iqjt-lahore-traders",
+  "company": "evmy8gvs8j-lahore-traders",
   "page": 3,
   "run": 1,
-  "at": "2026-12-28T09:57:48.639Z",
+  "at": "2026-12-29T08:55:53.002Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-LT-1007",
@@ -17,21 +17,21 @@
       "verdict": "match",
       "reason_code": "within_limits",
       "amount": 150600,
-      "reason": "qty100 unit_price1506 vs order_price1500 extra600"
+      "reason": "qty 100, unit_price 1506 vs order_price 1500, received 100"
     },
     {
       "invoice": "INV-LT-1008",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 32000,
-      "reason": "qty10 unit_price3200 matches order_price3200"
+      "reason": "qty 10, unit_price 3200 = order_price 3200, received 10"
     },
     {
       "invoice": "INV-LT-1010",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 126000,
-      "reason": "qty50 unit_price2400 matches order_price2400; qty80 unit_price75 matches order_price75"
+      "reason": "qty 50 unit_price 2400=order_price 2400, qty 80 unit_price 75=order_price 75, received both"
     }
   ],
   "final": [
@@ -40,21 +40,21 @@
       "verdict": "match",
       "reason_code": "within_limits",
       "amount": 150600,
-      "reason": "qty100 unit_price1506 vs order_price1500 extra600"
+      "reason": "qty 100, unit_price 1506 vs order_price 1500, received 100"
     },
     {
       "invoice": "INV-LT-1008",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 32000,
-      "reason": "qty10 unit_price3200 matches order_price3200"
+      "reason": "qty 10, unit_price 3200 = order_price 3200, received 10"
     },
     {
       "invoice": "INV-LT-1010",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 126000,
-      "reason": "qty50 unit_price2400 matches order_price2400; qty80 unit_price75 matches order_price75"
+      "reason": "qty 50 unit_price 2400=order_price 2400, qty 80 unit_price 75=order_price 75, received both"
     }
   ],
   "proposed": [
@@ -64,14 +64,15 @@
   ],
   "corrections": 0,
   "stop": "requires_action",
-  "requests": 5,
-  "cost_usd": 0.003974900000000001,
-  "seconds": 8.191,
+  "requests": 6,
+  "cost_usd": 0.00514574,
+  "seconds": 9.45,
   "request_ids": [
-    "req_01may1a45vey8rjf9ekp2vnama",
-    "req_01may1ac2xeb1s3adm7gw9jnx9",
-    "req_01may1aj04e7rte74k15ze51r3",
-    "req_01may1arb2evg84vez6pcxdn3q",
-    "req_01may1b74re2raepa539q5nkct"
+    "req_01mb0g44vteezre54kjx98grjn",
+    "req_01mb0g4d7pehfscqnhdvc2g38v",
+    "req_01mb0g4xh8ekw95xy371pwmxq2",
+    "req_01mb0g5qddezbadnzr9hd4vxvw",
+    "req_01mb0g5z3fejv8btqf38kcxeff",
+    "req_01mb0g69h9e2gbqa6d2x6z91er"
   ]
 }

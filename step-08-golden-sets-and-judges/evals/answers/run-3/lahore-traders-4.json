@@ -1,0 +1,73 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmy9vbx65-lahore-traders",
+  "page": 4,
+  "run": 3,
+  "at": "2026-12-30T08:33:14.198Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1011",
+    "INV-LT-1012",
+    "INV-LT-1013"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1011",
+      "verdict": "needs a person",
+      "reason_code": "no_receipt",
+      "amount": null,
+      "reason": "no goods receipt recorded"
+    },
+    {
+      "invoice": "INV-LT-1012",
+      "verdict": "mismatch",
+      "reason_code": "extra_over_limit",
+      "amount": 12000,
+      "reason": "1000 qty, unit 3012 vs order 3000, extra 12*1000=12000"
+    },
+    {
+      "invoice": "INV-LT-1013",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 63000,
+      "reason": "35 qty at 1800 matches order price"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1011",
+      "verdict": "needs a person",
+      "reason_code": "no_receipt",
+      "amount": null,
+      "reason": "no goods receipt recorded"
+    },
+    {
+      "invoice": "INV-LT-1012",
+      "verdict": "mismatch",
+      "reason_code": "extra_over_limit",
+      "amount": 12000,
+      "reason": "1000 qty, unit 3012 vs order 3000, extra 12*1000=12000"
+    },
+    {
+      "invoice": "INV-LT-1013",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 63000,
+      "reason": "35 qty at 1800 matches order price"
+    }
+  ],
+  "proposed": [
+    "INV-LT-1013"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 3,
+  "cost_usd": 0.00229923,
+  "seconds": 5.806,
+  "request_ids": [
+    "req_01mb319agzenrah7vbe4xf9s87",
+    "req_01mb319jcreabtk8y3ydtnkj2r",
+    "req_01mb319rhmeqdrpmrh234fj4k1"
+  ]
+}

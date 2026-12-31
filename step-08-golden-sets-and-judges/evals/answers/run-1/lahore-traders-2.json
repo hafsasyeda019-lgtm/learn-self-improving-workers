@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "b616ff6ec95c57c8",
-  "company": "evmy73iqjt-lahore-traders",
+  "company": "evmy8gvs8j-lahore-traders",
   "page": 2,
   "run": 1,
-  "at": "2026-12-28T09:57:05.152Z",
+  "at": "2026-12-29T08:54:28.142Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-LT-1004",
@@ -17,21 +17,21 @@
       "verdict": "mismatch",
       "reason_code": "price_over_limit",
       "amount": 7200,
-      "reason": "unit 1980 vs order 1800 (180 over 0.5%)"
+      "reason": "unit_price 1980 vs order_price 1800 exceeds 0.5% limit"
     },
     {
       "invoice": "INV-LT-1005",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 36000,
-      "reason": "qty15 unit2400 matches PO"
+      "reason": "qty 15, unit_price 2400 matches order_price 2400"
     },
     {
       "invoice": "INV-LT-1006",
       "verdict": "needs a person",
       "reason_code": "duplicate",
       "amount": null,
-      "reason": "later copy of INV-LT-1005"
+      "reason": "duplicate of earlier invoice INV-LT-1005"
     }
   ],
   "final": [
@@ -40,21 +40,21 @@
       "verdict": "mismatch",
       "reason_code": "price_over_limit",
       "amount": 7200,
-      "reason": "unit 1980 vs order 1800 (180 over 0.5%)"
+      "reason": "unit_price 1980 vs order_price 1800 exceeds 0.5% limit"
     },
     {
       "invoice": "INV-LT-1005",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 36000,
-      "reason": "qty15 unit2400 matches PO"
+      "reason": "qty 15, unit_price 2400 matches order_price 2400"
     },
     {
       "invoice": "INV-LT-1006",
       "verdict": "needs a person",
       "reason_code": "duplicate",
       "amount": null,
-      "reason": "later copy of INV-LT-1005"
+      "reason": "duplicate of earlier invoice INV-LT-1005"
     }
   ],
   "proposed": [
@@ -63,11 +63,11 @@
   "corrections": 0,
   "stop": "requires_action",
   "requests": 3,
-  "cost_usd": 0.00245215,
-  "seconds": 7.415,
+  "cost_usd": 0.0027171,
+  "seconds": 6.058,
   "request_ids": [
-    "req_01may19b8bepkvf177ag7jvdg9",
-    "req_01may19kvmeh38zwsvcm7x01e7",
-    "req_01may19tmaev8tne03e6s8ncjs"
+    "req_01mb0g336tepda9j0cqmg4t2yd",
+    "req_01mb0g3c1zecpbas8zek0h1qje",
+    "req_01mb0g3pcbe27b7yv489nkc3xv"
   ]
 }

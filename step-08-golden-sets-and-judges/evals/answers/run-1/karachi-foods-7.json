@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "fda33f61b602c76c",
-  "company": "evmy73iqjt-karachi-foods",
+  "company": "evmy7imv8y-karachi-foods",
   "page": 7,
   "run": 1,
-  "at": "2026-12-28T09:55:16.954Z",
+  "at": "2026-12-28T16:55:33.362Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-KF-1020",
@@ -17,21 +17,21 @@
       "verdict": "needs a person",
       "reason_code": "not_on_order",
       "amount": null,
-      "reason": "TEA-1KG not ordered (order_price null)"
+      "reason": "TEA-1KG order_price null (not ordered)"
     },
     {
       "invoice": "INV-KF-1021",
       "verdict": "needs a person",
       "reason_code": "wrong_total",
       "amount": null,
-      "reason": "total 6600 != sum of line totals 6000"
+      "reason": "line total 6000 != invoice total 6600"
     },
     {
       "invoice": "INV-KF-1022",
       "verdict": "needs a person",
       "reason_code": "supplier_form",
       "amount": null,
-      "reason": "credit on supplier's own form"
+      "reason": "credit paper, supplier form"
     }
   ],
   "final": [
@@ -40,31 +40,31 @@
       "verdict": "needs a person",
       "reason_code": "not_on_order",
       "amount": null,
-      "reason": "TEA-1KG not ordered (order_price null)"
+      "reason": "TEA-1KG order_price null (not ordered)"
     },
     {
       "invoice": "INV-KF-1021",
       "verdict": "needs a person",
       "reason_code": "wrong_total",
       "amount": null,
-      "reason": "total 6600 != sum of line totals 6000. Code check: the lines add up to Rs 6000, the supplier wrote Rs 6600, a difference of Rs 600"
+      "reason": "line total 6000 != invoice total 6600. Code check: the lines add up to Rs 6000, the supplier wrote Rs 6600, a difference of Rs 600"
     },
     {
       "invoice": "INV-KF-1022",
       "verdict": "needs a person",
       "reason_code": "supplier_form",
       "amount": null,
-      "reason": "credit on supplier's own form"
+      "reason": "credit paper, supplier form"
     }
   ],
   "proposed": [],
   "corrections": 0,
   "stop": "end_turn",
   "requests": 2,
-  "cost_usd": 0.0016306499999999998,
-  "seconds": 5.676,
+  "cost_usd": 0.0018021600000000001,
+  "seconds": 5.471,
   "request_ids": [
-    "req_01may169b9erjskqwm1k97sm9b",
-    "req_01may16hfnegkba6922x0ht5qx"
+    "req_01mays79jee35v3a8xzf3h5x99",
+    "req_01mays7vhre4habej6q5w7ydsw"
   ]
 }

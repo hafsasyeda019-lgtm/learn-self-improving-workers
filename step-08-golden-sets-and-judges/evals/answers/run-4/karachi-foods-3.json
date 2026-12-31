@@ -1,0 +1,75 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmya0140t-karachi-foods",
+  "page": 3,
+  "run": 4,
+  "at": "2026-12-30T10:37:58.930Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1007",
+    "INV-KF-1008",
+    "INV-KF-1009"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1007",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 60000,
+      "reason": "CHILLI 60x900, SALT 100x60"
+    },
+    {
+      "invoice": "INV-KF-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 325000,
+      "reason": "SUGAR 50x6500"
+    },
+    {
+      "invoice": "INV-KF-1009",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "duplicate of earlier invoice INV-KF-1008"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1007",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 60000,
+      "reason": "CHILLI 60x900, SALT 100x60"
+    },
+    {
+      "invoice": "INV-KF-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 325000,
+      "reason": "SUGAR 50x6500"
+    },
+    {
+      "invoice": "INV-KF-1009",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "duplicate of earlier invoice INV-KF-1008"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1007",
+    "INV-KF-1008"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 4,
+  "cost_usd": 0.00335322,
+  "seconds": 7.074,
+  "request_ids": [
+    "req_01mb38csr2ex59wspwvv4656xw",
+    "req_01mb38d1sje5w8704ddcd4cxt5",
+    "req_01mb38d7xqej0bab9qfbjndyk7",
+    "req_01mb38dsz9e759mxttwmp1eq74"
+  ]
+}

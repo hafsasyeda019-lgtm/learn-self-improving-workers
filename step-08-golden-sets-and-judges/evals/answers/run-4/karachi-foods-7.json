@@ -1,0 +1,71 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmyad7w9f-karachi-foods",
+  "page": 7,
+  "run": 4,
+  "at": "2026-12-30T16:46:03.989Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1020",
+    "INV-KF-1021",
+    "INV-KF-1022"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1020",
+      "verdict": "needs a person",
+      "reason_code": "not_on_order",
+      "amount": null,
+      "reason": "TEA-1KG qty10 unit_price850 not ordered"
+    },
+    {
+      "invoice": "INV-KF-1021",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 6600,
+      "reason": "SALT-1KG qty100 unit_price60 order_price60 total6600"
+    },
+    {
+      "invoice": "INV-KF-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit note total4000"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1020",
+      "verdict": "needs a person",
+      "reason_code": "not_on_order",
+      "amount": null,
+      "reason": "TEA-1KG qty10 unit_price850 not ordered"
+    },
+    {
+      "invoice": "INV-KF-1021",
+      "verdict": "needs a person",
+      "reason_code": "wrong_total",
+      "amount": null,
+      "reason": "code check: the total is wrong. Code check: the lines add up to Rs 6000, the supplier wrote Rs 6600, a difference of Rs 600"
+    },
+    {
+      "invoice": "INV-KF-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit note total4000"
+    }
+  ],
+  "proposed": [],
+  "corrections": 0,
+  "stop": "end_turn",
+  "requests": 3,
+  "cost_usd": 0.00280538,
+  "seconds": 7.674,
+  "request_ids": [
+    "req_01mb3xfnc0ehxvz095z2hja88s",
+    "req_01mb3xfxdvem7vbmkar4948z81",
+    "req_01mb3xg4mees4vcwxt92d1x81a"
+  ]
+}

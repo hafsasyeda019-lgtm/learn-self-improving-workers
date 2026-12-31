@@ -1,72 +1,72 @@
 [
   {
-    "worker": "0f982940f73ebca2",
+    "worker": "0e483fc9dd438134",
     "papers": "403d951472707f0c",
     "company": "karachi-foods",
     "page": 1,
-    "at": "2026-12-28T10:01:39.941Z",
+    "at": "2026-12-29T08:59:32.350Z",
     "total": 3,
     "right": 3,
     "firstRight": 2,
     "wrongApproved": 0,
     "goodBills": 0,
     "goodHeld": 0,
-    "cost": 0.0027474100000000005
+    "cost": 0.00270687
   },
   {
-    "worker": "0f982940f73ebca2",
+    "worker": "0e483fc9dd438134",
     "papers": "403d951472707f0c",
     "company": "karachi-foods",
     "page": 2,
-    "at": "2026-12-28T10:02:01.795Z",
+    "at": "2026-12-29T08:59:54.136Z",
     "total": 3,
     "right": 3,
     "firstRight": 3,
     "wrongApproved": 0,
     "goodBills": 1,
     "goodHeld": 0,
-    "cost": 0.0019556900000000004
+    "cost": 0.00202797
   },
   {
-    "worker": "0f982940f73ebca2",
+    "worker": "0e483fc9dd438134",
     "papers": "403d951472707f0c",
     "company": "karachi-foods",
     "page": 3,
-    "at": "2026-12-28T10:02:22.068Z",
+    "at": "2026-12-29T09:00:15.930Z",
     "total": 1,
     "right": 1,
     "firstRight": 1,
     "wrongApproved": 0,
     "goodBills": 1,
     "goodHeld": 0,
-    "cost": 0.00171661
+    "cost": 0.0015469400000000001
   },
   {
-    "worker": "0f982940f73ebca2",
+    "worker": "0e483fc9dd438134",
     "papers": "9f1dc38bb6125c6e",
     "company": "lahore-traders",
     "page": 1,
-    "at": "2026-12-28T10:03:31.278Z",
+    "at": "2026-12-29T09:01:12.537Z",
     "total": 3,
     "right": 3,
     "firstRight": 3,
     "wrongApproved": 0,
     "goodBills": 2,
     "goodHeld": 0,
-    "cost": 0.0039317
+    "cost": 0.0033726399999999997
   },
   {
-    "worker": "0f982940f73ebca2",
+    "worker": "0e483fc9dd438134",
     "papers": "9f1dc38bb6125c6e",
     "company": "lahore-traders",
     "page": 2,
-    "at": "2026-12-28T10:04:08.766Z",
+    "at": "2026-12-29T09:01:34.259Z",
     "total": 2,
     "right": 2,
     "firstRight": 2,
     "wrongApproved": 0,
     "goodBills": 1,
     "goodHeld": 0,
-    "cost": 0.0019145300000000002
+    "cost": 0.00178368
   }
 ]

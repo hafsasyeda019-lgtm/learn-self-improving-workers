@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "fda33f61b602c76c",
-  "company": "evmy73iqjt-karachi-foods",
+  "company": "evmy79w85l-karachi-foods",
   "page": 3,
   "run": 1,
-  "at": "2026-12-28T09:53:10.897Z",
+  "at": "2026-12-28T12:50:42.030Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-KF-1007",
@@ -17,21 +17,21 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 60000,
-      "reason": "CHILLI 60x900=order, SALT 100x60=order"
+      "reason": "CHILLI 60x900 matches order, SALT 100x60 matches order"
     },
     {
       "invoice": "INV-KF-1008",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 325000,
-      "reason": "SUGAR 50x6500=order"
+      "reason": "SUGAR 50x6500 matches order"
     },
     {
       "invoice": "INV-KF-1009",
       "verdict": "needs a person",
       "reason_code": "duplicate",
       "amount": null,
-      "reason": "duplicate of INV-KF-1008"
+      "reason": "duplicate of earlier invoice INV-KF-1008"
     }
   ],
   "final": [
@@ -40,21 +40,21 @@
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 60000,
-      "reason": "CHILLI 60x900=order, SALT 100x60=order"
+      "reason": "CHILLI 60x900 matches order, SALT 100x60 matches order"
     },
     {
       "invoice": "INV-KF-1008",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 325000,
-      "reason": "SUGAR 50x6500=order"
+      "reason": "SUGAR 50x6500 matches order"
     },
     {
       "invoice": "INV-KF-1009",
       "verdict": "needs a person",
       "reason_code": "duplicate",
       "amount": null,
-      "reason": "duplicate of INV-KF-1008"
+      "reason": "duplicate of earlier invoice INV-KF-1008"
     }
   ],
   "proposed": [
@@ -64,12 +64,12 @@
   "corrections": 0,
   "stop": "requires_action",
   "requests": 4,
-  "cost_usd": 0.0034204099999999996,
-  "seconds": 7.602,
+  "cost_usd": 0.0034029200000000003,
+  "seconds": 6.772,
   "request_ids": [
-    "req_01may1222weqkvd09kgymfvvdc",
-    "req_01may129ymehkrc0red3wrq5n0",
-    "req_01may12gecezdstpndch767zrm",
-    "req_01may12pxbekn9fwz0r86hg6x4"
+    "req_01mayb6h4jerkvre5fa5qwfnqx",
+    "req_01mayb6rzrephsjwwvknx4yjje",
+    "req_01mayb6zeserfts4s29k25p9sa",
+    "req_01mayb78aze6bs8z1qdxey9xt0"
   ]
 }

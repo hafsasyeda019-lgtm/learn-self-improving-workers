@@ -1,0 +1,71 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmy9vbx65-lahore-traders",
+  "page": 7,
+  "run": 3,
+  "at": "2026-12-30T08:34:40.987Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1020",
+    "INV-LT-1021",
+    "INV-LT-1022"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1020",
+      "verdict": "needs a person",
+      "reason_code": "no_order",
+      "amount": null,
+      "reason": "no purchase order"
+    },
+    {
+      "invoice": "INV-LT-1021",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 11249,
+      "reason": "150 x 74.99 = 11248.5 matches PO price"
+    },
+    {
+      "invoice": "INV-LT-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit on supplier's own form"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1020",
+      "verdict": "needs a person",
+      "reason_code": "no_order",
+      "amount": null,
+      "reason": "no purchase order"
+    },
+    {
+      "invoice": "INV-LT-1021",
+      "verdict": "needs a person",
+      "reason_code": "wrong_total",
+      "amount": null,
+      "reason": "code check: the total is wrong. Code check: the lines add up to Rs 11248.5, the supplier wrote Rs 11249, a difference of Rs 0.5"
+    },
+    {
+      "invoice": "INV-LT-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit on supplier's own form"
+    }
+  ],
+  "proposed": [],
+  "corrections": 0,
+  "stop": "end_turn",
+  "requests": 3,
+  "cost_usd": 0.0027944700000000003,
+  "seconds": 5.219,
+  "request_ids": [
+    "req_01mb31bk8ce38syz268jgpt07j",
+    "req_01mb31bv3eeyca155z4vn8v3a6",
+    "req_01mb31cbtcephr786p99jwcqby"
+  ]
+}

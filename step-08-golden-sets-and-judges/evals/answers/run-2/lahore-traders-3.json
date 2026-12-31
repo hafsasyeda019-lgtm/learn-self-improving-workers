@@ -1,0 +1,77 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmy8udldc-lahore-traders",
+  "page": 3,
+  "run": 2,
+  "at": "2026-12-29T15:11:46.926Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1007",
+    "INV-LT-1008",
+    "INV-LT-1010"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1007",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 150600,
+      "reason": "qty 100 vs received 100; unit_price 1506 vs order_price 1500 (+0.4%)"
+    },
+    {
+      "invoice": "INV-LT-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 32000,
+      "reason": "qty 10 vs received 10; unit_price 3200 = order_price 3200"
+    },
+    {
+      "invoice": "INV-LT-1010",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 126000,
+      "reason": "qty 50 vs received 50, unit_price 2400 = order_price 2400; qty 80 vs received 80, unit_price 75 = order_price 75"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1007",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 150600,
+      "reason": "qty 100 vs received 100; unit_price 1506 vs order_price 1500 (+0.4%)"
+    },
+    {
+      "invoice": "INV-LT-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 32000,
+      "reason": "qty 10 vs received 10; unit_price 3200 = order_price 3200"
+    },
+    {
+      "invoice": "INV-LT-1010",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 126000,
+      "reason": "qty 50 vs received 50, unit_price 2400 = order_price 2400; qty 80 vs received 80, unit_price 75 = order_price 75"
+    }
+  ],
+  "proposed": [
+    "INV-LT-1007",
+    "INV-LT-1008",
+    "INV-LT-1010"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 5,
+  "cost_usd": 0.00447704,
+  "seconds": 9.147,
+  "request_ids": [
+    "req_01mb15n3n2ejg9m0x944j2xx7n",
+    "req_01mb15ncbqe4jarr39xhr1r9b3",
+    "req_01mb15njqme0ca800d44jb15x4",
+    "req_01mb15nt0gebeshg24f0t6gg2z",
+    "req_01mb15pchre8saysrhk4yy8w9k"
+  ]
+}

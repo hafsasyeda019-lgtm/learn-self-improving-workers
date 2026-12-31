@@ -1,0 +1,73 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmybb43t1-karachi-foods",
+  "page": 4,
+  "run": 5,
+  "at": "2026-12-31T08:40:49.043Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1010",
+    "INV-KF-1011",
+    "INV-KF-1013"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1010",
+      "verdict": "needs a person",
+      "reason_code": "no_receipt",
+      "amount": null,
+      "reason": "no goods receipt recorded"
+    },
+    {
+      "invoice": "INV-KF-1011",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 90000,
+      "reason": "12x7500=90000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1013",
+      "verdict": "mismatch",
+      "reason_code": "extra_over_limit",
+      "amount": 20000,
+      "reason": "extra 25*800=20000 over limit"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1010",
+      "verdict": "needs a person",
+      "reason_code": "no_receipt",
+      "amount": null,
+      "reason": "no goods receipt recorded"
+    },
+    {
+      "invoice": "INV-KF-1011",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 90000,
+      "reason": "12x7500=90000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1013",
+      "verdict": "mismatch",
+      "reason_code": "extra_over_limit",
+      "amount": 20000,
+      "reason": "extra 25*800=20000 over limit"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1011"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 3,
+  "cost_usd": 0.00223805,
+  "seconds": 6.136,
+  "request_ids": [
+    "req_01mb5m3xd8ern9f3fsra1qm2sd",
+    "req_01mb5m45sde3y9jr0mzcnyd57r",
+    "req_01mb5m4bxde4e9nrt7t0axd0w8"
+  ]
+}

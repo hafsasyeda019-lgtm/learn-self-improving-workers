@@ -1,10 +1,10 @@
 {
-  "worker": "0f982940f73ebca2",
+  "worker": "0e483fc9dd438134",
   "papers": "b616ff6ec95c57c8",
-  "company": "evmy73iqjt-lahore-traders",
+  "company": "evmy8gvs8j-lahore-traders",
   "page": 4,
   "run": 1,
-  "at": "2026-12-28T09:59:25.776Z",
+  "at": "2026-12-29T08:56:42.496Z",
   "model": "openai/gpt-oss-120b",
   "asked": [
     "INV-LT-1011",
@@ -17,21 +17,21 @@
       "verdict": "needs a person",
       "reason_code": "no_receipt",
       "amount": null,
-      "reason": "no goods receipt recorded"
+      "reason": "no goods receipt recorded for PO-LT-110"
     },
     {
       "invoice": "INV-LT-1012",
       "verdict": "mismatch",
       "reason_code": "extra_over_limit",
       "amount": 12000,
-      "reason": "extra 12k (3012-3000)*1000"
+      "reason": "extra 12000 over order_price, unit_price 3012 vs 3000, qty 1000"
     },
     {
       "invoice": "INV-LT-1013",
       "verdict": "match",
       "reason_code": "agrees",
       "amount": 63000,
-      "reason": "qty 35 unit 1800 matches order"
+      "reason": "unit_price 1800 matches order_price 1800, qty 35 matches receipt"
     }
   ],
   "final": [
@@ -40,40 +40,34 @@
       "verdict": "needs a person",
       "reason_code": "no_receipt",
       "amount": null,
-      "reason": "no goods receipt recorded"
-    },
-    {
-      "invoice": "INV-LT-1013",
-      "verdict": "match",
-      "reason_code": "agrees",
-      "amount": 63000,
-      "reason": "qty 35 unit 1800 matches order"
+      "reason": "no goods receipt recorded for PO-LT-110"
     },
     {
       "invoice": "INV-LT-1012",
       "verdict": "mismatch",
       "reason_code": "extra_over_limit",
       "amount": 12000,
-      "reason": "unit_price 3012 vs order_price 3000, extra 12000"
+      "reason": "extra 12000 over order_price, unit_price 3012 vs 3000, qty 1000"
+    },
+    {
+      "invoice": "INV-LT-1013",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 63000,
+      "reason": "unit_price 1800 matches order_price 1800, qty 35 matches receipt"
     }
   ],
   "proposed": [
     "INV-LT-1013"
   ],
-  "corrections": 1,
+  "corrections": 0,
   "stop": "requires_action",
-  "requests": 9,
-  "cost_usd": 0.006711720000000001,
-  "seconds": 26.358,
+  "requests": 3,
+  "cost_usd": 0.00278842,
+  "seconds": 6.723,
   "request_ids": [
-    "req_01may1be3je8xavfaaksgx7hxj",
-    "req_01may1bnzbemxa1syz7xd337sa",
-    "req_01may1bwgeef6vc1016epmv0p3",
-    "req_01may1c3b6e2bsz3f1dvvxwqae",
-    "req_01may1ccbzehcsne31c1emf5gn",
-    "req_01may1cmhgexf8f3hj2ph43ng3",
-    "req_01may1cx0nehyav1zn981pkvah",
-    "req_01may1dm64eb7950epk8jkxyb8",
-    "req_01may1dxwpe6paw4qz5hpmkmmh"
+    "req_01mb0g6qn4eqh8yq3qvyctqmxp",
+    "req_01mb0g76w0ec29mdbd3n7xhj1s",
+    "req_01mb0g7d72ethvepjt50f6hsta"
   ]
 }

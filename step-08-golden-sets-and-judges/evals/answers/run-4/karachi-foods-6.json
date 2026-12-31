@@ -1,0 +1,82 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmya8so4e-karachi-foods",
+  "page": 6,
+  "run": 4,
+  "at": "2026-12-30T14:44:29.571Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1017",
+    "INV-KF-1018",
+    "INV-KF-1019"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1017",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 1305000,
+      "reason": "qty 200, unit 6525 vs order 6500, received 200"
+    },
+    {
+      "invoice": "INV-KF-1018",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 225000,
+      "reason": "qty 30, unit 7500 matches order 7500, received 50"
+    },
+    {
+      "invoice": "INV-KF-1019",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "later copy of INV-KF-1018"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1017",
+      "verdict": "match",
+      "reason_code": "within_limits",
+      "amount": 1305000,
+      "reason": "qty 200, unit 6525 vs order 6500, received 200"
+    },
+    {
+      "invoice": "INV-KF-1018",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 225000,
+      "reason": "qty 30, unit 7500 matches order 7500, received 50"
+    },
+    {
+      "invoice": "INV-KF-1019",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 37500,
+      "reason": "missing carton: OIL-16L billed 25 and 30 before on the same order, received 50"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1017",
+    "INV-KF-1018"
+  ],
+  "corrections": 1,
+  "stop": "requires_action",
+  "requests": 11,
+  "cost_usd": 0.01024752,
+  "seconds": 33.366,
+  "request_ids": [
+    "req_01mb3pcww0e4mvbqt0m68696he",
+    "req_01mb3pd50se8d9zcb75brsmh28",
+    "req_01mb3pdc1pebca6ak8t0w17b4k",
+    "req_01mb3pdnc1ekrbx38b8jfp8tjs",
+    "req_01mb3pdz1kexra0g7y7h4tq4td",
+    "req_01mb3pe7wde5abqrn8h6f5c8n3",
+    "req_01mb3peqz0e5avs7k36kqt0mwy",
+    "req_01mb3pf73qeggs2atk5b2m249x",
+    "req_01mb3pfkaqe75arwk8kevnnf6w",
+    "req_01mb3pg4vsea8a8cnan9jvhq7k",
+    "req_01mb3pgqs1epe8tewz5qy7jb9m"
+  ]
+}

@@ -1,11 +1,21 @@
+import type { Row } from "../../agent/src/triage/results.ts";
 import type { Case } from "./cases.ts";
 import { CAUSES, type Cause, type CaseRun, summarize, type Summary, type Target } from "./score.ts";
 
 const percent = (n: number, of: number) => (of ? `${((100 * n) / of).toFixed(1)}%` : "-");
 const usd = (n: number) => `$${n.toFixed(5)}`;
 const clean = (text: string) => text.replaceAll("|", "/").replace(/\s+/g, " ");
-const answerOf = (r: CaseRun) => (r.row ? `${r.row.verdict}, ${r.row.reason_code}, ${r.row.amount ?? "no amount"}` : "no answer");
+const answerOf = (row: Row | undefined) => (row ? `${row.verdict}, ${row.reason_code}, ${row.amount ?? "no amount"}` : "no answer");
 const expectedOf = (c: Case) => `${c.expected.decision}, ${c.expected.reason_code}, ${c.expected.amount ?? "no amount"}`;
+
+// One line per named cause, with one example.
+function causes(failed: CaseRun[], causeOf: (r: CaseRun) => Cause | undefined, rowOf: (r: CaseRun) => Row | undefined): string[] {
+  return ["| Cause | Times | One example |", "| --- | --- | --- |", ...(Object.keys(CAUSES) as Cause[]).flatMap((cause) => {
+    const these = failed.filter((r) => causeOf(r) === cause);
+    const one = these[0];
+    return one ? [`| ${CAUSES[cause]} | ${these.length} | ${one.case.id}, run ${one.run}: expected ${expectedOf(one.case)}. Got ${answerOf(rowOf(one))}. "${clean(rowOf(one)?.reason ?? "")}" |`] : [];
+  })];
+}
 
 export interface Judged {
   graded: number;
@@ -30,6 +40,7 @@ export function toReport(x: { cases: Case[]; runs: CaseRun[]; target: Target; re
   const s = summarize(runs);
   const of = (decision: string) => runs.filter((r) => r.case.expected.decision === decision);
   const failed = runs.filter((r) => r.final);
+  const firstFailed = runs.filter((r) => r.first);
   return [
     "# Eval report",
     "",
@@ -59,11 +70,13 @@ export function toReport(x: { cases: Case[]; runs: CaseRun[]; target: Target; re
     "",
     "## Failures by cause",
     "",
-    ...(failed.length ? ["| Cause | Times | One example |", "| --- | --- | --- |", ...(Object.keys(CAUSES) as Cause[]).flatMap((cause) => {
-      const these = failed.filter((r) => r.final === cause);
-      const one = these[0];
-      return one ? [`| ${CAUSES[cause]} | ${these.length} | ${one.case.id}, run ${one.run}: expected ${expectedOf(one.case)}. Got ${answerOf(one)}. "${clean(one.row?.reason ?? "")}" |`] : [];
-    })] : ["None."]),
+    ...(failed.length ? causes(failed, (r) => r.final, (r) => r.row) : ["None in the answers that count, those after our code had checked them."]),
+    "",
+    "The model's own first answers, which our code sent back or corrected:",
+    "",
+    ...(firstFailed.length ? causes(firstFailed, (r) => r.first, (r) => r.firstRow) : ["None."]),
+    "",
+    "Before the last change of the worker, `evals/baseline/round-1/eval-report.md` had one failure in the answers that count: KF-1019 was stopped for the wrong reason, as a duplicate and not as a short delivery.",
     "",
     "## Pass rate of each case",
     "",

@@ -1,0 +1,80 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "fda33f61b602c76c",
+  "company": "evmybb43t1-karachi-foods",
+  "page": 3,
+  "run": 5,
+  "at": "2026-12-31T08:40:26.980Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1007",
+    "INV-KF-1008",
+    "INV-KF-1009"
+  ],
+  "first": [
+    {
+      "invoice": "INV-KF-1007",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 60000,
+      "reason": "60x900=54000,100x60=6000 total 60000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 325000,
+      "reason": "50x6500=325000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1009",
+      "verdict": "mismatch",
+      "reason_code": "short_delivery",
+      "amount": 325000,
+      "reason": "missing carton: billed 50, received 50, billed_before 50"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-KF-1007",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 60000,
+      "reason": "60x900=54000,100x60=6000 total 60000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1008",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 325000,
+      "reason": "50x6500=325000 matches order"
+    },
+    {
+      "invoice": "INV-KF-1009",
+      "verdict": "needs a person",
+      "reason_code": "duplicate",
+      "amount": null,
+      "reason": "duplicate of INV-KF-1008"
+    }
+  ],
+  "proposed": [
+    "INV-KF-1007",
+    "INV-KF-1008"
+  ],
+  "corrections": 1,
+  "stop": "requires_action",
+  "requests": 10,
+  "cost_usd": 0.004956639999999999,
+  "seconds": 19.474,
+  "request_ids": [
+    "req_01mb5m1p5hej9t2smk5hqz78cd",
+    "req_01mb5m1y1ferev6srseyefpdhk",
+    "req_01mb5m244re1pvz0aqnsav0d9c",
+    "req_01mb5m2b4nevsa02a4ke9zpd3w",
+    "req_01mb5m2kwwerts846nqd8sgd5b",
+    "req_01mb5m2wn1eyzsn5m9zdwfzdw4",
+    "req_01mb5m37srezq8q03yvwgdxz27",
+    "req_01mb5m3gstemz9tp2ndtq11ae8",
+    "req_01mb5m3p95e1drrerzrxn3zhpf"
+  ]
+}

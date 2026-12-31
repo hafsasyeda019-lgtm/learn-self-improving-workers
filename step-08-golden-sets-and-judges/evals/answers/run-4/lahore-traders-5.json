@@ -1,0 +1,73 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmybb43t1-lahore-traders",
+  "page": 5,
+  "run": 4,
+  "at": "2026-12-31T08:36:31.934Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1014",
+    "INV-LT-1015",
+    "INV-LT-1016"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1014",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 28800,
+      "reason": "qty 12 = received 12; unit_price 2400 = order_price 2400"
+    },
+    {
+      "invoice": "INV-LT-1015",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit paper on supplier's own form"
+    },
+    {
+      "invoice": "INV-LT-1016",
+      "verdict": "mismatch",
+      "reason_code": "price_over_limit",
+      "amount": 400,
+      "reason": "unit_price 1458 > 0.5% above order_price 1450; excess 400"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1014",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 28800,
+      "reason": "qty 12 = received 12; unit_price 2400 = order_price 2400"
+    },
+    {
+      "invoice": "INV-LT-1015",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit paper on supplier's own form"
+    },
+    {
+      "invoice": "INV-LT-1016",
+      "verdict": "mismatch",
+      "reason_code": "price_over_limit",
+      "amount": 400,
+      "reason": "unit_price 1458 > 0.5% above order_price 1450; excess 400"
+    }
+  ],
+  "proposed": [
+    "INV-LT-1014"
+  ],
+  "corrections": 0,
+  "stop": "requires_action",
+  "requests": 3,
+  "cost_usd": 0.0021449499999999996,
+  "seconds": 5.965,
+  "request_ids": [
+    "req_01mb5kw2kqe4vtq0t6jy76z46f",
+    "req_01mb5kwaeke0xswemm2m4bzf92",
+    "req_01mb5kwgwxewa8c1kmh1reje6w"
+  ]
+}

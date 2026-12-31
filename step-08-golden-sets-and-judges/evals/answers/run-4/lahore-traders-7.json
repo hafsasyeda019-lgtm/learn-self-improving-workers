@@ -1,0 +1,71 @@
+{
+  "worker": "0e483fc9dd438134",
+  "papers": "b616ff6ec95c57c8",
+  "company": "evmybb43t1-lahore-traders",
+  "page": 7,
+  "run": 4,
+  "at": "2026-12-31T08:37:19.040Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1020",
+    "INV-LT-1021",
+    "INV-LT-1022"
+  ],
+  "first": [
+    {
+      "invoice": "INV-LT-1020",
+      "verdict": "needs a person",
+      "reason_code": "no_order",
+      "amount": null,
+      "reason": "no purchase order on invoice"
+    },
+    {
+      "invoice": "INV-LT-1021",
+      "verdict": "match",
+      "reason_code": "agrees",
+      "amount": 11249,
+      "reason": "qty 150 x price 74.99 matches order price 74.99"
+    },
+    {
+      "invoice": "INV-LT-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit note on supplier's own form"
+    }
+  ],
+  "final": [
+    {
+      "invoice": "INV-LT-1020",
+      "verdict": "needs a person",
+      "reason_code": "no_order",
+      "amount": null,
+      "reason": "no purchase order on invoice"
+    },
+    {
+      "invoice": "INV-LT-1021",
+      "verdict": "needs a person",
+      "reason_code": "wrong_total",
+      "amount": null,
+      "reason": "code check: the total is wrong. Code check: the lines add up to Rs 11248.5, the supplier wrote Rs 11249, a difference of Rs 0.5"
+    },
+    {
+      "invoice": "INV-LT-1022",
+      "verdict": "needs a person",
+      "reason_code": "supplier_form",
+      "amount": null,
+      "reason": "credit note on supplier's own form"
+    }
+  ],
+  "proposed": [],
+  "corrections": 0,
+  "stop": "end_turn",
+  "requests": 3,
+  "cost_usd": 0.00218649,
+  "seconds": 5.204,
+  "request_ids": [
+    "req_01mb5kxewvekw83qt4xjq1zyy8",
+    "req_01mb5kxptee63vrdd1mff6h2v4",
+    "req_01mb5kxwwfej6vxvw844m0ph26"
+  ]
+}
