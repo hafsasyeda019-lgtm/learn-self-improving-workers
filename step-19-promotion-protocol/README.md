@@ -1,5 +1,7 @@
 # Step 19: The Promotion Protocol
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 19` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A candidate is plausible, not proven. In this step you build the gate between "the dream noticed something" and "every run now relies on it": the promotion protocol. Each candidate passes seven stages: an observation, a candidate, evidence counted by your rules, validation against company policy, a regression run on its own Neon branch, approval at the tier its risk sets, and publication as a new read-only version, watched afterwards and rolled back in one step if a later run shows a new failure.
 
 > 🏬 **Stockroom's ask:** Stockroom is responsible for every invoice the worker closes, so it can't let a lesson in on the dream's word. Every lesson must be shown to fix what it claims, break nothing, and be approved by the right person, and a bad one must come out the same day.
@@ -69,7 +71,7 @@ A `promote` pipeline in the portal Worker that takes each candidate through the 
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 18 code.**
 
@@ -118,6 +120,14 @@ Take the Lahore Traders supplier-credit candidate through every stage: show me t
 - Every stage's pass and fail cases, with tests
 - One lesson promoted, monitored and rolled back
 - The golden set before and after
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Choose one candidate and argue that it should be promoted today. Make me tell you which stage stops you and why. Then ask me what the holdout check protects me from. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

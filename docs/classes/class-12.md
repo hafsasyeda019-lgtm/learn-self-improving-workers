@@ -54,7 +54,7 @@ The times are a plan, not a rule: if a block runs over, finish its checks and mo
 
 Today: instructions 1 to 4, in this order. The [step itself](../../step-14-cost-and-release-planning/README.md) has the reading, the full submission checklist and everything for home.
 
-> 🧭 **Work with the [Panaversity AI Method](../panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 > 🏬 **Stockroom's ask:** Stockroom's price per invoice must leave a healthy margin. Find the cheapest set-up that still meets the accuracy target, cap what any one customer can cost in a month, and never ship a "cheaper" change that quietly makes the worker worse.
 
@@ -86,7 +86,7 @@ Add a company_budgets table (monthly dollars, with org_id and forced row-level s
 
 Today: instructions 1 and 2, in this order. The [step itself](../../step-15-files-in/README.md) has the reading, the full submission checklist and everything for home.
 
-> 🧭 **Work with the [Panaversity AI Method](../panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 > 🏬 **Stockroom's ask:** Customers forward supplier invoices as PDFs, and some are poor scans. The worker must read them reliably, never guess a total it can't read, and keep the original as evidence for every decision.
 

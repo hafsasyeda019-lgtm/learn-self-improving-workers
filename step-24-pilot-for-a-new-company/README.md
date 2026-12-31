@@ -1,5 +1,7 @@
 # Step 24: A Pilot for a New Company
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 24` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A service is sold one pilot at a time. In this step Stockroom signs a third customer, Multan Wholesale, a distributor with its own suppliers, its own AP policy and its own odd documents, and you run the pilot as its Forward Deployed Engineer. You onboard the company in a day without touching code, load its policy into the knowledge record, build its own golden set from its own invoices with its AP manager's answers, run two weeks of real-shaped work, and hand over a pilot report with measured accuracy, cost per invoice, margin and what the worker learned.
 
 > 🏬 **Stockroom's ask:** Multan Wholesale will sign a year's contract only if a two-week pilot shows the worker closes its invoices accurately, at the agreed price, without risk to its money or its data. Run the pilot, and give its owner a report she can decide on.
@@ -63,7 +65,7 @@ An `onboard` script that creates Multan Wholesale (organization, an owner, an AP
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 23 code.**
 
@@ -105,6 +107,14 @@ Run two simulated weeks of Multan's work: scheduled runs, webhooks, approvals by
 
 - The session matrix and cross-tenant suite with three companies
 - Multan's golden set, before and after the pilot
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play the owner of Multan Wholesale on the last day of the pilot. Ask me what worked, what didn't and why you should pay. Don't accept a number unless I say where it comes from. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

@@ -1,5 +1,7 @@
 # Step 09: Prompts and Structured Output
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 09` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The worker's triage is still prose that the outer loop has to pick apart. In this step you make its output something a program can trust: a typed triage, defined once as a schema, produced with structured outputs, and validated in code before anything acts on it. And you treat the worker's instructions as code: versioned files, reviewed in diffs, and changed only when the golden set says the change helped.
 
 > 🏬 **Stockroom's ask:** Stockroom's systems, not people, will read the worker's results from now on: to settle invoices, bill customers and report. Every result must have the same shape every time, and every change to the worker's instructions must be proven before it ships.
@@ -75,7 +77,7 @@ A `TriageResult` schema in `step-09-prompts-and-structured-output/shared/`: per 
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 8 code.**
 
@@ -119,6 +121,14 @@ Look at the failures in my baseline eval report and propose one change to the in
 
 - Schema validation and evidence checks, with tests for a malformed result and a false citation
 - `npm run eval:compare` on two prompt versions
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me which mistakes the schema can't catch, and where my code catches them. Then ask me what I would need to see before I released a changed prompt. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

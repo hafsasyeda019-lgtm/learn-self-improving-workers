@@ -1,5 +1,7 @@
 # Step 02: Stops, Failures and Traces
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 02` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A loop that works on a good day is not yet a worker. In this step you add the stops a model never adds for you (a turn limit, a cost cap and a time limit, checked before every model call), sort every failure by whose fault it is, and give every run a trace: a span for each model call and each tool call, with its tokens, cost and request id. From now on, every run can be explained after the fact.
 
 > 🏬 **Stockroom's ask:** Stockroom will run this worker for many customers, unattended. It needs every run to stop by itself within a budget, and to leave a record that shows exactly what happened and what it cost.
@@ -69,7 +71,7 @@ The step 1 worker, now with a `RunBudget` (turns, dollars, seconds) checked befo
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 1 code.**
 
@@ -111,6 +113,14 @@ Mark the system prompt and tool definitions for prompt caching, run the triage t
 
 - Unit tests for every stop reason and for retries
 - Two real runs, compared for cost
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Give me three failures, one at a time, and ask me whose fault each one is and whether to retry. Then ask me to find the most expensive moment in one of my traces and explain it. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

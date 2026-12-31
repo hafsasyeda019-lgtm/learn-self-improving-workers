@@ -1,5 +1,7 @@
 # Step 25: Capstone: A Self-Improving Worker, Sold as Work
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 25` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 This is the bootcamp's final project. You build a new self-improving AI Worker, from a brief rather than ready-made prompts, for a job you choose, and you sell what it does as finished work. You decide the problem, the outcome a client pays for, the parts of the stack it really needs and the evidence that it is safe, measured and getting better. You start from a new folder and a new Neon project or branch, and you may reuse your own code from steps 1 to 24.
 
 > 🏬 **Stockroom's ask:** The AP desk is selling. Stockroom now wants its next desk, or, if you bring your own client, that client wants theirs. Either way, the client pays for outcomes, so show them a worker that does the job, learns from its mistakes under a gate, and earns a margin.
@@ -104,6 +106,14 @@ Using my cost and eval reports, help me finish PRICING.md with the margin per co
 - Every acceptance test in `CLIENT.md`
 - The golden set, the injection set, the session matrix and the cross-tenant suite
 - One promoted lesson, and one rollback
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play the client who is about to sign. Ask me what the worker does alone, what it never does, what it learned and how I know that the lesson was right. Push back when an answer is vague. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

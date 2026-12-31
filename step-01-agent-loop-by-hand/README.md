@@ -1,5 +1,7 @@
 # Step 01: The Agent Loop by Hand
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 01` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 An agent, in code, is a loop around a model API. In this step you write that loop yourself, in TypeScript, on the Claude Messages API, with nothing hidden: the model only asks for a tool, and your code runs it, keeps the whole conversation, and decides when to stop. The worker's first job is small but real: read one company's open supplier invoices and say which ones match their purchase order.
 
 > 🏬 **Stockroom's ask:** Before Stockroom sells a service built on an AI Worker, its founders want an engineer who knows exactly what the worker does on every turn. Build the loop by hand, so nothing about it is magic.
@@ -73,7 +75,7 @@ A Node.js command, `npm run triage -- --company karachi-foods`, in `step-01-agen
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 Work in a thread of your bootcamp's Claude project, on your local clone. Paste each prompt in order, read what Claude proposes before you approve it, and commit yourself in GitHub Desktop. Claude never commits or pushes.
 
@@ -119,6 +121,14 @@ Add tests with a fake model client (no API calls) that prove: a tool_result is s
 
 - The loop's unit tests, with a fake client
 - One real run on the Claude Messages API
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me who runs the tool, who decides to stop and what is sent back to the model each time. Then ask me what the worker would do if I forgot to send a tool result. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

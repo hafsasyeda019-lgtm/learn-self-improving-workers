@@ -1,5 +1,7 @@
 # Step 26: Know the Exam
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 26` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The first of three exam-preparation steps. Building the worker was the foundation, but the exam also needs a second skill: reading a short scenario about someone else's system, at the moment something goes wrong, and choosing the *best* next step, fast, with no AI to help. In this step you learn the CCDV-F 1.1 exam itself, map its 24 objectives to the evidence in your Part I and Part II forks, gather your practice-question scores from steps 1 to 25, learn how the guide's sample questions think, and measure where you start in every domain. If you did Part I's exam steps, you start from that work rather than repeating it. Step 27 revises what this step finds, and step 28 takes you to two full mock exams, a readiness gate and a booking decision.
 
 > 🏬 **Stockroom's ask:** Stockroom will pay for one CCDV-F attempt for each of its FDEs, so it wants you to book only when you are ready. Before you revise anything, it wants the facts: what the exam is, which objectives you have really practised, and a measured starting score in every domain.
@@ -118,6 +120,14 @@ Read my baseline.md and my design call in NOTES.md. Don't tell me what to revise
 - Every file `blueprint.md` names exists in your forks
 - Three rows of `readiness.md` match the `NOTES.md` files they came from
 - `missed.md` and every prompt in this thread hold no exam or sample question
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what makes one option the best when two look right. Then ask me which domain was my weakest, and which work of mine belongs to it. Don't open the sample exam or the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Submission checklist
 

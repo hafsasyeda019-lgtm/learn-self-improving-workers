@@ -1,5 +1,7 @@
 # Step 00: Are You Ready? Readiness Check
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts this step by itself and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Before you build a worker, check that you have the six things every later step assumes: a working Part I server, your Git and Claude project set-up, an Anthropic Console workspace with a spending limit, enough TypeScript to read an agent loop, the habit of reading a trace, and the managing skills from Part II of the book. This is a self-check, not a module. Each check has a short test. If you pass, skip its reading. If you don't, it sends you to the exact part of [The AI Agent Factory](https://agentfactory.panaversity.org/) or of Part I that teaches it. You finish by setting up your fork and recording your results in `NOTES.md`.
 
 > 🏬 **Stockroom's ask:** Stockroom is about to sell its first service: closed supplier invoices for its customers, done by an AI Worker. Before it lets you build a worker that moves money, it wants proof that your set-up is safe and your spending is capped.
@@ -107,6 +109,14 @@ Create step-00-readiness-check/NOTES.md with a heading for each of the six check
 ```
 
 **4. Commit, tag and push yourself.** In GitHub Desktop, read the diff, commit it as `step-00: readiness check`, tag it `step-00-done` in **History**, and click **Push origin**.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me which of the six checks I was least sure about, and have me explain it to you. Then ask me what would happen to my bill if a worker ran in a loop all night, and what stops it. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Submission checklist
 

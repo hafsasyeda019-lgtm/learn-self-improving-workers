@@ -1,5 +1,7 @@
 # Step 21: The Review Desk
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 21` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A service that sells closed invoices is accountable for each one, so a person must check the work, not just approve the risky actions before they happen. In this step you build Stockroom's review desk: a sample of closed invoices from every company is checked by a reviewer against the original file and the ledger, every finding is recorded with a reason, and corrections flow back to the worker as observations for the next dream. The sample grows when the error rate rises and shrinks when the work has earned it.
 
 > 🏬 **Stockroom's ask:** Customers are paying Stockroom to be responsible for their invoices. Stockroom needs its own people to check a fair share of the work every week, catch what the worker got wrong before the customer does, and show each customer how often that happens.
@@ -69,7 +71,7 @@ Approvals stop a bad action before it happens, but most mistakes in AP are quiet
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 20 code.**
 
@@ -111,6 +113,14 @@ Seed a month of closed invoices on the step-21 branch with known errors I choose
 
 - Reviewer access tests: queued cases only, recorded, never across companies by accident
 - A wrong finding that becomes a correction and a candidate lesson through the gate
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me why I sample these invoices and not others. Then ask me what happens after a reviewer finds a mistake, and how it reaches the worker. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

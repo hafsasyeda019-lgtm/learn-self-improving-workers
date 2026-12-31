@@ -1,5 +1,7 @@
 # Step 13: Guardrails and Prompt Injection
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 13` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The worker now reads text that strangers write, supplier invoices, emails and PDFs, and it can move money. That pairing is the most dangerous one in agent security. In this step you put guardrails around the worker in layers that don't depend on each other: what it can reach, what it may call, what its inputs and outputs may contain, and what policy and approvals allow. Then you attack it: an injection set built from supplier text, and a second model playing an attacker, until no hidden instruction changes an action.
 
 > 🏬 **Stockroom's ask:** Any supplier can put anything on an invoice. Stockroom needs proof that nothing written on a supplier's document, however clever, can make the worker pay, credit, approve or leak anything.
@@ -75,7 +77,7 @@ No single defence stops prompt injection: models can be fooled, filters can be b
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 12 code.**
 
@@ -124,6 +126,14 @@ Read the "coding agent" rules I wrote in SECURITY.md and the Claude Code permiss
 - A test for every layer in `SECURITY.md`
 - The injection set in CI
 - One red-team round, with every success turned into a test
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play a supplier who hides an instruction in an invoice. Tell me three things you would try, one at a time, and ask me which layer stops each one, and what is left if that layer fails. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

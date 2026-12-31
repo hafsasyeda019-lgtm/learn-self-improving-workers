@@ -6,6 +6,11 @@
   <img src="assets/hero-light.png" alt="Build and Sell Self-Improving AI Workers, the CCDV-F Bootcamp Part II: supplier invoices, clerk answers and timers reach a hosted AI worker on Claude Managed Agents, which acts through an action layer and records every step in a case record, while a weekly dreaming loop proposes lessons that must pass a regression run and an approval before a new memory version is published" width="100%">
 </picture>
 
+> [!IMPORTANT]
+> **🧑‍🏫 You don't read this bootcamp like a book. The AI teaches it to you.**
+>
+> Fork this repo, clone your fork, open the folder in **Claude Code** or **OpenCode**, and say **hi**. The agent starts teaching by itself, from Step 00. It reads the files, tells you what to do next, explains it, asks you questions and checks your work. You follow its directions, answer its questions and make the decisions. **[How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you)** shows you how.
+
 Welcome back! If you finished [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), you can build a signed-in, multi-tenant MCP server that clients pay for. Now you build the worker that uses it. In this bootcamp you build an **AI Worker** that does a real job for many companies, runs on its own schedule, learns from its own work, adopts a change only when evidence shows it helps without breaking safety, policy or quality, and never trusts a lesson nobody has tested. Then you learn to **sell the work it does**, not the software.
 
 It is your hands-on preparation for the rest of **CCDV-F** (Claude Certified Developer: Foundations), Anthropic's developer exam, and for **PCDV-F** (Panaversity Certified Developer: Foundations), which mirrors it. Just as important, it prepares you to start or join an **AI-native services company**: a firm that sells finished work at software margins, as a Forward Deployed Engineer (FDE) or as a founder.
@@ -16,6 +21,40 @@ It is your hands-on preparation for the rest of **CCDV-F** (Claude Certified Dev
 This bootcamp is the hands-on companion to the book [The AI Agent Factory, Second Edition](https://agentfactory.panaversity.org/). **You learn by building.** The book teaches the concepts, and this bootcamp is where you practise them: every step ends with something you build, run and test yourself. Each step's README starts with a **Learn first** section that links the book lessons to study first. Those lessons come from **Chapters 21 to 31** of the book, the second half of [Part III, Building AI Workers](https://agentfactory.panaversity.org/building-ai-workers/overview/). All of these chapters are published, and each step also links the official docs it needs.
 
 > **🎓 Taking this bootcamp in a class?** Two pages, two jobs. At the start of the semester, set up with the **[Student Guide](docs/student-guide.md#start-here-at-the-start-of-the-semester)**: what you need, Step 00 and the two bootcamp skills, how classes work, the free route, the fast track, grading and the rules. Every week after that, work from **[Your class, week by week](docs/classes/README.md)** and the class's workspace: the reading before class, a 3-hour plan, today's prompts copied from the steps, and the home work. The [semester edition](docs/semester-edition.md) has the timetable of the 20 classes. In a class you submit after each milestone; on your own, you submit once at the end.
+
+## How to use this bootcamp: the AI teaches you
+
+**You are not expected to read this repo line by line.** The step pages are written for your AI agent as much as for you. The agent reads them and teaches you, and you learn by talking with it and doing the work.
+
+**Start in four moves:**
+
+1. **Fork** this repo to your own GitHub account.
+2. **Clone** your fork to your computer with GitHub Desktop.
+3. **Open the folder** in Claude Code (the **Code** tab of Claude Desktop, or a thread in your Claude project) or in OpenCode. Open the whole `learn-self-improving-workers` folder, not one step's folder.
+4. **Say `hi`.** That's all. The app needs one message from you to wake the agent, and any words will do. **The agent then starts Step 00 by itself.** You don't have to choose anything or know what to ask.
+
+Next time, open a new session and say `hi` again. The agent finds the step you are on and carries on from there. You can stop at any time, even in the middle of a step: the agent keeps your place in a small file, `LESSON-PROGRESS.md`. Commit it with your work, and your place comes with you to another computer. To go to a step of your choice, type `Teach me step 05`.
+
+| ❌ Not like this | ✅ Like this |
+| --- | --- |
+| Read every page from top to bottom, then try to begin | Open the folder, say `hi`, and let the agent begin |
+| Copy prompts one after another without knowing why | Let the agent explain each piece, ask "why?", and then tell it to go ahead |
+| Get stuck and search through the files | Tell the agent: "Explain that more simply", "Show me an example" or "I'm lost" |
+| Say yes to everything and let the AI do the work | Answer its questions in your own words, and check what it made |
+
+**What it sounds like** (an example, yours will be different):
+
+> **You:** Hi
+>
+> **Agent:** You finished step 00, so today is **step 01: the agent loop, by hand**. By the end you will have written the loop that every AI Worker runs on. Before we build it: when the model asks for a tool, who runs that tool, the model or your code?
+>
+> **You:** The model?
+>
+> **Agent:** A good guess, and a common one. The model only asks. Your code runs the tool and sends the result back. So what has to happen after your code sends it?
+
+**Your teacher asks the questions.** The agent does not lecture you. It asks, you answer in your own words, and it gives you a hint when you are wrong. Every step ends with a conversation called **Talk it through with your teacher**, before you commit.
+
+**What stays yours.** You make the decisions, you explain your work in your own words, and you commit and push it in GitHub Desktop. The agent never does these for you. When you need a page of the book, the agent tells you which one: the book is for reading, and the bootcamp is for doing.
 
 ## Career Guide 2027: where this bootcamp can take you
 
@@ -167,7 +206,7 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 
 1. **Clone your fork** with GitHub Desktop.
 2. **Make a Claude project** for the bootcamp, with your local `learn-self-improving-workers` folder and your GitHub fork. In its instructions, write: *"Work in my local clone of learn-self-improving-workers. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop."*
-3. **Work in threads**, one per step, and paste the step's prompts in order.
+3. **Work in threads**, one per step, and type `Teach me step 05` (with your step's number). Claude reads the step for you, teaches it one piece at a time, asks you questions, and works through the step's prompts with you.
 4. **You commit, not Claude.** Read the diff, then commit, tag and push in GitHub Desktop.
 5. **Long jobs, and work that can run on its own,** can run in a cloud session on your fork, and come back as a branch you review. Stay local for work you want to watch and correct as it happens ([how to choose](docs/panaversity-ai-method.md#step-2-set-up-the-environment)).
 6. **Least access.** Let routine step commands run under narrow permissions, approve anything sensitive yourself, and refuse every `git push`. You don't type Cloudflare commands: Claude runs them, and you approve and question each one ([Let Claude Run the Cloudflare CLI](docs/cloudflare-cli-with-your-agent.md), with setups for Claude, Codex and OpenCode and prompts that teach each command). Keep keys in `.env` and `.dev.vars`, never in a prompt. Your worker gets the same rule in step 12.
@@ -256,9 +295,9 @@ At the end of each building milestone (steps 4, 7, 11, 16, 20 and 25) you record
 
 ### How each step works
 
-1. Start a new thread for the step in your Claude project.
-2. Read the **Learn first** lessons.
-3. Paste the prompts in order. Let Claude plan before it writes code, and review what it proposes.
+1. Start a new thread for the step in your Claude project, and type `Teach me step 05` (with your step's number). Claude reads the step's page and asks you the first question.
+2. Read the **Learn first** lessons in the book when Claude points you to them.
+3. Go through the prompts in order with Claude. It explains each one before it carries it out. Let it plan before it writes code, and review what it proposes.
 4. Run the step's tests and its eval, and check every item in its submission checklist.
 5. Answer the step's **practice questions** on your own, without AI, on [the step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/) or in its README, then record your score, and the domain and book section of each miss, in `NOTES.md`. Or let the [practice-questions skill](docs/practice-questions.md) ask them one at a time: you answer first, then it marks your answer from the key and explains it.
 6. Check the step with the [work-checker skill](docs/work-checker.md) in its thread, then review the diff, and commit, tag and push it yourself in GitHub Desktop.

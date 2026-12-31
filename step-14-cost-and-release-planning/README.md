@@ -1,5 +1,7 @@
 # Step 14: Model Selection, Cost and Release Planning
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 14` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Stockroom will charge per invoice closed, so it needs to know what an invoice costs to close, and how to make that number smaller without making the worker worse. In this step you measure the cost of every part of the job, try smaller and larger models where each fits, add a per-company monthly budget, and plan releases: no new model, prompt or setting reaches customers until the eval says it is at least as good, and every release can be rolled back.
 
 > 🏬 **Stockroom's ask:** Stockroom's price per invoice must leave a healthy margin. Find the cheapest set-up that still meets the accuracy target, cap what any one customer can cost in a month, and never ship a "cheaper" change that quietly makes the worker worse.
@@ -77,7 +79,7 @@ A `cost` report (`npm run cost`) that reads a week of traces and the runs table 
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 13 code.**
 
@@ -114,6 +116,14 @@ Write RELEASE.md and a release script: run the golden set, injection set and cro
 - `npm run cost` and `npm run eval:models`
 - A company that reaches its budget
 - A release to a canary, and a rollback
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what one closed invoice costs and which part costs most. Then ask me which part I moved to a smaller model, and what proof would make me move it back. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

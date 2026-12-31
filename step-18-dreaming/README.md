@@ -1,5 +1,7 @@
 # Step 18: Dreaming
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 18` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 No single run can see that the worker asked the same question six times in two weeks. A second loop can. In this step you build dreaming: a loop that runs once a week per company, reads that company's current memory, its flags and its recent sessions (messages, tool calls and tool results), and proposes changes to memory as candidates, each with the sessions that support it. A dream writes only to a separate candidates store. The published memory is untouched.
 
 > 🏬 **Stockroom's ask:** Stockroom wants the worker to notice its own patterns, the repeated questions, the tool it keeps calling wrongly, the supplier that always needs a second look, and to propose fixes. It must never change what tomorrow's runs read on its own.
@@ -67,7 +69,7 @@ A `dream` job in the portal Worker, scheduled weekly per company and after any r
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 17 code.**
 
@@ -103,6 +105,14 @@ Run a dream for each company. Show me each candidate and check its evidence agai
 
 - A dream per company, with candidates and evidence
 - The isolation and no-change tests
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Pick one candidate from a dream and ask me whether it is an observation or a cause, and how many independent sessions support it. Then ask me what other explanation could fit. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

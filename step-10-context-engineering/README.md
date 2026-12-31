@@ -1,5 +1,7 @@
 # Step 10: Context Engineering for Long Runs
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 10` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Month-end is a long run: hundreds of invoices for one company, far more tool results than fit in the model's context. In this step you keep the right facts in view across that run. You load only what each part of the work needs, clear old tool results the worker no longer needs, write progress to a file the run can come back to, and measure what each choice does to accuracy and cost on a long version of the golden set.
 
 > 🏬 **Stockroom's ask:** Its biggest customer sends 600 supplier invoices at month-end. The worker must close them in one job, without forgetting early decisions, without slowing to a crawl, and without the cost growing with the square of the pile.
@@ -76,7 +78,7 @@ A `month-end` job for one company: 600 generated invoices on the step 10 Neon br
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 9 code.**
 
@@ -114,6 +116,14 @@ Run the long golden set three ways: everything in context, context editing, and 
 
 - The long golden set, run three ways
 - A forced restart halfway, with no invoice decided twice
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what the worker needs to know at invoice 200 that it learned at invoice 3, and where that fact is kept. Then ask me what I removed from its context, and how I know that nothing was lost. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 
