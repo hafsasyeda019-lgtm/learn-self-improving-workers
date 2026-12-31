@@ -1,5 +1,7 @@
 # Step 11: Workflows, Agents and Subagents
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 11` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Not every part of accounts payable needs an agent. Matching an invoice that agrees with its purchase order and receipt to the cent is a rule, and a rule is cheaper, faster and more predictable in code. In this step you split the job: a fixed Cloudflare Workflow runs the payment run's steps in order, settles what code can decide, and hands only the exceptions to the agent; the agent can hand a hard exception to a subagent with a narrow brief and its own context. This step ends the third milestone.
 
 > 🏬 **Stockroom's ask:** Most invoices match. Stockroom doesn't want to pay a model to confirm what a rule can, or to explain why a simple match took a minute. Use the agent where judgement is needed, and nowhere else.
@@ -75,7 +77,7 @@ A `PaymentRun` Workflow in the portal Worker: gather the company's open invoices
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 10 code.**
 
@@ -113,6 +115,14 @@ Run the golden set through the PaymentRun Workflow and compare it with step 10's
 
 - The golden set, through the Workflow, compared with step 10
 - A Workflow step that fails and retries without settling an invoice twice
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Name three parts of accounts payable, one at a time, and ask me whether each should be code, an agent or a person. Argue for a simpler design than mine, and make me defend mine or change it. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

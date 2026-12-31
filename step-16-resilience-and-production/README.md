@@ -1,5 +1,7 @@
 # Step 16: Resilience and the Production Release
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 16` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Production is where every retry, timeout and partial failure from the earlier steps happens at once, and usually at month-end. In this step you make the worker survive the faults production brings, an overloaded API, rate limits, a slow database, a connector that times out, a Workflow step that crashes, by causing each one on purpose and checking from the ledger that nothing was lost, doubled or done without its approval. Then you carry the whole worker to production with an eval gate, a canary company, a fault drill and a rollback ready. This step ends the fourth milestone.
 
 > 🏬 **Stockroom's ask:** Stockroom's first paying customers go live this month. When something breaks, and something will, the worker must slow down or stop cleanly, never lose an invoice, never pay one twice, and pick up where it left off.
@@ -72,7 +74,7 @@ A `FAULTS` setting for local and test runs (`api_overload`, `rate_limited`, `db_
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 15 code.**
 
@@ -116,6 +118,14 @@ Extend my step 14 release script with a fault drill on the canary company, then 
 
 - The fault drill, under each fault
 - A release with an eval gate, a canary and a drill
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Pick one fault that I caused on purpose and ask me what the customer saw, what the record said and how the worker recovered. Then ask me which fault I haven't tested. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

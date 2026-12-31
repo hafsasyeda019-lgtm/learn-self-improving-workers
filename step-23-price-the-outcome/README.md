@@ -1,5 +1,7 @@
 # Step 23: Price the Outcome
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 23` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Stockroom doesn't sell seats of software here. It sells closed supplier invoices, and it stands behind each one. In this step you turn the worker into that service: you define exactly what counts as one closed invoice, meter each one per company from the case record, bill it through Stripe in test mode with a monthly minimum, credit any invoice a customer disputes and Stockroom got wrong, and send each customer a weekly report of what was closed, what was held and what it cost.
 
 > 🏬 **Stockroom's ask:** Price the service by the outcome the customer cares about, closed invoices, at a price that leaves Stockroom a healthy margin. Bill only what was really done, refund what was done wrong, and show each customer the proof every week.
@@ -72,7 +74,7 @@ Selling the work changes what you are responsible for. A software seat is paid f
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 22 code.**
 
@@ -114,6 +116,14 @@ Add a weekly report per company in the portal and as an email draft (not sent): 
 
 - Metering tests: no double billing, no billing for held invoices, no cross-company billing
 - A simulated month in Stripe test mode, with one dispute credited
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play a customer who disputes a bill for five invoices. Ask me what counts as closed and how I prove it. Then ask me what I earn on my smallest customer. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

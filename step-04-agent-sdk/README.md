@@ -1,5 +1,7 @@
 # Step 04: The Same Worker on the Claude Agent SDK
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 04` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Now you hand the loop to a library. In this step you run the same AP worker on the Claude Agent SDK and map every line of your step 3 loop to where the SDK does it, does it differently or leaves it to you. You give the worker its first action that needs a person, proposing that an invoice is ready to pay, and gate it two ways: a permission callback that answers at once, and an approval that pauses the run and resumes it when the person answers. This step ends the first milestone.
 
 > 🏬 **Stockroom's ask:** Stockroom doesn't want to maintain its own agent runtime forever. Show what an SDK takes over, what it decides for us by default, and that nothing reaches "ready to pay" without a person.
@@ -70,7 +72,7 @@ Every SDK chooses defaults for you: which built-in tools are on, where sessions 
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 3 code.**
 
@@ -116,6 +118,14 @@ Add the acceptance check from my design call. At least, it refuses to hand over 
 
 - Tests for the permission callback, the approval and the acceptance check
 - One real run per company on the Agent SDK
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Pick five lines from my hand-written loop, one at a time, and ask me where each one went in the SDK. Then ask me what I still have to do myself, and why. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

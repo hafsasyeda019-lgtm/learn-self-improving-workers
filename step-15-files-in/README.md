@@ -1,5 +1,7 @@
 # Step 15: Invoices as Files
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 15` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Real supplier invoices arrive as PDFs, photos and scans, not as tidy rows. In this step the worker takes them in: an uploaded or emailed file is stored in R2 under the company's key, read with Claude's PDF and vision support, and turned into a validated invoice record with a confidence for every field. When the reading is unsure, the worker asks the clerk instead of guessing, and the same invoice sent twice is caught by its fingerprint.
 
 > 🏬 **Stockroom's ask:** Customers forward supplier invoices as PDFs, and some are poor scans. The worker must read them reliably, never guess a total it can't read, and keep the original as evidence for every decision.
@@ -67,7 +69,7 @@ An `/upload` page in the portal and an `invoices@` email route (mocked) that sto
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 14 code.**
 
@@ -103,6 +105,14 @@ Generate 20 sample invoice files in evals/files/, including two poor scans, one 
 
 - The files golden set, including scans, a duplicate and a credit line
 - A test that an unsure field is never written without the clerk
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what the worker does with a blurred photo where the total could be 1,800 or 7,800. Then ask me why I keep the original file when I already have the record. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

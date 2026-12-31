@@ -1,5 +1,7 @@
 # Step 07: Schedules, Webhooks and the Outer Loop
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 07` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A worker that only runs when someone clicks a button is a tool, not a worker. In this step the AP worker starts work with nobody there: a morning triage on a schedule in each company's own time zone, and a run when a supplier's invoice arrives by webhook, checked, deduplicated and queued. An outer loop checks each run's result with code, sends specific feedback when it falls short, and stops by itself. And when a person's access ends, the portal turns the refused refresh into "sign in again", not an error. This step ends the second milestone.
 
 > 🏬 **Stockroom's ask:** Customers expect their invoices triaged before the office opens, and new invoices picked up as they arrive. Nobody at Stockroom will be watching, so the worker must check its own work, and stop when a customer's access is gone.
@@ -67,7 +69,7 @@ The step 6 portal Worker gains: a cron trigger that, every 15 minutes, finds the
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 6 code.**
 
@@ -112,6 +114,14 @@ Add a test that removes the Lahore Traders clerk from their company, then trigge
 - Tests for duplicates, signatures, the outer loop and a refused refresh
 - The session matrix and the cross-tenant suite, still passing
 - A night of scheduled and webhook-started runs
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what the worker does when the same webhook arrives twice, and when it arrives with a false amount. Then ask me who finds out when a run at 7 a.m. fails. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

@@ -1,5 +1,7 @@
 # Step 12: The Action Layer
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 12` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Until now the worker could only read and propose. In this step it gets real actions, marking an invoice ready to pay and applying a supplier credit, and every one of them goes through an action layer you build: a Worker that checks the company's policy, requires the right approval, writes an idempotency key, a ledger row and an outbox row, and only then carries the action out. Every step of every case is also written to an append-only case record, so you can always say where an invoice stands and how it got there.
 
 > 🏬 **Stockroom's ask:** Stockroom will now be responsible for money moving. No invoice may be marked ready to pay without the approval its policy requires, no action may happen twice, and for every invoice Stockroom must be able to show who decided what, and when.
@@ -74,7 +76,7 @@ A worker that can act is only as safe as the place its actions pass through. If 
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 11 code.**
 
@@ -125,6 +127,14 @@ Coding agents will write most of the changes to this worker from here on, and a 
 - Idempotency: the same action sent three times runs once
 - Approvals: role, company, threshold and demotion tests
 - The case record: every step of a payment run recorded, and no update or delete possible
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what happens if the worker sends the same action twice, or stops just after it wrote to the ledger. Then ask me what an auditor could learn from my records six months later. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

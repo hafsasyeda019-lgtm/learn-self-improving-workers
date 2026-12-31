@@ -1,5 +1,7 @@
 # Step 27: Revise Your Weak Domains
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 27` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The second exam-preparation step. Step 26 measured where you stand; this step raises your weakest domains on purpose. You revise objective by objective, not chapter by chapter: for each objective in your plan you re-read the book lesson that teaches it, prove it in a short drill that calls the real API or tool, explain it to a skeptical examiner, and test yourself again without help. Then you write practice questions of your own, check every answer key against the book, and drill the exam's pace. You end the step knowing which objectives you now trust, with evidence.
 
 > 🏬 **Stockroom's ask:** Stockroom has seen your baseline. Before it pays for an exam, it wants to see that the weak spots were worked on, one objective at a time, and that the scores moved.
@@ -144,6 +146,14 @@ Answer all twelve before you scroll to the key. Then check every key against the
 - Every drill runs and its `output.md` shows the behaviour its objective names
 - Every key in `practice-questions.md` is checked against the lesson it names, with any correction written down
 - `pace-drill.md` shows four blocks of five, each timed
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Choose one of my weak objectives and have me teach it to you with an example from Stockroom. Then ask me for a case where the opposite choice would be right. Don't open the sample exam or the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Submission checklist
 

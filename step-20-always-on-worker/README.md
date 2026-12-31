@@ -1,5 +1,7 @@
 # Step 20: The Always-On Worker
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 20` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The worker now learns, but it still mostly wakes at 7 a.m. A worker that holds a job wakes for every event that matters: a supplier's invoice at noon, the clerk's answer at four, a follow-up it set for itself on Thursday. In this step you put the whole worker together around a written job definition: an event inbox per company, timers that put follow-ups into the inbox, one writer per case so no two runs work on the same invoice, rules so no action happens twice, and an honest count of what the worker, including its dreams, costs. This step ends the fifth milestone.
 
 > 🏬 **Stockroom's ask:** Customers want their AP desk to feel staffed: answers acted on within minutes, follow-ups that happen when promised, and never the same invoice handled twice. Stockroom also wants to know whether learning pays for itself.
@@ -72,7 +74,7 @@ Everything since step 1 has been a part. This step is the whole that a client bu
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 19 code.**
 
@@ -110,6 +112,14 @@ Simulate four weeks for both companies on the step-20 branch, two with memory fr
 
 - Lease, timer and answer-event tests
 - Four simulated weeks, with the cost report
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what wakes the worker, what must never wake it and what happens if two events arrive together. Then ask me to say its job in two sentences that the customer would accept. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

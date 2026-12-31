@@ -1,5 +1,7 @@
 # Step 28: Timed Practice and Booking
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 28` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The last exam-preparation step. You plan exam day, sit the Connector sample exam a second time (unless you met its readiness gate in Part I), then sit two unseen, full-length practice exams written for this bootcamp, **Mock A** and **Mock B**, each 70 items in 120 minutes across the CCDV-F guide's eight domains in its weights. Between them you revise what Mock A finds. Then you check yourself against a readiness gate and make your booking decision, with evidence. If you don't meet the gate, you go back to step 27 for the domains that held you back, and sit again.
 
 > 🏬 **Stockroom's ask:** Stockroom pays for the attempt, so it wants a booking decision backed by numbers: two timed sittings of a full-length exam, a score in every domain, and a date you chose because you were ready, not because the calendar said so.
@@ -101,6 +103,14 @@ Read step-28-timed-practice/sittings.md, booking.md and my design call in NOTES.
 - Three timed sittings (Connector 2, Mock A, Mock B), or two if you met Part I's Connector gate, each in one sitting with no AI app open (or a mock in the practice-questions skill's timed mode), each in `sittings.md` with a score in every domain
 - Mock B at least three days after Mock A
 - `missed-a.md`, `missed-b.md` and every prompt in this thread hold no exam or mock question
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what my two mock scores say about whether I am ready, and what they can't say. Then ask me why I missed the questions I missed: knowledge, reading or time. Don't open the mocks or the sample exam. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Submission checklist
 

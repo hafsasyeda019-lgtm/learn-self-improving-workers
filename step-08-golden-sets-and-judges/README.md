@@ -1,5 +1,7 @@
 # Step 08: Golden Sets, Judges and Failure Modes
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 08` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 "It looked right" is not a measure. In this step you measure the AP worker: a golden set of invoices whose right answer a person has checked, code checks for everything code can decide, a model judge for what it can't, checked against a person's own grades before you trust it, and a name for every failure by its cause. The eval runs in CI, and from now on no change to the worker is accepted without its report.
 
 > 🏬 **Stockroom's ask:** Stockroom will sell closed invoices and stand behind each one. Before it signs a customer, it needs a number for how often the worker is right, which mistakes it makes, and proof that a change doesn't make it worse.
@@ -80,7 +82,7 @@ Everything after this step changes the worker: new prompts, new context, new arc
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 7 code.**
 
@@ -124,6 +126,14 @@ Give every failure a named cause from a short list we agree on. Run each high-ri
 - Judge agreement with your own grades
 - The holdout score, reported apart from the development score
 - The pass rate of each high-risk case over repeated runs
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me why I should trust my judge, and what I compared it with. Then pick one failure from my evals and ask me for its cause, not its symptom. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

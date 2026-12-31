@@ -2,6 +2,9 @@
 
 This guide is for students who take the bootcamp [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](../README.md) in a class with an instructor. It is your **start-of-semester page**: it explains how the bootcamp and the classes work, how to set up, the fast track, the free route, grading and the rules, then gives each of the 20 classes in short. Every week after that, you work from **[Your class, week by week](classes/README.md)** and the class's workspace. Two pages, two jobs. You learn by building: in every class you add something real to one AI Worker for Stockroom, the bootcamp's client, run it, and prove from its trace and its tests what it really did.
 
+> [!IMPORTANT]
+> **🧑‍🏫 The AI teaches this bootcamp. You don't read it like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`: your agent starts teaching by itself, from Step 00. It reads the step pages, gives you directions, asks you questions and checks your work ([how to use this bootcamp](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)). In class your instructor teaches beside it. At home, your agent is your teacher.
+
 ## Start here: at the start of the semester
 
 You don't need to read this whole guide now. Do these six things before class 1, then work week by week from [Your class, week by week](classes/README.md).
@@ -242,9 +245,9 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 **Then, for every step:**
 
 1. **Sync.** On your fork's GitHub page click **Sync fork → Update branch**, then **Fetch origin** and **Pull origin** in GitHub Desktop.
-2. **Start a new thread** for the step in your Claude project. From step 2, the first prompt copies the previous step's code into the new folder, with its own names and resources (from step 3, its own Neon branch). Read Claude's plan before you let it start.
+2. **Start a new thread** for the step in your Claude project, and type `Teach me step 05` (with your step's number). Claude reads the page for you and starts the lesson. From step 2, the first prompt copies the previous step's code into the new folder, with its own names and resources (from step 3, its own Neon branch). Read Claude's plan before you let it start.
 3. **Make the design call before any planning or building.** Copying the code in the step's first prompt decides nothing; everything after it does. So close every AI app, write at least two options and your choice in the Decisions table of `NOTES.md`, and commit it in GitHub Desktop (`step-NN: design call`) before you ask Claude to plan. Then let Claude challenge it; you decide.
-4. **Build it, prompt by prompt.** Paste the step's prompts in order, and read what Claude proposes before you approve it.
+4. **Build it, prompt by prompt, with Claude as your teacher.** Claude explains each prompt before it runs it, and asks you questions. You can also paste a prompt yourself. Read what Claude proposes before you approve it.
 5. **Check it yourself.** Run the worker, read its stop reason and its trace, run the tests, from step 6 the cross-tenant suite, and from step 8 the eval (`npm run eval`). Claude saying "it works" is not a check.
 6. **Check it with the work-checker skill** in the step's thread (`Use the work-checker skill to check my step NN before I commit.`): code checks the files, `NOTES.md`, secrets and the bootcamp's rules, and runs your tests; Claude then gives you leads with quotes. It never fixes or grades your work.
 7. **Save the run evidence.** `run.md` (one real run: trigger, company and person, tools called, stop reason, cost and request ids), `trace.png`, and from step 6 `portal.png`. Read every line for keys and real names before you commit them.

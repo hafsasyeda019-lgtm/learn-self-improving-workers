@@ -1,5 +1,7 @@
 # Step 22: Operate the Service
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 22` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A worker in production is a service someone has to run. In this step you put Stockroom on duty: service levels each customer is promised, measured from the case record; alerts that fire on what customers feel, not on every log line; a way to pause one company's worker in one action and resume it safely; an incident process with a written review; and a status page each customer can see. Then you run a game day, a surprise fault while you are on duty, and handle it by the book.
 
 > 🏬 **Stockroom's ask:** Customers ask what Stockroom promises and what happens when it breaks. Stockroom needs written service levels, someone who hears about a problem before the customer does, and a clear, honest status for each customer while it is being fixed.
@@ -74,7 +76,7 @@ Selling the work means selling reliability. A customer forgives a slow day they 
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 21 code.**
 
@@ -117,6 +119,14 @@ Write INCIDENT.md: how an incident is declared, who does what, what customers ar
 - Service levels measured per company, with alert tests (once per problem, never across companies)
 - Pause and resume with no lost events and no repeated action
 - One game day, with its review
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play a customer who says "your worker is broken". Ask me what I check first, how I pause only their worker and what I tell them. Then ask me what my service level really promises. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

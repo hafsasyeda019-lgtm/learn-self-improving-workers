@@ -1,5 +1,7 @@
 # Step 03: The Connector as the Worker's Hands
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 03` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 So far the worker reads local JSON files. A real worker reads the client's systems, and you already built the way in: your Part I MCP server. In this step you copy your own Part I server into this repo, add read-only accounts payable tools over Neon (suppliers, purchase orders, goods receipts and supplier invoices), and give the worker that server as its hands through the Claude API's MCP connector. The worker signs in as a service, for one company per run, and can only look.
 
 > 🏬 **Stockroom's ask:** Stockroom's customers already connect its MCP server to Claude and ChatGPT. The AP worker must read the same records, through the same server, under the same row-level security, so there is one source of truth and one set of rules.
@@ -71,7 +73,7 @@ Two folders and your architecture in `step-03-connector-as-hands/`:
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 2 worker and your Part I server.**
 
@@ -125,6 +127,14 @@ Read the table of tool calls I added to ARCHITECTURE.md. Don't rewrite it. Check
 
 - The connector's own tests, including the cross-tenant suite
 - One real run per company through the MCP connector
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me why the worker should reach the books through my connector and not straight from the database. Then ask me which tools I didn't give it, and what could go wrong if I had. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

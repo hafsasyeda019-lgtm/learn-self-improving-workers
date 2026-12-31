@@ -1,5 +1,7 @@
 # Step 17: Versioned Memory
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 17` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The worker is measured, governed and in production, and it still makes the same mistake every Monday. In this step you give it a memory, and you make that memory safe before it holds a single lesson: four layers, plain Markdown files in versions, one store per company, mounted read-only in every run at a published version, with each run writing only to its own scratch space. And you give the worker a `flag_gap` tool, to report missing or wrong knowledge the moment it meets it.
 
 > 🏬 **Stockroom's ask:** Lahore Traders' biggest supplier writes credits on its own form, and every week the worker asks the clerk the same question about it. Stockroom wants the worker to remember, but a wrong note that every run reads would be worse than no memory at all.
@@ -70,7 +72,7 @@ A `memory/` service in the portal Worker and R2: for each company, `published/v1
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 16 code.**
 
@@ -113,6 +115,14 @@ Write a memory-safety suite: a run can't write to published memory; a run can't 
 - The memory-safety suite
 - The golden set, with memory mounted
 - A run that raises a flag
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what belongs in memory and what belongs in the company's policy. Then ask me how a wrong lesson could get in, and how I would find it and take it out. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

@@ -1,5 +1,7 @@
 # Step 06: Three Identities and a Vault per Person
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 06` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The worker now serves many companies, so the question "who is it acting as?" has three answers, never one: Stockroom's product, the worker itself, and the person whose work it is doing. In this step you build Stockroom's portal on Cloudflare Workers, where a customer's AP clerk signs in and starts a run, and you keep each person's own connector token in a vault for that person and company, which the platform adds to connector calls so the model never sees it. One session serves one person at one company, and a session matrix proves it.
 
 > 🏬 **Stockroom's ask:** Each customer's staff must start the worker from Stockroom's portal and see only their own company's runs. Stockroom's own keys must never let one customer's run touch another's data.
@@ -68,7 +70,7 @@ Most multi-tenant leaks in agent products come from one shortcut: a single power
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, go through the prompts below with your agent, one at a time (they are your brief: it explains each one and runs it with you, or you paste it yourself), then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 **1. Start a new thread for this step, then copy your step 5 code.**
 
@@ -112,6 +114,14 @@ Write a session-matrix test suite: every person against every company and every 
 
 - The session matrix and the cross-tenant suite
 - One real run started from the portal by a signed-in clerk
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Give me three actions from one run and ask me who the worker was acting as in each. Then ask me what happens when two people from two companies start a run at the same moment. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 
