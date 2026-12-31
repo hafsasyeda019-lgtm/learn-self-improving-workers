@@ -1,0 +1,8 @@
+{
+  "checked_on": "2026-12-23",
+  "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+  "note": "US dollars per million tokens, Groq's paid plan. The free plan bills nothing, so costs here are what a paid run would cost.",
+  "models": {
+    "openai/gpt-oss-120b": { "input": 0.33, "cached_input": 0.17, "output": 0.71 }
+  }
+}

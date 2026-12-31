@@ -1,0 +1,15 @@
+[
+  {"po": "PO-KF-101", "supplier_id": "S1", "lines": [{"sku": "RICE-25KG", "qty": 40, "unit_price": 5200}]},
+  {"po": "PO-KF-102", "supplier_id": "S2", "lines": [{"sku": "OIL-16L", "qty": 20, "unit_price": 7500}]},
+  {"po": "PO-KF-103", "supplier_id": "S3", "lines": [{"sku": "CHILLI-1KG", "qty": 100, "unit_price": 900}]},
+  {"po": "PO-KF-104", "supplier_id": "S4", "lines": [{"sku": "SUGAR-50KG", "qty": 30, "unit_price": 6500}, {"sku": "SALT-1KG", "qty": 200, "unit_price": 60}]},
+  {"po": "PO-KF-105", "supplier_id": "S1", "lines": [{"sku": "RICE-25KG", "qty": 20, "unit_price": 5000}]},
+  {"po": "PO-KF-106", "supplier_id": "S2", "lines": [{"sku": "OIL-16L", "qty": 20, "unit_price": 7500}]},
+  {"po": "PO-KF-107", "supplier_id": "S3", "lines": [{"sku": "CHILLI-1KG", "qty": 60, "unit_price": 900}, {"sku": "SALT-1KG", "qty": 100, "unit_price": 60}]},
+  {"po": "PO-KF-108", "supplier_id": "S4", "lines": [{"sku": "SUGAR-50KG", "qty": 50, "unit_price": 6500}]},
+  {"po": "PO-KF-109", "supplier_id": "S1", "lines": [{"sku": "RICE-25KG", "qty": 60, "unit_price": 5200}]},
+  {"po": "PO-KF-110", "supplier_id": "S2", "lines": [{"sku": "OIL-16L", "qty": 12, "unit_price": 7500}]},
+  {"po": "PO-KF-111", "supplier_id": "S3", "lines": [{"sku": "CHILLI-1KG", "qty": 80, "unit_price": 900}]},
+  {"po": "PO-KF-112", "supplier_id": "S4", "lines": [{"sku": "SUGAR-50KG", "qty": 800, "unit_price": 6250}]},
+  {"po": "PO-KF-113", "supplier_id": "S1", "lines": [{"sku": "RICE-25KG", "qty": 10, "unit_price": 5200}]}
+]

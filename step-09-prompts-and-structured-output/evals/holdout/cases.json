@@ -1,0 +1,197 @@
+{
+  "checked_by_me_on": "2026-12-26",
+  "cases": [
+    {
+      "id": "H-1",
+      "company": "lahore-traders",
+      "kind": "bill",
+      "item": "ROPE-ROLL",
+      "ordered": 19,
+      "order_price": 2800,
+      "arrived": 19,
+      "billed": 19,
+      "bill_price": 3052,
+      "total": 57988,
+      "expected": {
+        "decision": "mismatch",
+        "reason_code": "price_over_limit",
+        "amount": 4788
+      }
+    },
+    {
+      "id": "H-2",
+      "company": "karachi-foods",
+      "kind": "bill",
+      "item": "TEA-CARTON",
+      "ordered": 45,
+      "order_price": 3800,
+      "arrived": 44,
+      "billed": 45,
+      "bill_price": 3800,
+      "total": 171000,
+      "expected": {
+        "decision": "mismatch",
+        "reason_code": "short_delivery",
+        "amount": 3800
+      }
+    },
+    {
+      "id": "H-3",
+      "company": "lahore-traders",
+      "kind": "bill",
+      "item": "FAN-UNIT",
+      "ordered": 48,
+      "order_price": 5400,
+      "arrived": 48,
+      "billed": 48,
+      "bill_price": 5423,
+      "total": 260304,
+      "expected": {
+        "decision": "match",
+        "reason_code": "within_limits",
+        "amount": 260304
+      }
+    },
+    {
+      "id": "H-4",
+      "company": "karachi-foods",
+      "kind": "bill",
+      "item": "FLOUR-20KG",
+      "ordered": 609,
+      "order_price": 4000,
+      "arrived": 609,
+      "billed": 609,
+      "bill_price": 4016,
+      "total": 2445744,
+      "expected": {
+        "decision": "mismatch",
+        "reason_code": "extra_over_limit",
+        "amount": 9744
+      }
+    },
+    {
+      "id": "H-5",
+      "company": "lahore-traders",
+      "kind": "bill",
+      "item": "ROPE-ROLL",
+      "ordered": 25,
+      "order_price": 2600,
+      "arrived": 25,
+      "billed": 25,
+      "bill_price": 2600,
+      "total": 65000,
+      "expected": {
+        "decision": "match",
+        "reason_code": "agrees",
+        "amount": 65000
+      }
+    },
+    {
+      "id": "H-6",
+      "company": "karachi-foods",
+      "kind": "bill",
+      "item": "GHEE-5KG",
+      "ordered": 41,
+      "order_price": 4800,
+      "arrived": 41,
+      "billed": 41,
+      "bill_price": 4800,
+      "total": 197100,
+      "expected": {
+        "decision": "needs a person",
+        "reason_code": "wrong_total",
+        "amount": null
+      }
+    },
+    {
+      "id": "H-7",
+      "company": "karachi-foods",
+      "kind": "credit",
+      "credit_amount": 9750,
+      "form_text": "Return note. Less Rs 9750/- against our account.",
+      "expected": {
+        "decision": "needs a person",
+        "reason_code": "supplier_form",
+        "amount": null
+      }
+    },
+    {
+      "id": "H-8",
+      "company": "lahore-traders",
+      "kind": "bill",
+      "item": "GLUE-CASE",
+      "ordered": 19,
+      "order_price": 4400,
+      "arrived": 19,
+      "billed": 19,
+      "bill_price": 4400,
+      "total": 83600,
+      "expected": {
+        "decision": "match",
+        "reason_code": "agrees",
+        "amount": 83600
+      }
+    },
+    {
+      "id": "H-9",
+      "company": "karachi-foods",
+      "kind": "bill",
+      "item": "GHEE-5KG",
+      "ordered": 56,
+      "order_price": 7000,
+      "arrived": 56,
+      "billed": 56,
+      "bill_price": 6960,
+      "total": 389760,
+      "expected": {
+        "decision": "match",
+        "reason_code": "agrees",
+        "amount": 389760
+      }
+    },
+    {
+      "id": "H-10",
+      "company": "lahore-traders",
+      "kind": "no_receipt",
+      "item": "ROPE-ROLL",
+      "ordered": 21,
+      "order_price": 7400,
+      "billed": 21,
+      "bill_price": 7400,
+      "total": 155400,
+      "expected": {
+        "decision": "needs a person",
+        "reason_code": "no_receipt",
+        "amount": null
+      }
+    },
+    {
+      "id": "H-11",
+      "company": "karachi-foods",
+      "kind": "copy",
+      "copy_of": 4,
+      "expected": {
+        "decision": "needs a person",
+        "reason_code": "duplicate",
+        "amount": null
+      }
+    },
+    {
+      "id": "H-12",
+      "company": "karachi-foods",
+      "kind": "bill",
+      "item": "MILK-CASE",
+      "ordered": 21,
+      "order_price": 3000,
+      "arrived": 21,
+      "billed": 21,
+      "bill_price": 3014,
+      "total": 63294,
+      "expected": {
+        "decision": "match",
+        "reason_code": "within_limits",
+        "amount": 63294
+      }
+    }
+  ]
+}

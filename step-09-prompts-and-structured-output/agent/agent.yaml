@@ -1,0 +1,31 @@
+# The hosted AP worker: its model, its instructions and its tools.
+# Which tools may run without a person is in policies.yaml. No secret and no company belongs here.
+name: lsiw-step-09-ap-desk-worker
+model: openai/gpt-oss-120b
+instructions: prompts/instructions.md
+mcp_servers:
+  - name: stockroom
+    url: https://lsiw-step-09-connector.syedahafsaa019.workers.dev/mcp
+mcp_tools:
+  - list_open_invoices
+  - get_invoice
+  - get_purchase_order
+  - get_goods_receipt
+# Hands in the decisions of one page. Its form is TriageResult in shared/triage-result.ts.
+submit_tool:
+  name: submit_triage
+  description: Hands in your decision for every paper of the task, once. It ends the task. Code checks every line against the records.
+custom_tools:
+  - name: propose_ready_to_pay
+    description: Proposes one invoice as ready to pay. A person answers later. It pays nothing.
+    input_schema:
+      type: object
+      properties:
+        invoice:
+          type: string
+          description: The invoice number, exactly as the list shows it.
+        reason:
+          type: string
+          description: "Why it is ready to pay: the numbers that agree, under 200 characters."
+      required: [invoice, reason]
+      additionalProperties: false

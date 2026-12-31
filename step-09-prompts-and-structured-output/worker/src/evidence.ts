@@ -1,0 +1,57 @@
+import { z } from "zod";
+import type { ToolCall } from "./agent.ts";
+
+// What the connector really said, taken from the tool results in the SDK's messages and not from the
+// model's own words. The code check and the list of papers use only this.
+const Line = z.object({ sku: z.string(), quantity: z.number(), unit_price: z.number() });
+const Paper = z.object({
+  number: z.string(),
+  kind: z.enum(["invoice", "credit"]),
+  supplier: z.string(),
+  date: z.string(),
+  purchase_order: z.string().nullable(),
+  total: z.number(),
+  lines: z.array(Line),
+  same_order: z.array(z.object({ number: z.string(), date: z.string(), total: z.number() })),
+});
+const Page = z.object({ items: z.array(Paper), next_after: z.string().nullable(), open_in_total: z.number() });
+const Order = z.object({
+  purchase_order: z.string(),
+  receipt_recorded: z.boolean(),
+  lines: z.array(Line.extend({ quantity_received: z.number().nullable() })),
+});
+export type Paper = z.infer<typeof Paper>;
+export type Order = z.infer<typeof Order>;
+export type Page = z.infer<typeof Page>;
+
+export interface Evidence {
+  page: Page | undefined;
+  orders: Map<string, Order>;
+}
+
+// The page must be the one we asked for: a model that starts at another place would skip papers.
+export function readEvidence(calls: ToolCall[], after: string | null): Evidence {
+  const orders = new Map<string, Order>();
+  let page: Page | undefined;
+  for (const call of calls) {
+    if (call.failed) continue;
+    const json = parse(call.output);
+    if (call.name === "list_open_invoices") {
+      const asked = z.object({ after: z.string().nullable().default(null) }).safeParse(call.input ?? {});
+      const found = Page.safeParse(json);
+      if (asked.success && asked.data.after === after && found.success) page ??= found.data;
+    } else if (call.name === "get_purchase_order") {
+      const found = Order.safeParse(json);
+      if (found.success) orders.set(found.data.purchase_order, found.data);
+    }
+  }
+  return { page, orders };
+}
+
+function parse(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}

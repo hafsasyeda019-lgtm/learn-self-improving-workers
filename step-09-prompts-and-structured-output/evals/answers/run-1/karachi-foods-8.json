@@ -1,0 +1,64 @@
+{
+  "worker": "64425d6a42635f89",
+  "papers": "1f7d58815704f6d8",
+  "company": "evmybnvu2f-karachi-foods",
+  "page": 8,
+  "run": 1,
+  "at": "2026-12-31T14:32:19.553Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-KF-1023"
+  ],
+  "first": [
+    {
+      "verdict": "needs a person",
+      "reason_code": "not_on_order",
+      "invoice": "INV-KF-1023",
+      "purchase_order": "PO-KF-119",
+      "lines": [
+        {
+          "sku": "SALT",
+          "quantity": 50,
+          "unit_price": 60,
+          "order_price": null,
+          "received": null,
+          "billed_before": 0
+        }
+      ],
+      "reason": "order_price null, item not on PO",
+      "amount": null,
+      "question": "Is SALT item on PO-KF-119 or should it be on a different PO?"
+    }
+  ],
+  "final": [
+    {
+      "verdict": "needs a person",
+      "reason_code": "unclear_item",
+      "invoice": "INV-KF-1023",
+      "purchase_order": "PO-KF-119",
+      "lines": [
+        {
+          "sku": "SALT",
+          "quantity": 50,
+          "unit_price": 60,
+          "order_price": null,
+          "received": null,
+          "billed_before": 0
+        }
+      ],
+      "reason": "order_price null, item not on PO",
+      "amount": null,
+      "question": "Is SALT item on PO-KF-119 or should it be on a different PO?"
+    }
+  ],
+  "proposed": [],
+  "corrections": 0,
+  "stop": "end_turn",
+  "requests": 2,
+  "cost_usd": 0.00201905,
+  "seconds": 6.558,
+  "request_ids": [
+    "req_01mb687q53e04tmnvcsf2r8pn5",
+    "req_01mb6880ptemja3jk2hprqzdh7"
+  ]
+}

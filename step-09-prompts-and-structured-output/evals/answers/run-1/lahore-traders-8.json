@@ -1,0 +1,64 @@
+{
+  "worker": "64425d6a42635f89",
+  "papers": "b23f4e010a44e340",
+  "company": "evmybnvu2f-lahore-traders",
+  "page": 8,
+  "run": 1,
+  "at": "2026-12-31T14:33:33.751Z",
+  "model": "openai/gpt-oss-120b",
+  "asked": [
+    "INV-LT-1023"
+  ],
+  "first": [
+    {
+      "verdict": "needs a person",
+      "reason_code": "unclear_item",
+      "invoice": "INV-LT-1023",
+      "purchase_order": "PO-LT-119",
+      "lines": [
+        {
+          "sku": "PAPER",
+          "quantity": 20,
+          "unit_price": 1450,
+          "order_price": null,
+          "received": null,
+          "billed_before": 0
+        }
+      ],
+      "reason": "sku PAPER qty 20 price 1450, no order price, no receipt recorded",
+      "amount": null,
+      "question": "Please clarify the item description and confirm if this was ordered."
+    }
+  ],
+  "final": [
+    {
+      "verdict": "needs a person",
+      "reason_code": "unclear_item",
+      "invoice": "INV-LT-1023",
+      "purchase_order": "PO-LT-119",
+      "lines": [
+        {
+          "sku": "PAPER",
+          "quantity": 20,
+          "unit_price": 1450,
+          "order_price": null,
+          "received": null,
+          "billed_before": 0
+        }
+      ],
+      "reason": "sku PAPER qty 20 price 1450, no order price, no receipt recorded",
+      "amount": null,
+      "question": "Please clarify the item description and confirm if this was ordered."
+    }
+  ],
+  "proposed": [],
+  "corrections": 0,
+  "stop": "end_turn",
+  "requests": 2,
+  "cost_usd": 0.00192633,
+  "seconds": 4.979,
+  "request_ids": [
+    "req_01mb689y2zeh39yze3ggfh4mkv",
+    "req_01mb68a5zwegcvzx1tjdj5h1q5"
+  ]
+}

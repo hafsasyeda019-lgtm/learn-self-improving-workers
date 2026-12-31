@@ -1,0 +1,7 @@
+# Copy to .dev.vars (git-ignored). Never put a real secret in this example file.
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+HOST_API_KEY=replace-with-the-host-key
+PORTAL_API_KEY=replace-with-the-connector-portal-key
+PORTAL_CLIENT_SECRET=written-by-npm-run-portal-identity
+# Signs the test webhooks. npm run setup:env writes it.
+WEBHOOK_SIGNING_SECRET=replace-with-at-least-32-random-characters
